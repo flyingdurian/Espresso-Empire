@@ -1,4 +1,5 @@
 import {activeCupId,activeCupPath} from './active-cup.ts'
+import {supplySeats,supplyMask,dipFlavors,dipTouch,inDip,microwaveTouch,microLabel,dipFoodPath} from './modular-live.ts'
 import {servicePass,reserveHead,chooseShotPocket,juiceTouch} from './service-pass.ts'
 import {lidSeats,lidTouch,holderTouch} from './cup-rack.ts'
 import {machineControl} from './machine-control.ts'
@@ -37,6 +38,7 @@ async function open(){
  const [base,tuning,art]=await Promise.all([data<Config>('counter'),data<Tuning>('tuning'),workstation(el<HTMLCanvasElement>('painting'))])
  const progress=loadProgress(),music=new CafeAudio(),clock=new FixedClock(),dialog=el<HTMLDialogElement>('dialog'),area=el<HTMLSelectElement>('area')
  let level=piazzaShift,cfg=levelConfig(base,level,progress.ranks),g=new Bench(cfg,tuning),head=0,panel:Panel='Espresso',paused=false,endShown=false,sound=true,last=0,signature='',ticketKey='',hintUntil=0,uiTick=-1
+ let dipHover=false,dipAudible=false
  let drag:{id:number;x:number;y:number;carry:Carry;source:HTMLElement;active:boolean}|null=null,over:HTMLElement|null=null
  let skip:HTMLElement|null=null
  const guide=recipeGuide(el('recipe-focus'),el('recipe-index'),el('book-scroll'),art.shotIcon,end=>act({action:'to',view:end}))
@@ -181,13 +183,14 @@ async function open(){
   itemAction('cup',slot)
  }
  function fillCup(index:number,slot?:number){const b=holders[index];act({action:g.drawer&&takeCup(b.cup)?'restock':'cup',cup:b.cup,size:b.size,slot} as Input)}
- function endDrag(){over?.classList.remove('drop-over');over=null;drag=null;el('ghost').hidden=true}
+ function endDrag(){over?.classList.remove('drop-over');over=null;drag=null;dipHover=false;art.setDipHover(false);el('ghost').hidden=true}
  function attach(n:HTMLElement,carry?:Carry,dest?:string){if(carry)n.dataset.carry=JSON.stringify(carry);if(dest)n.dataset.to=dest;return n}
  function drop(c:Carry,target:string){
   const [kind,index]=target.split('/'),i=Number(index)
   if(c.kind==='cup'&&kind==='waterSpout'){act({action:'dropPour',pour:{action:'add',add:'water',slot:c.slot}});return true}
   if(c.kind==='juicePitcher'&&(kind==='juiceSeat'||kind==='juiceDock')){act({action:'moveOrange',from:c.from,to:kind==='juiceDock'?-1:i});return true}
-  if(c.kind==='supply'&&kind===c.station){act({action:c.station==='oven'?'load':'sandwich',slot:index===undefined?undefined:i,dragged:true});return true}
+  if(c.kind==='food'&&kind==='dipWell'&&canDrop(g,c,target)){act({action:'dip',slot:c.slot,flavor:dipFlavors[i]});return true}
+  if(c.kind==='supply'&&kind===c.station){act({action:c.station==='oven'?'load':'sandwich',slot:index===undefined?undefined:i,dragged:true,sourceSeat:c.sourceSeat});return true}
   if(c.kind==='pesto'&&kind==='press'){act({action:'pesto',slot:index===undefined?undefined:i});return true}
   if(c.kind==='pot'&&kind==='shotPocket'){stageShot(c,index===undefined?undefined:i);return true}
   if(c.kind==='bakedSlot'&&kind==='foodWell'){act({action:'bankHot',station:c.station,slot:c.slot,dragged:true});return true}
@@ -248,6 +251,7 @@ async function open(){
  app.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return
   if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
   if(held)return;hidePeek()
+  const b=world.getBoundingClientRect(),canDipHover=drag.carry.kind==='food'&&g.canDip(drag.carry.slot,dipFlavors[0]);dipHover=canDipHover&&inDip((e.clientX-b.left)*stage.w/b.width,(e.clientY-b.top)*stage.h/b.height);art.setDipHover(dipHover)
   const ice=drag.carry.kind==='add'&&drag.carry.add==='ice'
   if(ice){const box=world.getBoundingClientRect();art.moveIce((e.clientX-box.left)*stage.w/box.width,(e.clientY-box.top)*stage.h/box.height)}
   const ghost=el('ghost');if(!drag.active){clearPick(ice);drag.active=true;const sprite=art.carried(drag.carry,g);const scale=world.getBoundingClientRect().width/stage.w;ghost.style.width=sprite.logicalWidth*scale+'px';ghost.style.height=sprite.logicalHeight*scale+'px';ghost.replaceChildren(sprite.canvas);ghost.hidden=ice;draw(g,0,head)}
@@ -293,7 +297,7 @@ async function open(){
  function renderControls(){
   if(drag||!assist||bookOpen)return
   const cc=el('controls'),group=g.groups[head],cup=selectedCup()
-  const serial=JSON.stringify([panel,head,g.view,g.basket,g.groups.map(h=>[h.pulls,h.pots,h.extraction?.lane]),g.pour?.slot,g.selected,g.source,g.foodIndex,g.cups,g.towel,g.drawer,g.bags,g.beans,g.ice,g.milk,g.milkTank,g.milkReserve,g.textures.airy,g.groups.map(h=>[h.dirty,!!h.flush]),!!g.steamJobs.silky,!!g.steamJobs.airy,g.raw,g.warm,!!g.bake,g.pressState,g.microReady,!!g.microwave,g.teaReady,g.blendReady,!!g.brew,!!g.blend,g.teaStock,g.blendStock,g.orangeStock,g.orangeDock,...g.orangeReserve,!!g.citrus,g.stock,g.reserve,g.lidStock,g.lidReserve,g.dirty.length,g.washRack.length,!!g.wash,g.washed,availableGuests(),g.serviceHead,g.pressSlots.map(s=>s.state),g.ovenSlots.map(s=>s.state)])
+  const serial=JSON.stringify([panel,head,g.view,g.basket,g.groups.map(h=>[h.pulls,h.pots,h.extraction?.lane]),g.pour?.slot,g.selected,g.source,g.foodIndex,g.cups,g.towel,g.drawer,g.bags,g.beans,g.ice,g.milk,g.milkTank,g.milkReserve,g.textures.airy,g.groups.map(h=>[h.dirty,!!h.flush]),!!g.steamJobs.silky,!!g.steamJobs.airy,g.raw,g.warm,!!g.bake,g.pressState,g.microReady,!!g.microwave,g.microLoaded,g.microDoorOpen,g.dipJob?.flavor,g.dipJob?g.tick>=g.dipJob.end:false,g.teaReady,g.blendReady,!!g.brew,!!g.blend,g.teaStock,g.blendStock,g.orangeStock,g.orangeDock,...g.orangeReserve,!!g.citrus,g.stock,g.reserve,g.lidStock,g.lidReserve,g.dirty.length,g.washRack.length,!!g.wash,g.washed,availableGuests(),g.serviceHead,g.pressSlots.map(s=>s.state),g.ovenSlots.map(s=>s.state)])
   if(serial===signature)return;signature=serial
   const body=document.createDocumentFragment()
   const row=(...actions:Action[])=>{const r=tag('div','','row');for(const item of actions){const n=button(item.label,item.fn,item.aria??item.label);n.disabled=!!item.off;if(item.on)n.setAttribute('aria-pressed','true');attach(n,item.carry,item.dest);r.append(n)}body.append(r)}
@@ -348,7 +352,7 @@ async function open(){
    row(command('Load cornetto',{action:'load'}),command(g.warm?'Collect · '+g.warm:g.bake?'Baking…':'Bake · '+g.raw,{action:'oven'}))
    row(command('Load panino',{action:'sandwich'}),command('Add pesto',{action:'pesto'}))
    row(command(g.pressState==='ready'?'Collect panino':g.press?'Grilling…':'Close press',{action:'press'}),command('Take brownie',{action:'brownie'}))
-   if(!g.kitchen)row(command(g.microReady?'Collect warmed':g.microwave?'Warming…':'Warm cornetto',{action:'heat'}))
+   if(!g.kitchen)row(command(microLabel(g),{action:'microwavePress'}))
    row(...g.towel.map((f,i)=>command(f?cfg.foods[f.food].name:'Space '+(i+1),{action:'food',slot:i},{on:g.source==='food'&&g.foodIndex===i,carry:f?{kind:'food',slot:i}:undefined})))
   }else{
    saucers();row(...g.towel.map((f,i)=>command(f?cfg.foods[f.food].name:'Food '+(i+1),{action:'food',slot:i},{carry:f?{kind:'food',slot:i}:undefined,on:g.source==='food'&&g.foodIndex===i})))
@@ -361,7 +365,7 @@ async function open(){
 
  let hotKey=''
  function hotspots(){
-  const key=[g.binLoad,...g.shotReserve,...g.foodReserve.map(f=>f?.food),!!g.compacting,g.bags,...holders.map(b=>g.stock[stockKey(b.cup,b.size)]),...Object.values(g.lidStock),...Object.values(g.lidReserve),g.view,!!g.steamJobs.silky,!!g.steamJobs.airy,g.milkTank,g.textures.airy,g.textures.silky,g.cups[g.selected]?.size,g.groups.map(v=>[v.dirty,!!v.flush,v.extraction?.shot,v.extraction?.lane,v.pulls]),!!g.pour,g.tick===0,!!g.fridgeDoor,!!g.milkRefill,!!g.turn,g.basket,g.serviceHead,g.selected,g.groups.map(h=>h.pots.join('-')).join('/'),g.cups.map(c=>c?.uid),g.towel.map(f=>f?.food),g.drawer,g.ice,!!g.iceRefill,g.teaStock,g.blendStock,g.orangeStock,g.orangeDock,...g.orangeReserve,!!g.citrus,g.teaReady,g.blendReady,g.warm,g.overbaked,g.ovenSlots.map(s=>g.hotUrgent(s)),g.pressSlots.map(s=>g.hotUrgent(s)),placingPesto,...g.ovenSlots.map(s=>s.state),...g.pressSlots.map(s=>s.state+Number(s.pesto)+Number(!!s.pestoJob))].join('|')
+  const key=[supplyMask(g,'raw'),supplyMask(g,'panino'),g.microReady,!!g.microwave,g.microLoaded,g.microDoorOpen,g.dipJob?.flavor,g.dipJob?g.tick>=g.dipJob.end:false,g.binLoad,...g.shotReserve,...g.foodReserve.map(f=>f?.food),!!g.compacting,g.bags,...holders.map(b=>g.stock[stockKey(b.cup,b.size)]),...Object.values(g.lidStock),...Object.values(g.lidReserve),g.view,!!g.steamJobs.silky,!!g.steamJobs.airy,g.milkTank,g.textures.airy,g.textures.silky,g.cups[g.selected]?.size,g.groups.map(v=>[v.dirty,!!v.flush,v.extraction?.shot,v.extraction?.lane,v.pulls]),!!g.pour,g.tick===0,!!g.fridgeDoor,!!g.milkRefill,!!g.turn,g.basket,g.serviceHead,g.selected,g.groups.map(h=>h.pots.join('-')).join('/'),g.cups.map(c=>c?.uid),g.towel.map(f=>f?.food),g.drawer,g.ice,!!g.iceRefill,g.teaStock,g.blendStock,g.orangeStock,g.orangeDock,...g.orangeReserve,!!g.citrus,g.teaReady,g.blendReady,g.warm,g.overbaked,g.ovenSlots.map(s=>g.hotUrgent(s)),g.pressSlots.map(s=>g.hotUrgent(s)),placingPesto,...g.ovenSlots.map(s=>s.state),...g.pressSlots.map(s=>s.state+Number(s.pesto)+Number(!!s.pestoJob))].join('|')
   if(key===hotKey||drag)return;hotKey=key
   const target=el('targets');target.replaceChildren();if(g.turn)return
   function hit(name:string,x:number,y:number,w:number,h:number,fn:()=>void,carry?:Carry,dest?:string){
@@ -545,12 +549,15 @@ async function open(){
   }
   hit('Milk fridge',fridge.x,fridge.y,fridge.w,fridge.h,()=>{choose('Drinks');act({action:'refillMilk'})})
   for(const kind of ['raw','panino'] as const){
-   const station=kind==='raw'?'oven':'press',pt=frontSupplyTouch(kind)
-   hit(kind==='raw'?'Cornetto supply box':'Panini supply box',pt.x,pt.y,pt.w,pt.h,()=>{choose('Food');act({action:kind==='raw'?'load':'sandwich'})},{kind:'supply',station})
+   const station=kind==='raw'?'oven':'press',mask=supplyMask(g,kind)
+   for(const [sourceSeat,pt] of supplySeats(kind).entries())if(mask&(1<<sourceSeat)){
+    hit((kind==='raw'?'Cornetto':'Panino')+' supply '+(sourceSeat+1),pt.x+pt.w/2,pt.y+pt.h/2,pt.w,pt.h,()=>{choose('Food');act({action:kind==='raw'?'load':'sandwich',sourceSeat})},{kind:'supply',station,sourceSeat})
+   }
   }
   for(const seat of miniRack){if(seat.food==='brownie'||seat.food==='madeleine'||seat.food==='cookie'||seat.food==='chips'){const food=seat.food;hit(cfg.foods[food].name,seat.x,seat.y-19,56,40,()=>{choose('Food');act({action:'snack',food})},undefined,food==='brownie'?'brownie':undefined)}}
   appliance('oven',frontHot.oven)
-  hit('Microwave',1190,505,113,126,()=>{choose('Food');act({action:'heat'})})
+  {const pt=microwaveTouch(),n=hit(microLabel(g),pt.x,pt.y,pt.w,pt.h,()=>{choose('Food');act({action:'microwavePress'})});n.style.clipPath=pt.clip;n.disabled=!!g.microwave}
+  for(const [i,flavor] of dipFlavors.entries()){const pt=dipTouch(i),n=hit(flavor.replaceAll('_',' ')+' dip',pt.x,pt.y,pt.w,pt.h,()=>{if(g.dipJob){if(g.dipJob.flavor===flavor)act({action:'dipTake'});return}if(g.source==='food')act({action:'dip',slot:g.foodIndex,flavor});else say('Drag a baked cornetto into a well')},undefined,'dipWell/'+i);n.style.clipPath=pt.clip}
   appliance('press',frontHot.press)
   const ice=hit(g.iceRefill?'Refilling ice well':g.ice?'Scoop ice · '+g.ice+' / '+cfg.capacity.ice:'Refill ice well',iceTouch.x,iceTouch.y,iceTouch.w,iceTouch.h,()=>{choose('Drinks');if(g.iceRefill)return;if(!g.ice)act({action:'refillIce'});else applyIngredient('ice')},g.ice&&!g.iceRefill?{kind:'add',add:'ice'}:undefined)
   ice.append(tag('span',g.ice+' / '+cfg.capacity.ice,'stock-count ice-count'))
@@ -579,12 +586,12 @@ async function open(){
   const parent=el('customers')
   if(key!==ticketKey){ticketKey=key;parent.replaceChildren();for(const i of ids){
    const o=cfg.orders[i],v=g.guests[i],x=serveX[o.spot],fn=()=>{if(offered){act({action:'serve',...offered,guest:i});return}toggleBook(true);guide.follow(g,i);if(g.source==='cup'?g.canServe(i,'cup',g.selected,false):g.canServe(i,'food',g.foodIndex,false))act({action:'guest',guest:i})}
-   const guest=button('',fn,'Serve '+o.name);guest.className='guest';Object.assign(guest.style,{left:(x-75)/stage.w*100+'%',top:'25%',width:'9%',height:'32%'});attach(guest,undefined,'guest/'+i)
+   const guest=button('',fn,'Serve '+o.name);guest.className='guest';Object.assign(guest.style,{left:(x-75)/stage.w*100+'%',top:'25%',width:'9%',height:'13%'});attach(guest,undefined,'guest/'+i)
    const ticket=button('',()=>{if(offered){fn();return}toggleBook(true);guide.follow(g,i);if(!o.drink||g.guests[i].gotDrink)fn()},o.name+' · '+orderName(i));ticket.className='ticket';ticket.style.left=x/stage.w*100+'%';ticket.style.bottom='76%';attach(ticket,undefined,'guest/'+i)
    ticket.append(tag('span',String(orderNumber(i)),'order-number'));ticket.append(tag('small',o.mode==='To go'?ounces(o.size)+' · To go':'Dine in'))
    const icons=tag('span','','ticket-icons');ticket.append(icons)
    if(o.drink&&!v.gotDrink){const r=cfg.recipes[o.drink];const cup=o.mode==='To go'?r.travelCup:r.cup,im=new Image();im.src=cup==='mug'?'/counter/mug-empty.webp':activeCupPath(activeCupId(cup,o.size));im.alt=cfg.cups[cup];icons.append(im);ticket.append(tag('small',cfg.cups[cup],'ticket-vessel'))}
-   if(o.food&&!v.gotFood){const im=new Image();im.alt='';im.src=['madeleine','cookie','chips','brownie'].includes(o.food)?'/empire_snacks/empire_'+o.food+'.webp':'/counter/'+(o.food==='pesto'?'grilled-pesto':o.food)+'.webp';icons.append(im)}
+   if(o.food&&!v.gotFood){const im=new Image();im.alt='';im.src=dipFoodPath(o.food)??(['madeleine','cookie','chips','brownie'].includes(o.food)?'/empire_snacks/empire_'+o.food+'.webp':'/counter/'+(o.food==='pesto'?'grilled-pesto':o.food)+'.webp');icons.append(im)}
    ticket.append(tag('strong',orderName(i)),tag('i'));ticket.dataset.guest=String(i);parent.append(guest,ticket)
   }}
   for(const n of parent.querySelectorAll<HTMLElement>('.ticket')){const i=Number(n.dataset.guest),f=g.guests[i].left/g.ticks(cfg.orders[i].patience),bar=n.lastElementChild as HTMLElement;const heldItem=drag?.active?drag.carry:offered;const eligible=!!heldItem&&(heldItem.kind==='food'||heldItem.kind==='cup')&&g.canServe(i,heldItem.kind,heldItem.slot,true);n.classList.toggle('eligible',eligible);bar.style.transform='scaleX('+f+')';bar.style.background=f<.2?'#bd5533':f<.5?'#bb893c':'#6d874d'}
@@ -605,13 +612,14 @@ async function open(){
   for(const {order} of foodOrders){
    const food=order.food!,label=cfg.foods[food].name
    const n=button('',()=>act({action:'to',view:order.end}),'Go to '+order.name+' at '+order.end)
-   const im=new Image();im.alt='';im.src=['madeleine','cookie','chips','brownie'].includes(food)?'/empire_snacks/empire_'+food+'.webp':'/counter/'+(food==='pesto'?'grilled-pesto':food)+'.webp'
+   const im=new Image();im.alt='';im.src=dipFoodPath(food)??(['madeleine','cookie','chips','brownie'].includes(food)?'/empire_snacks/empire_'+food+'.webp':'/counter/'+(food==='pesto'?'grilled-pesto':food)+'.webp')
    n.append(tag('small',order.end+' · '+order.name),im,tag('strong',label),tag('small',order.mode));checks.append(n)
   }
   if(!foodOrders.length)for(const end of unread)checks.append(button(end+' · Take order',()=>act({action:'to',view:end})))
  }
  let previousView=g.view
  function sync(){
+  const dipWanted=!g.kitchen&&(dipHover||!!g.dipJob);if(dipWanted!==dipAudible){dipAudible=dipWanted;if(sound&&!paused)music.dipSlide()}
   const payment=g.lastPayment,receipt=el('counter-payment')
   const order=payment?cfg.orders[payment.guest]:undefined
   const visible=payment&&order&&g.view===order.end&&!g.turn&&g.tick-payment.at<g.ticks(cfg.stations.departure)

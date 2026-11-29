@@ -2,6 +2,7 @@ import {cupsX,stageCupY,vesselHeight,milkSpouts,finishSources,heads,stage,foodBi
 import {frontFoodSeat,pocketSeat,servicePass} from './service-pass.ts'
 import {rackSeat,frontHot,frontPressPoint,type HotRect} from './hot-appliance.ts'
 import type {Drink,Texture,HotBay} from './bench.ts'
+import {supplyBounds} from './modular-live.ts'
 
 /** Center-based logical rectangles shared by the DOM and regression tests. */
 export type TouchBox={x:number;y:number;w:number;h:number}
@@ -10,7 +11,7 @@ export function milkTouch(texture:Texture){
  return {steam:{x,y:265,w:45,h:38},pitcher:{x,y:milkSpouts[texture].y-22,w:45,h:52},pour:{x,y:397,w:45,h:32}}
 }
 export function syrupTouch(key:Syrup):TouchBox{
- const p=finishSources[key];return {x:p.x,y:p.y-p.h/2,w:40,h:p.h}
+ const p=finishSources[key];return {x:p.x,y:p.y-p.h/2,w:32,h:p.h}
 }
 export function saucerTouch(i:number,c:Pick<Drink,'cup'|'size'>|null):TouchBox{
  const h=c?vesselHeight(c.cup,c.size):66
@@ -69,7 +70,7 @@ export function applianceTouch(station:HotBay,box:HotRect,count:number){
  return {slots,bezel:bezelTouch(outer,interior)}
 }
 export function frontSupplyTouch(kind:keyof typeof foodBins):TouchBox{
- const p=miniRack.find(p=>p.food===kind)!;return {x:p.x,y:p.y-19,w:56,h:40}
+ return supplyBounds(kind)
 }
 export function citrusTouch(){
  const p=citrusPress,j=p.carafe

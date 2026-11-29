@@ -1,4 +1,5 @@
 import {isTopping,type Add} from './bench.ts'
+import {modularArt} from './modular-live.ts'
 import {iceScoopHome} from './ice-service.ts'
 import {juiceSeat} from './service-pass.ts'
 import {frontGalley} from './galley-layout.ts'
@@ -19,7 +20,7 @@ export function tool(action:Exclude<PourAction,'water'>,head:number,lane:number)
  if(action==='milk'||action==='foam')return {home:action==='milk'?milkSpouts.silky:milkSpouts.airy,key:'new-milk-pitcher',h:40,lip:[-.46,-.92],tilt:action==='foam'?-1.08:-.78,color:action==='foam'?'#fff4dc':'#f6e6ca'}
  if(isTopping(action))return {home:toppingSources[action],key:toppingAsset[action],h:toppingSources[action].h,lip:[0,-.90],tilt:0,color:action==='strawberryDrizzle'?'#b6334d':action==='caramelDrizzle'?'#ae6e29':action==='cinnamonDust'?'#b06b39':'#4c2c20'}
  const pump=action!=='coldmilk'
- return {home:finishSources[action],key:pump?action:'new-milk-carton',h:finishSources[action].h,lip:pump?[-.49,-.89]:[-.34,-.94],tilt:pump?0:-.91,color:action==='cherry'?'#9d243b':action==='vanilla'?'#dbb16a':action==='caramel'?'#b67a39':action==='cocoa'?'#583021':action==='matcha'?'#879c60':'#f3ead8'}
+ return {home:finishSources[action],key:pump?action:modularArt.milk.assets[0],h:finishSources[action].h,lip:pump?[-.49,-.89]:[-.34,-.94],tilt:pump?0:-.91,color:action==='cherry'?'#9d243b':action==='vanilla'?'#dbb16a':action==='caramel'?'#b67a39':action==='cocoa'?'#583021':action==='matcha'?'#879c60':'#f3ead8'}
 }
 
 // Register the painted lip to the stream. The entire tool follows one continuous path.

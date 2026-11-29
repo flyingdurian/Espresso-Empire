@@ -22,6 +22,7 @@ export class CafeAudio{
  readonly score=new CafeScore()
  private enabled=true
  private observed?:Bench
+ private microRunning=false
  private guestVoices=new GuestVoices()
  private voiceClips=new Map<string,AudioBuffer>()
  private steaming={silky:false,airy:false}
@@ -67,7 +68,7 @@ export class CafeAudio{
  machines(g:Bench){
   const ctx=this.ctx;if(!ctx)return
   if(this.observed!==g){
-   this.spentGroups.clear();this.observed=g;this.hotStates.clear();this.lastState.clear();this.strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
+   this.microRunning=false;this.spentGroups.clear();this.observed=g;this.hotStates.clear();this.lastState.clear();this.strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
    this.heardPours=new WeakSet();this.heardSnaps=new WeakSet();this.steaming={silky:false,airy:false}
   }
   for(const [key,station] of Object.entries(motors)){
@@ -86,6 +87,8 @@ export class CafeAudio{
     this.loops.set(name,{source,gain})
    }
   }
+  if(this.microRunning&&!g.microwave&&g.microReady)this.modularDing()
+  this.microRunning=!!g.microwave
   let milkReady=false
   for(const texture of ['silky','airy'] as const){
    if(this.steaming[texture]&&!g.steamJobs[texture])milkReady=true
@@ -116,6 +119,14 @@ export class CafeAudio{
 
  }
 
+ dipSlide(){
+  const ac=this.ctx;if(!ac||!this.enabled)return
+  const t=ac.currentTime,buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.23),ac.sampleRate),d=buf.getChannelData(0)
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*.15
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();n.buffer=buf;f.type='bandpass';f.frequency.value=1250;f.Q.value=.7;v.gain.value=.24;n.connect(f);f.connect(v);v.connect(ac.destination);n.start(t)
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(720,t+.17);o.frequency.exponentialRampToValueAtTime(430,t+.25);g.gain.setValueAtTime(.045,t+.17);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(ac.destination);o.start(t+.17);o.stop(t+.28)
+ }
+ private modularDing(){const ac=this.ctx;if(!ac||!this.enabled)return;const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=1046;v.gain.setValueAtTime(.10,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.55);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.55)}
  private observeWorkflow(g:Bench){
   const cycle=g.basketCycle
   if(cycle&&this.strike.start!==cycle.start){

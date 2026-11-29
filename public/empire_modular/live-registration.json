@@ -1,0 +1,675 @@
+{
+  "center": {
+    "active": true,
+    "gameplay": false,
+    "rect": [
+      1466,
+      391,
+      187,
+      120
+    ],
+    "states": {
+      "empty": "empire_center_two_tier_divider.webp",
+      "filled": "empire_center_two_tier_filled.webp"
+    },
+    "rows": [
+      {
+        "id": "cornetto",
+        "source": "public/counter/raw.webp",
+        "itemSprite": "empire_center_two_tier_cornetto_source.webp",
+        "states": {
+          "0": "empire_center_two_tier_cornetto_00.webp",
+          "1": "empire_center_two_tier_cornetto_01.webp",
+          "2": "empire_center_two_tier_cornetto_02.webp",
+          "3": "empire_center_two_tier_cornetto_03.webp",
+          "4": "empire_center_two_tier_cornetto_04.webp",
+          "5": "empire_center_two_tier_cornetto_05.webp",
+          "6": "empire_center_two_tier_cornetto_06.webp",
+          "7": "empire_center_two_tier_cornetto_07.webp",
+          "8": "empire_center_two_tier_cornetto_08.webp",
+          "9": "empire_center_two_tier_cornetto_09.webp",
+          "10": "empire_center_two_tier_cornetto_10.webp",
+          "11": "empire_center_two_tier_cornetto_11.webp",
+          "12": "empire_center_two_tier_cornetto_12.webp",
+          "13": "empire_center_two_tier_cornetto_13.webp",
+          "14": "empire_center_two_tier_cornetto_14.webp",
+          "15": "empire_center_two_tier_cornetto_15.webp"
+        },
+        "slots": [
+          {
+            "id": "cornetto_0",
+            "x": 1482.0,
+            "y": 474.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1501,
+              486
+            ]
+          },
+          {
+            "id": "cornetto_1",
+            "x": 1564.0,
+            "y": 484.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1583,
+              496
+            ]
+          },
+          {
+            "id": "cornetto_2",
+            "x": 1512.0,
+            "y": 490.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1531,
+              502
+            ]
+          },
+          {
+            "id": "cornetto_3",
+            "x": 1597.0,
+            "y": 498.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1616,
+              510
+            ]
+          }
+        ],
+        "rect": [
+          1466,
+          391,
+          187,
+          120
+        ],
+        "tier": "lower"
+      },
+      {
+        "id": "panino",
+        "source": "public/counter/panino.webp",
+        "itemSprite": "empire_center_two_tier_panino_source.webp",
+        "states": {
+          "0": "empire_center_two_tier_panino_00.webp",
+          "1": "empire_center_two_tier_panino_01.webp",
+          "2": "empire_center_two_tier_panino_02.webp",
+          "3": "empire_center_two_tier_panino_03.webp",
+          "4": "empire_center_two_tier_panino_04.webp",
+          "5": "empire_center_two_tier_panino_05.webp",
+          "6": "empire_center_two_tier_panino_06.webp",
+          "7": "empire_center_two_tier_panino_07.webp",
+          "8": "empire_center_two_tier_panino_08.webp",
+          "9": "empire_center_two_tier_panino_09.webp",
+          "10": "empire_center_two_tier_panino_10.webp",
+          "11": "empire_center_two_tier_panino_11.webp",
+          "12": "empire_center_two_tier_panino_12.webp",
+          "13": "empire_center_two_tier_panino_13.webp",
+          "14": "empire_center_two_tier_panino_14.webp",
+          "15": "empire_center_two_tier_panino_15.webp"
+        },
+        "slots": [
+          {
+            "id": "panino_0",
+            "x": 1483.0,
+            "y": 416.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1501,
+              428
+            ]
+          },
+          {
+            "id": "panino_1",
+            "x": 1565.0,
+            "y": 426.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1583,
+              438
+            ]
+          },
+          {
+            "id": "panino_2",
+            "x": 1513.0,
+            "y": 432.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1531,
+              444
+            ]
+          },
+          {
+            "id": "panino_3",
+            "x": 1598.0,
+            "y": 443.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1616,
+              455
+            ]
+          }
+        ],
+        "rect": [
+          1466,
+          391,
+          187,
+          120
+        ],
+        "tier": "upper"
+      }
+    ],
+    "sourceHashes": {
+      "public/counter/raw.webp": "586d5715496ee8c32828c518ec6f146c8b19dbb92743fbe2686ebebd9841bdec",
+      "public/counter/panino.webp": "12256fb895ca1708cb2dc4737fc674ad1f4ff240ae1624f7ab581a5485cadcb9"
+    },
+    "capacityPerRow": 4,
+    "layout": "two-tier panino upper / cornetto lower, 2x2 each; review only",
+    "reviewOnly": true,
+    "boundary2x": null,
+    "drawOrder": "divider, upper panino mask, lower cornetto mask; original raw sprite on lift",
+    "productionNote": "Keep original oven/press load animation and production capacities; no microwave routing for these raw items.",
+    "divider": "empire_center_two_tier_divider.webp",
+    "fourthCompartmentGuardY": 512,
+    "sourceTexture": "embedded context; translated original cabinet brass shelf",
+    "sourceTextureSHA256": "6d597e74595097bf1557868f2c0da0b5df8e99ac86f87e2d73f5843d8eef6cfa",
+    "fourthOpeningAuditPolygon": [
+      [
+        1469,
+        531
+      ],
+      [
+        1650,
+        546
+      ],
+      [
+        1650,
+        652
+      ],
+      [
+        1469,
+        625
+      ]
+    ],
+    "assetSHA256": {
+      "empire_center_two_tier_divider.webp": "da9d0aa318a511a5ef601c5b60ed71aa26fcf33ea92ac0187082e662adad4d13",
+      "empire_center_two_tier_cornetto_source.webp": "586d5715496ee8c32828c518ec6f146c8b19dbb92743fbe2686ebebd9841bdec",
+      "empire_center_two_tier_cornetto_00.webp": "3c273a594b2d70af3603da73bb212eb5577c4db61bd53f524a234a2cd4d81452",
+      "empire_center_two_tier_cornetto_01.webp": "7c2e54842625a0441006d32232bede174f76dc7c95e735582dec06a2d10580ef",
+      "empire_center_two_tier_cornetto_02.webp": "3c47f02add46273497c470f9cf5818a707560954797fda5676fbe6bd71c38f90",
+      "empire_center_two_tier_cornetto_03.webp": "2522df89614c523ebb5815324dc3a810c2f902a6196f4e697adbef53b1bf4df8",
+      "empire_center_two_tier_cornetto_04.webp": "548bbdc500e27144450ee3c710be40c2a71a5855e804acdef744f53a2d58104b",
+      "empire_center_two_tier_cornetto_05.webp": "15562d795c70a9c5b7fe0da26b05f900964a56dd150a08803b4a2e9d47bffeb3",
+      "empire_center_two_tier_cornetto_06.webp": "55c5e48c512a249d4a459e6cd2f5cd2f3701c246290d2526475594ab767f04d2",
+      "empire_center_two_tier_cornetto_07.webp": "2ef1969224e04450c07071071a359dfe66aa16f87db1f6fd5399327f6f101a58",
+      "empire_center_two_tier_cornetto_08.webp": "129e5e114fa3ad6497aafc0147ba7243c9e640a7231472b107eb152ccf4b91f9",
+      "empire_center_two_tier_cornetto_09.webp": "f548ea39e0fbe1ce115b4b024a995e0717b555ed63bc2ab2d5d648a47fa37840",
+      "empire_center_two_tier_cornetto_10.webp": "360a1fda747ffb49eba0d45de0abcfb8af15a9aad829814087798986567a9c25",
+      "empire_center_two_tier_cornetto_11.webp": "5017d6d3dee75e9e010b78d926e6b651483ece7693b4367aaef0d83e2a3eefe3",
+      "empire_center_two_tier_cornetto_12.webp": "8847962add8e02313a7d19562a4d02fb841a79e9bd150a28de7dae1619e47b73",
+      "empire_center_two_tier_cornetto_13.webp": "4053a129658ba93b49088d0226124d3bf710141c3f47f99e30edfcd0304bc14a",
+      "empire_center_two_tier_cornetto_14.webp": "f3627b31e01eb00dd34c730efcc7414302c6cf3af65732b44b78c66d9126abac",
+      "empire_center_two_tier_cornetto_15.webp": "dc02b7c99ed3cbf93726188b03ec15be2d93e2065c6d0e69d10d1cd5cdcd19e5",
+      "empire_center_two_tier_panino_source.webp": "12256fb895ca1708cb2dc4737fc674ad1f4ff240ae1624f7ab581a5485cadcb9",
+      "empire_center_two_tier_panino_00.webp": "3c273a594b2d70af3603da73bb212eb5577c4db61bd53f524a234a2cd4d81452",
+      "empire_center_two_tier_panino_01.webp": "f2e740c2aa3bab445d8ef3b1869b057401de212a10471512716059613e8eb05f",
+      "empire_center_two_tier_panino_02.webp": "bb3e861fa00c5de080dbdcd334349ec4c3948f05eaea3e280770a9ed42a8ed74",
+      "empire_center_two_tier_panino_03.webp": "78ec2c8e7a6e4067ce23d87992ef37a95df7ce53cffc6c37691375c36986c5db",
+      "empire_center_two_tier_panino_04.webp": "24b28567f89acbbf7d8eb6433b66340d176a3720e7f44311b5b787a6d8502e0f",
+      "empire_center_two_tier_panino_05.webp": "70a51ba5ed2c47f5258ba9b512bcc087ec84a35b272dcc48feafd068442f5999",
+      "empire_center_two_tier_panino_06.webp": "86971e35b9acc72d9709d114edd56104ed0c81512bf3cacddd9433953e4ab4f6",
+      "empire_center_two_tier_panino_07.webp": "5527734eba09fd1ee256baec122e62879dab4e4dc8d970fdd84b431e6d4a02ae",
+      "empire_center_two_tier_panino_08.webp": "6a07065807f29fdd2eda7fd147ad5fd8fa745a0e10d098506b4b53738e52cd6a",
+      "empire_center_two_tier_panino_09.webp": "d98838fd1888e49d14ca7fa54df4a620c5150cf147d6f7eba9473fb412c58545",
+      "empire_center_two_tier_panino_10.webp": "2cb15a8179a912cd69af517d8001532e719d90521be390d723d0362aed878d7e",
+      "empire_center_two_tier_panino_11.webp": "cf7f9293bc21618777ddc07a0c504f75b43466f6802ffe62ed59beacff515e23",
+      "empire_center_two_tier_panino_12.webp": "a7780dc83b4b861ff3a3c2f1a5fd208aa510e96eae6a198065110bd7f28fe88e",
+      "empire_center_two_tier_panino_13.webp": "512eba70d453df598d1cd733f899ccf9d44ae9bb9e09b48000093869e1885039",
+      "empire_center_two_tier_panino_14.webp": "e4ffbda1ac3ed2522b1af62e9ea007c174e01b0312735d1b81018324073d42f8",
+      "empire_center_two_tier_panino_15.webp": "a512360a2c585a4667eec19bfe4218fc47caab6ca73437cd324314a3c30a3301",
+      "empire_center_two_tier_filled.webp": "ef6e5489b76f9090bdf3c727bd5f66ec09c870ac05ccb4814cc04f53765890bd"
+    }
+  },
+  "dip": {
+    "enabledForReview": true,
+    "layout": "2x2",
+    "rect": [
+      1320,
+      660,
+      235,
+      115.1960784314
+    ],
+    "states": {
+      "empty": "empire_dip_refined_2x2_empty.webp",
+      "filled": "empire_dip_refined_2x2_filled.webp"
+    },
+    "flavors": [
+      {
+        "id": "strawberry",
+        "label": "Strawberry",
+        "color": "#d94558",
+        "sprite": "empire_polish_cornetto_strawberry.webp"
+      },
+      {
+        "id": "melted_chocolate",
+        "label": "Melted chocolate",
+        "color": "#62301c",
+        "sprite": "empire_polish_cornetto_melted_chocolate.webp"
+      },
+      {
+        "id": "hazelnut",
+        "label": "Hazelnut",
+        "color": "#b17943",
+        "sprite": "empire_polish_cornetto_hazelnut.webp"
+      },
+      {
+        "id": "vanilla_bean",
+        "label": "Vanilla bean",
+        "color": "#e5d0a3",
+        "sprite": "empire_polish_cornetto_vanilla_bean.webp"
+      }
+    ],
+    "wellCenters": [
+      [
+        254,
+        107
+      ],
+      [
+        400,
+        118
+      ],
+      [
+        221,
+        170
+      ],
+      [
+        376,
+        185
+      ]
+    ],
+    "base": "empire_dip_refined_2x2_empty.webp",
+    "stateRule": "Exactly two base plates (empty, filled); glass state and dipped pastry rendered independently.",
+    "interaction": "Baked pastry enters station: slide left into a slim recessed glass pocket with slide sound. Exact well drop queues until fully open; close on departure or retrieval; empty wells reject.",
+    "artSource": "Approved pastry station concept; exposed painted brass flange, dip surfaces, trim and glass extracted from reference; hidden chocolate rail/pocket reconstructed from other painted source pixels; empty cavity surfaces reconstructed using existing recessed brass asset. No full-scene generated imagery.",
+    "reviewPastryHome": [
+      1305,
+      653
+    ],
+    "cover": "empire_dip_refined_2x2_glass.webp",
+    "coverParked": "empire_dip_refined_2x2_glass_parked.webp",
+    "lip": "empire_dip_refined_2x2_front_lip.webp",
+    "nativeSize": [
+      510,
+      250
+    ],
+    "wellPolygons": [
+      [
+        [
+          201,
+          77
+        ],
+        [
+          324,
+          87
+        ],
+        [
+          305,
+          134
+        ],
+        [
+          180,
+          125
+        ]
+      ],
+      [
+        [
+          344,
+          88
+        ],
+        [
+          473,
+          100
+        ],
+        [
+          456,
+          148
+        ],
+        [
+          322,
+          139
+        ]
+      ],
+      [
+        [
+          167,
+          138
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          280,
+          202
+        ],
+        [
+          140,
+          191
+        ]
+      ],
+      [
+        [
+          316,
+          151
+        ],
+        [
+          456,
+          164
+        ],
+        [
+          441,
+          222
+        ],
+        [
+          286,
+          210
+        ]
+      ]
+    ],
+    "slideMs": 360,
+    "slideVectorNative": [
+      -322,
+      -24
+    ],
+    "coverClipNative": [
+      [
+        155,
+        52
+      ],
+      [
+        498,
+        78
+      ],
+      [
+        473,
+        236
+      ],
+      [
+        91,
+        205
+      ]
+    ],
+    "revision": "Slimmed left channel to 48% of previous width; neutralized dark channel/cover hardware, reduced left grip; original wells and dimensions retained; translated toward front edge."
+  },
+  "microwave": {
+    "rect": [
+      1112.2,
+      16.528,
+      89.6,
+      174.94400000000002
+    ],
+    "surround": "empire_microwave_far_left_surround.webp",
+    "assets": {
+      "open": "empire_microwave_far_left_open.webp",
+      "heating": "empire_microwave_far_left_heating.webp",
+      "done": "empire_microwave_far_left_done.webp"
+    },
+    "hitbox": {
+      "x": 1117.8,
+      "y": 27.616,
+      "w": 78.4,
+      "h": 152.768
+    },
+    "windows": {
+      "open": [
+        [
+          1126.6446,
+          117.71095
+        ],
+        [
+          1168.2818,
+          74.26194
+        ],
+        [
+          1168.2818,
+          117.02466
+        ],
+        [
+          1126.6446,
+          157.81992
+        ]
+      ],
+      "closed": [
+        [
+          1126.0354,
+          118.96143
+        ],
+        [
+          1168.956,
+          72.91048
+        ],
+        [
+          1168.956,
+          118.85055
+        ],
+        [
+          1126.0354,
+          162.63462
+        ]
+      ]
+    },
+    "itemSeat": [
+      1145.9971,
+      131.85673
+    ],
+    "itemSize": [
+      24.64,
+      16.016000000000005
+    ],
+    "durationMs": 10000,
+    "sound": "single ding at completion",
+    "transitions": {
+      "open": "load item then press to heat",
+      "heating": "timer completes once; clicks ignored",
+      "done": "press opens door; item stays until picked up"
+    },
+    "gameplay": false,
+    "source": "public/station/microwave.webp + microwave-open.webp (original painted sprites; lit cavity derived from open source)",
+    "hitPolygon": [
+      [
+        1117.8,
+        108.928
+      ],
+      [
+        1196.2,
+        27.616
+      ],
+      [
+        1196.2,
+        120.016
+      ],
+      [
+        1117.8,
+        180.384
+      ]
+    ],
+    "reviewLoadSprite": "empire_kitchen_raw_cornetto.webp",
+    "location": "far-left visible upper red cupboard; original adjacent panel restored by not drawing former overlay",
+    "productionGameplay": false,
+    "scaleFromPrior": 1.12,
+    "heightScaleFromPrior": 1.1
+  },
+  "shell": {
+    "asset": "empire_rear_counter_shell_warm.webp",
+    "rect": [
+      524,
+      360,
+      586,
+      187
+    ]
+  },
+  "compatibilityCaddies": [
+    {
+      "asset": "empire_lock_caddy_sauce.webp",
+      "lip": "empire_lock_caddy_sauce_lip.webp",
+      "rect": [
+        548,
+        425,
+        188,
+        41
+      ],
+      "anchors": [
+        [
+          579.96,
+          450.29
+        ],
+        [
+          621.32,
+          450.29
+        ],
+        [
+          662.68,
+          450.29
+        ],
+        [
+          704.04,
+          450.29
+        ]
+      ],
+      "itemH": 55,
+      "category": "sauce",
+      "ids": [
+        "caramel",
+        "strawberry",
+        "white_chocolate_mocha",
+        "honey"
+      ]
+    },
+    {
+      "asset": "empire_lock_caddy_powder2.webp",
+      "lip": "empire_lock_caddy_powder2_lip.webp",
+      "rect": [
+        918,
+        439,
+        82,
+        26
+      ],
+      "anchors": [
+        [
+          938.5,
+          453.94
+        ],
+        [
+          979.5,
+          453.94
+        ]
+      ],
+      "itemH": 49,
+      "category": "powder",
+      "ids": [
+        "vanilla_bean",
+        "matcha"
+      ]
+    }
+  ],
+  "ice": {
+    "rect": [
+      174,
+      644,
+      242,
+      100
+    ],
+    "sourceRect": [
+      1249.875,
+      635,
+      210.25,
+      90
+    ],
+    "infillRect": [
+      1198,
+      625,
+      314,
+      110
+    ],
+    "infillAsset": "empire_review_ice_old_infill.webp",
+    "rim": "empire_ice_brass_rim.webp",
+    "lip": "empire_ice_front_lip.webp",
+    "scoop": "empire_ice_scoop.webp",
+    "capacity": 6,
+    "reviewPlacement": "in front of espresso machine, knockbox remains to left; full stock review only",
+    "fullAsset": "empire_review_ice_full_relocated.webp"
+  },
+  "milk": {
+    "h": 116.875,
+    "seats": [
+      [
+        1169,
+        726
+      ],
+      [
+        1218,
+        756
+      ],
+      [
+        1267,
+        786
+      ],
+      [
+        1316,
+        812
+      ]
+    ],
+    "assets": [
+      "empire_milk_regular.webp",
+      "empire_milk_oat.webp",
+      "empire_milk_almond.webp",
+      "empire_milk_coconut.webp"
+    ],
+    "labels": [
+      "Whole milk",
+      "Oat milk",
+      "Almond milk",
+      "Coconut milk"
+    ],
+    "gameplay": false,
+    "scaleFromPrior": 1.1,
+    "hitboxWidth": 48.12500000000001,
+    "scaleFromBeforeRefinement": 1.5625,
+    "placement": "individual cartons grounded directly on diagonal marble edge; no tray, lip, mounts",
+    "rackRemoved": true,
+    "contactShadows": [
+      [
+        1169,
+        724,
+        47,
+        13
+      ],
+      [
+        1218,
+        754,
+        47,
+        13
+      ],
+      [
+        1267,
+        784,
+        47,
+        13
+      ],
+      [
+        1316,
+        810,
+        47,
+        13
+      ]
+    ],
+    "occlusionPolicy": "closed/visible only, suppress milk hit within syrup state plate rectangle; extended drawer can temporarily hide first carton cap; visible lower body remains selectable"
+  }
+}

@@ -528,6 +528,22 @@
     "chips": {
       "name": "Potato chips",
       "price": 6
+    },
+    "dip_strawberry": {
+      "name": "Strawberry cornetto",
+      "price": 9
+    },
+    "dip_melted_chocolate": {
+      "name": "Melted chocolate cornetto",
+      "price": 9
+    },
+    "dip_hazelnut": {
+      "name": "Hazelnut cornetto",
+      "price": 9
+    },
+    "dip_vanilla_bean": {
+      "name": "Vanilla bean cornetto",
+      "price": 9
     }
   }
 }

@@ -16,7 +16,7 @@ export function actionTimers(g:Bench,kitchen=g.kitchen):TimedAction[]{
  if(kitchen)add('wash','Wash',g.wash,rear.wash.x,rear.wash.y-75)
  if(!kitchen){
   add('grinder','Grind',g.grind,255,244)
-  add('micro','Warm',g.microwave,1180,449)
+  add('micro','Warm',g.microwave,1155,193)
   add('refill','Refill',g.milkRefill,1540,278)
   add('ice-refill','Ice',g.iceRefill,iceTouch.x,iceTouch.y-15)
   add('citrus','Juice',g.citrus,citrusPress.x,638)

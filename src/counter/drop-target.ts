@@ -8,7 +8,7 @@ export type DropCandidate<T>={target:T;dest:string;rect:DropRect}
  * Compare CSS-pixel distances, not DOM order; subpixel ties are ambiguous. */
 export function nearestDrop<T>(x:number,y:number,radius:number,candidates:DropCandidate<T>[]):T|null{
  if(radius<=0)return null
- const ranked=candidates.filter(c=>c.dest!=='bin').map(c=>({...c,distance:Math.hypot(
+ const ranked=candidates.filter(c=>c.dest!=='bin'&&!c.dest.startsWith('dipWell/')).map(c=>({...c,distance:Math.hypot(
   Math.max(0,c.rect.left-x,x-c.rect.right),Math.max(0,c.rect.top-y,y-c.rect.bottom)
  )})).filter(c=>c.distance<radius).sort((a,b)=>a.distance-b.distance)
  const best=ranked[0]
@@ -37,7 +37,7 @@ export function dropTarget(item:Carry,x:number,y:number,radius:number,usable:Des
  const candidates:DropCandidate<HTMLElement>[]=[]
  for(const n of world.querySelectorAll<HTMLElement>('[data-to]')){
   const dest=n.dataset.to!
-  if(dest==='bin'||!enabled(n,doc)||!usable(item,dest)||!n.getClientRects().length)continue
+  if(dest==='bin'||dest.startsWith('dipWell/')||!enabled(n,doc)||!usable(item,dest)||!n.getClientRects().length)continue
   const b=n.getBoundingClientRect(),rect={left:Math.max(b.left,bounds.left,frame.left),right:Math.min(b.right,bounds.right,frame.right),top:Math.max(b.top,bounds.top,frame.top),bottom:Math.min(b.bottom,bounds.bottom,frame.bottom)}
   if(rect.right<=rect.left||rect.bottom<=rect.top)continue
   candidates.push({target:n,dest,rect})

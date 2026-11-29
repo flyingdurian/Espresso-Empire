@@ -1,4 +1,6 @@
 import {drawActionTimers} from './action-timers.ts'
+import {modularArt,supplyOrigin,dippedFood} from './modular-live.ts'
+import {makeModularLive} from './modular-live-art.ts'
 import {reserveShell,reserveRecess,reservePocket,reserveLip} from './reserve-depth.ts'
 import {guestWalk,drawGait,leavingCounter,gaitAtlases} from './guest-walk.ts'
 import {servicePass,reserveHead,frontFoodSeat,pocketSeat,shotReserveArc,juiceRack,juiceSeat} from './service-pass.ts'
@@ -22,6 +24,7 @@ import {holders,heads,brewPoint,cupsX,serveX,stage,type Carry,stageCupY,beanBags
 import {filterSockets,filterPose,filterTexture} from './filter-pose.ts'
 import {isLayer,transformLayer,type LayerMap,type LayerRect,type PreviewState} from './layer-overrides.ts'
 import {drinkLook,surfaceNames,vessel} from './drink-look.ts'
+const MODULAR_ART_FILES=["empire_center_two_tier_cornetto_00.webp","empire_center_two_tier_cornetto_01.webp","empire_center_two_tier_cornetto_02.webp","empire_center_two_tier_cornetto_03.webp","empire_center_two_tier_cornetto_04.webp","empire_center_two_tier_cornetto_05.webp","empire_center_two_tier_cornetto_06.webp","empire_center_two_tier_cornetto_07.webp","empire_center_two_tier_cornetto_08.webp","empire_center_two_tier_cornetto_09.webp","empire_center_two_tier_cornetto_10.webp","empire_center_two_tier_cornetto_11.webp","empire_center_two_tier_cornetto_12.webp","empire_center_two_tier_cornetto_13.webp","empire_center_two_tier_cornetto_14.webp","empire_center_two_tier_cornetto_15.webp","empire_center_two_tier_cornetto_source.webp","empire_center_two_tier_divider.webp","empire_center_two_tier_filled.webp","empire_center_two_tier_panino_00.webp","empire_center_two_tier_panino_01.webp","empire_center_two_tier_panino_02.webp","empire_center_two_tier_panino_03.webp","empire_center_two_tier_panino_04.webp","empire_center_two_tier_panino_05.webp","empire_center_two_tier_panino_06.webp","empire_center_two_tier_panino_07.webp","empire_center_two_tier_panino_08.webp","empire_center_two_tier_panino_09.webp","empire_center_two_tier_panino_10.webp","empire_center_two_tier_panino_11.webp","empire_center_two_tier_panino_12.webp","empire_center_two_tier_panino_13.webp","empire_center_two_tier_panino_14.webp","empire_center_two_tier_panino_15.webp","empire_center_two_tier_panino_source.webp","empire_dip_refined_2x2_empty.webp","empire_dip_refined_2x2_filled.webp","empire_dip_refined_2x2_front_lip.webp","empire_dip_refined_2x2_glass.webp","empire_dip_refined_2x2_glass_parked.webp","empire_lock_caddy_powder2.webp","empire_lock_caddy_powder2_lip.webp","empire_lock_caddy_sauce.webp","empire_lock_caddy_sauce_lip.webp","empire_microwave_far_left_done.webp","empire_microwave_far_left_heating.webp","empire_microwave_far_left_open.webp","empire_microwave_far_left_surround.webp","empire_milk_regular.webp","empire_polish_cornetto_hazelnut.webp","empire_polish_cornetto_melted_chocolate.webp","empire_polish_cornetto_strawberry.webp","empire_polish_cornetto_vanilla_bean.webp","empire_rear_counter_shell_warm.webp","empire_review_ice_old_infill.webp"]
 type Rect={x:number;y:number;w:number;h:number;file?:string}
 type Cycle={start:number;end:number}
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t
@@ -37,6 +40,10 @@ export async function workstation(canvas:HTMLCanvasElement){
  const ids=[...gaitAtlases,'service-well',...receivingSpriteIds,'door','window','forno-kitchen','return-bay','froth','cold-milk','beans','scoop-loaded','scoop-empty','ice-cube','portafilter-full','portafilter-empty','dose-ground','puck','pitcher-empty','towel','raw','baked','panino','grilled','grilled-pesto','panino-pesto','pesto','tea-carafe','blend-carafe','carafe-empty','wash-open','wash-closed','dish-tub','waste-press','waste-shutter','lids','lids-clear','clear-lid','paper-lid','clear-tea','clear-tea-lid','tall-tea','bowl-milk','tray',
  ...['paper','clear'].flatMap(c=>[1,2,3,4,5].map(n=>c+'-stack-'+n)),...['demi','mug','glass','bowl','tall','paper','clear'].flatMap(c=>['empty','shot','full'].map(k=>c+'-'+k)),...['e','f'].flatMap(c=>['glance','watch','thanks'].map(k=>'guest-'+c+'-'+k)),...['a','b','c','d','e','f'].flatMap(c=>['idle','happy'].map(k=>'guest-'+c+'-'+k))]
  const [milkArt]=await Promise.all([loadMilkArt(decode),...activeCupAssets.map(id=>load(id,activeCupPath(id))),...stockStateIds.map(id=>load(id,stockStatePath(id))),...stackSpecs.flatMap(s=>[load(s.id,stackAssetPath(s)),...(s.stackMode==='single'?[]:stackParts.map(p=>load(stackPartId(s,p),stackPartPath(s,p))))]),...iceAssets.map(id=>load(id,iceAssetPath(id))),load('empire_ice_infill','/empire_ice/empire_ice_infill.webp'),...['madeleine','cookie','chips','brownie'].map(id=>load(id,'/empire_snacks/empire_'+id+'.webp')),...toppingKeys.map(k=>load(toppingAsset[k],'/empire_toppings/'+toppingAsset[k]+'.webp')),load('empire_tamp_infill','/empire_reserve/empire_tamp_infill.webp'),...['empire_reserve_rect','empire_reserve_rect_lip'].map(id=>load(id,'/empire_reserve/'+id+'.webp')),...espressoParts.map(key=>load(key,'/station/'+key+'.webp')),...['citrus-press','orange-carafe','china-rack','takeaway-rack','brew-plinth'].map(name=>load(name,'/station/'+name+'.webp')),...[...hotArt,...beverageMachineArt].map(k=>load(k,'/forno/'+k+'.webp')),...surfaceNames.map(n=>load('surface-'+n,'/surfaces/'+n+'.webp')),...[1,2,3].map(n=>load('cube-'+n,'/surfaces/ice-'+n+'.webp')),...['filter-empty','filter-loose','filter-tamped','filter-inverted','filter-edge','grinder-fork-front',...Array.from({length:9},(_,i)=>'lock-'+i)].map(n=>load(n,'/filter/'+n+'.webp')),...[...syrupKeys,...beanBags.map(b=>b.key)].map(n=>load(n,'/pantry/'+n+'.webp')),...ids.map(k=>load(k,'/counter/'+k+'.webp')),...['plate','shot-tin','clean-tin','cold-jug'].map(k=>load('old-'+k,'/art/'+k+'.webp')),...Object.entries(rects).filter(([,r])=>typeof r.x==='number').map(([k,r])=>load('new-'+k,'/station/'+(r.file??k+'.webp').split('/').pop()))])
+ // Load exact individual review assets; the original context screenshot is excluded.
+ await Promise.all(MODULAR_ART_FILES.map(k=>load(k,'/empire_modular/'+k)))
+ await Promise.all(modularArt.dip.flavors.map(f=>load(dippedFood(f.id as import('./modular-live.ts').DipFlavor),'/empire_modular/'+f.sprite)))
+ const modular=makeModularLive(()=>ctx,image,prop,layer)
  // Resolve moving tools during setup, before a shift can start.
  textures.set('new-milk-pitcher',milkArt.pitcher)
  const pourActions=['transfer','ice','tea','cold','milk','foam','coldmilk','orange',...syrupKeys,...toppingKeys] as const
@@ -351,7 +358,7 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
  }
  function front(g:Bench,end:End,t:number,selectedHead:number){
-  guests(g,end,t);fixed('plate');image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
+  guests(g,end,t);fixed('plate');{const a=modularArt.shell;image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])}image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
   const reserved=Object.entries(g.steamJobs).reduce((sum,[lane,job])=>sum+(job?job.amount*(1-milkCycle(lane==='silky'?'silky':'airy',progress(t,job)).charge):0),0)
   const tankFraction=clamp((g.milkTank+reserved+(g.milkRefill?g.milkRefill.amount*progress(t,g.milkRefill):0))/g.data.capacity.milkTank)
   const gauge={x:1135.8,y:304.2,w:3.1,h:34.3}
@@ -415,34 +422,23 @@ export async function workstation(canvas:HTMLCanvasElement){
   layer('supply-boxes',1456,139,196,115,()=>{
    for(const seat of miniRack){
     const {x,y,food}=seat
-    const bin=food==='panino'?'panini-bin':'pastry-bin'
+    if(food==='panino'||food==='raw')continue
+    const bin='pastry-bin'
     image('new-'+bin,x-31,y-40,62,40)
     if(food){
-     const held=lifting?.kind==='supply'&&lifting.station===(food==='raw'?'oven':'press')
-     const count=preview?.selected==='supply-boxes'&&preview.state==='empty'?0:preview?.selected==='supply-boxes'&&preview.state==='working'?1:2-Math.min(2,g.foodFlights.filter(f=>f.food===food).length+Number(held))
+     const count=preview?.selected==='supply-boxes'&&preview.state==='empty'?0:preview?.selected==='supply-boxes'&&preview.state==='working'?1:2
      for(let n=0;n<count;n++)prop(food,x-10+n*18,y-9-n*4,(['madeleine','brownie','chips','cookie'].includes(food)?22:17))
     }
     image('new-'+bin+'-lip',x-31,y-40,62,40)
    }
   })
   const carton=finishSources.coldmilk
-  layer('cold-milk',carton.x-30,carton.y-carton.h,60,carton.h,()=>{if(g.milkReserve&&!(lifting?.kind==='add'&&lifting.add==='coldmilk')&&!g.pouringFrom('coldmilk'))prop('new-milk-carton',carton.x,carton.y,carton.h)})
-  // The cabinet shelf is already painted into the locked plate. Only a freestanding
-  // five-bottle brass caddy is added here; the old rail overlay is intentionally empty.
-  layer('syrup-shelf',1429,482,236,46,()=>{})
-  layer('syrup-rack',1428,471,240,58,()=>{
-   ctx.save();ctx.translate(1430,479);ctx.transform(1,.163,0,1,0,0)
-   const rail=ctx.createLinearGradient(0,-8,0,17);rail.addColorStop(0,'#f7dfaa');rail.addColorStop(.18,'#b68a4b');rail.addColorStop(.46,'#5b351d');rail.addColorStop(.60,'#e9c98d');rail.addColorStop(1,'#634022')
-   ctx.shadowColor='#2b170eaa';ctx.shadowBlur=4;ctx.shadowOffsetY=3
-   ctx.fillStyle=rail;ctx.beginPath();ctx.roundRect(0,-7,235,22,4);ctx.fill();ctx.shadowColor='transparent'
-   ctx.strokeStyle='#f4d39a';ctx.lineWidth=1.2;ctx.stroke()
-   for(let i=0;i<5;i++){
-    const x=20+i*49;const seat=ctx.createRadialGradient(x-4,0,2,x,3,19);seat.addColorStop(0,'#30201b');seat.addColorStop(.78,'#4c3023');seat.addColorStop(.84,'#b58648');seat.addColorStop(1,'#e5c58a')
-    ctx.fillStyle=seat;ctx.beginPath();ctx.ellipse(x,2,19,8,0,0,Math.PI*2);ctx.fill()
-    ctx.fillStyle='#e6be7a';ctx.beginPath();ctx.arc(x,12,1.7,0,Math.PI*2);ctx.fill()
-   }
-   ctx.restore()
-  })
+  layer('cold-milk',carton.x-30,carton.y-carton.h,60,carton.h,()=>{if(g.milkReserve&&!(lifting?.kind==='add'&&lifting.add==='coldmilk')&&!g.pouringFrom('coldmilk'))prop(modularArt.milk.assets[0],carton.x,carton.y,carton.h)})
+   // Local compatibility caddies: retain every original recipe and pump identity.
+   // The eight-slot and powder motion art is recovered, but not enabled as fake gameplay.
+   modular.center(g,lifting,preview)
+   layer('syrup-shelf',548,395,452,71,()=>{for(const a of modularArt.compatibilityCaddies)image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])})
+   layer('syrup-rack',548,395,452,71,()=>{})
   for(const key of syrupKeys){
    const {x,y,h}=finishSources[key],im=textures.get(key)!,w=h*im.width/im.height
    const job=g.pours.find(j=>j.action===key),travel=preview?.selected==='syrup/'+key&&preview.state==='working'?1:job?Math.sin(Math.PI*phase(progress(t,job),.28,.70)):0
@@ -453,6 +449,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    ctx.drawImage(im,0,0,im.width,cut,x-w/2,y-h+travel*5,w,headH)
    })
   }
+  for(const a of modularArt.compatibilityCaddies)image(a.lip,a.rect[0],a.rect[1],a.rect[2],a.rect[3])
   for(const k of toppingKeys){const p=toppingSources[k];if(!g.pouringFrom(k))layer('topping/'+k,p.x-p.w/2,p.y-p.h,p.w,p.h,()=>prop(toppingAsset[k],p.x,p.y,p.h))}
   const citrus=citrusPress,jug=citrus.carafe,work=g.citrus?progress(t,g.citrus):0
   layer('citrus',citrus.x-citrus.w/2,citrus.y-citrus.h,citrus.w,citrus.h,()=>{
@@ -472,9 +469,9 @@ export async function workstation(canvas:HTMLCanvasElement){
    const box=frontHot[station]
    hotAppliance(g,t,station,box.x,box.y,box.w,box.h)
   }
-  layer('microwave',1112,440,134,126,()=>{fixed(g.microReady?'microwave-open':'microwave');if(g.microReady)prop('baked',1180,539,26)})
+  modular.micro(g,t)
   layer('ice',iceRim.x,iceRim.y,iceRim.w,iceRim.h,()=>{
-   image('empire_ice_infill',iceInfillRect.x,iceInfillRect.y,iceInfillRect.w,iceInfillRect.h)
+   {ctx.save();ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);modularArt.center.fourthOpeningAuditPolygon.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip('evenodd');image(modularArt.ice.infillAsset,iceInfillRect.x,iceInfillRect.y,iceInfillRect.w,iceInfillRect.h);ctx.restore()}
    image('empire_ice_brass_rim',iceRim.x,iceRim.y,iceRim.w,iceRim.h)
    iceWell(ctx,prop,(g.iceRefill?g.ice+(g.data.capacity.ice-g.ice)*progress(t,g.iceRefill):g.ice)-(heldIce&&gatherAge()>155?Math.min(g.ice,heldIce.portions):0),g.data.capacity.ice)
    if(!heldIce&&!g.pouringFrom('ice')&&!g.iceRefill){
@@ -483,6 +480,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    }
    image('empire_ice_front_lip',iceRim.x,iceRim.y,iceRim.w,iceRim.h)
   })
+  modular.dip(g,t,preview)
   if(!g.kitchen){
    layer('juice-reserve',juiceRack.x,juiceRack.y,juiceRack.w,juiceRack.h,()=>{
     reserveShell(ctx,'juice',image)
@@ -596,7 +594,7 @@ export async function workstation(canvas:HTMLCanvasElement){
 
   }
   for(const job of g.foodFlights){
-   const station=job.food==='raw'?'oven':'press',start=foodBins[job.food],p=progress(t,job)
+   const station=job.food==='raw'?'oven':'press',start=job.sourceSeat===undefined?foodBins[job.food]:supplyOrigin(job.food,job.sourceSeat),p=progress(t,job)
    const slots=station==='oven'?g.ovenSlots:g.pressSlots,rawEnd=rackPosition(station,job.slot,slots.length,frontHot[station]),end=station==='press'?{...rawEnd,...frontPressPoint(rawEnd.x,rawEnd.y)}:rawEnd
    prop(job.food==='panino'&&slots[job.slot].pesto?'panino-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(p*Math.PI)*60,mix(17,end.h,p),Math.sin(p*Math.PI)*.18)
   }
@@ -670,7 +668,7 @@ export async function workstation(canvas:HTMLCanvasElement){
      pen.fill();pen.stroke();return {canvas:ghost,logicalWidth:23,logicalHeight:29}
     }
     if(isTopping(a)){key=toppingAsset[a];h=toppingSources[a].h}
-    else if(a==='coldmilk'){key='new-milk-carton';h=finishSources[a].h}
+    else if(a==='coldmilk'){key=modularArt.milk.assets[0];h=finishSources[a].h}
     else if(a==='orange'){key='orange-carafe';h=juiceSeat(item.pitcher??0).h}
     else if(a==='ice'){key='empire_ice_scoop';h=iceScoopHome.h;angle=-.15}
     else if(a==='water'){key='old-clean-tin';h=43}
@@ -701,5 +699,5 @@ export async function workstation(canvas:HTMLCanvasElement){
   shotGlass(pen,(_key,x,y,w,h)=>pen.drawImage(glass,x,y,w,h),64,98,96,0,doseVolume(shot),shot)
   return art
  }
- return {shotIcon,draw,overhead,carried,releaseIngredient,beginIce,moveIce,setIcePortions,stopIce,releaseIce}
+ return {shotIcon,draw,overhead,carried,releaseIngredient,beginIce,moveIce,setIcePortions,stopIce,releaseIce,setDipHover:modular.setDipHover}
 }
