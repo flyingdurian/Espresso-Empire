@@ -19,6 +19,7 @@ import {visibleStage,viewportMoved,type ViewRect} from './viewport-fit.ts'
 import {Bench,stockKey,takeCup,toppingKeys,type Config,type End,type Input,type Add,type Size,type Drink} from './bench.ts'
 import {breakfastName,piazzaShift,piazzaName,lunchName,lunchShift,shiftName,levelConfig,levels,upgrades,loadProgress,saveProgress,buyUpgrade,completeLevel} from './campaign.ts'
 import {workstation} from './scene.ts'
+import {bindReviewNav,reviewFrontConfig,reviewOrderX} from './annotated-nav.ts'
 import {layerTuner} from './layer-tuner.ts'
 import {previewBench} from './layer-overrides.ts'
 import {icePortions,iceTouch} from './ice-service.ts'
@@ -38,7 +39,7 @@ const labelLane=(i:number)=>String.fromCharCode(65+i)
 async function open(){
  const [base,tuning,art]=await Promise.all([data<Config>('counter'),data<Tuning>('tuning'),workstation(el<HTMLCanvasElement>('painting'))])
  const progress=loadProgress(),music=new CafeAudio(),clock=new FixedClock(),dialog=el<HTMLDialogElement>('dialog'),area=el<HTMLSelectElement>('area')
- let level=piazzaShift,cfg=levelConfig(base,level,progress.ranks),g=new Bench(cfg,tuning),head=0,panel:Panel='Espresso',paused=false,endShown=false,sound=true,last=0,signature='',ticketKey='',hintUntil=0,uiTick=-1
+ let level=piazzaShift,cfg=reviewFrontConfig(levelConfig(base,level,progress.ranks)),g=new Bench(cfg,tuning),head=0,panel:Panel='Espresso',paused=false,endShown=false,sound=true,last=0,signature='',ticketKey='',hintUntil=0,uiTick=-1
  let dipHover=false,dipAudible=false
  let drag:{id:number;x:number;y:number;carry:Carry;source:HTMLElement;active:boolean}|null=null,over:HTMLElement|null=null
  let skip:HTMLElement|null=null
@@ -70,6 +71,8 @@ async function open(){
   if(canvas.height!==h)canvas.height=h
  }
  const travel=counterTravel(surface,()=>g.view,()=>!!drag||paused||!!g.turn||g.done,to=>act({action:'to',view:to}))
+ const reviewNav=bindReviewNav(surface,el<HTMLInputElement>('review-slider'),()=>g.view,()=>!!drag||paused||!!g.turn||g.done,(to:import('./counter-travel.ts').Area)=>act({action:'to',view:to}),()=>travel.cancelForLayout())
+
  const draw=(game:Bench,frac:number,group:number)=>{
   if(tuningLayers){
    const preview=previewBench(game,tuner.selected,tuner.state)
@@ -277,6 +280,8 @@ async function open(){
  // A layout change must not reinterpret an in-flight release against moved targets.
  let cancelledLayoutPointer:number|null=null,cancelledNavPointer:number|null=null
  function cancelViewportGestures(){
+  reviewNav.cancel()
+  reviewNav.cancel()
   if(drag){cancelledLayoutPointer=drag.id;skip=drag.source;abortGesture()}else hidePeek()
   if(navDrag){cancelledNavPointer=navDrag.id;cancelNav()}
   travel.cancelForLayout()
@@ -596,7 +601,7 @@ async function open(){
    if(count)n.append(tag('span',String(count),'stock-count'))
   }
  }
- const orderName=(i:number)=>{const o=cfg.orders[i],v=g.guests[i];return [o.drink&&!v.gotDrink?cfg.recipes[o.drink].name+(o.toppings?.length?' + '+o.toppings.map(t=>cfg.finishes[t]).join(', '):''):'',o.food&&!v.gotFood?cfg.foods[o.food].name:''].filter(Boolean).join(' + ')}
+ const orderName=(i:number)=>{const o=cfg.orders[i],v=g.guests[i];return [o.drink&&!v.gotDrink?cfg.recipes[o.drink].name+(o.toppings?.length?' + '+o.toppings.map((t:import('./bench.ts').Topping)=>cfg.finishes[t]).join(', '):''):'',o.food&&!v.gotFood?cfg.foods[o.food].name:''].filter(Boolean).join(' + ')}
  function tickets(){
   const ids=g.turn?[]:availableGuests(),key=ids.map(i=>[i,orderName(i)]).join('/')
   const parent=el('customers')
@@ -635,6 +640,8 @@ async function open(){
  }
  let previousView=g.view
  function sync(){
+  reviewNav.refresh()
+  reviewNav.refresh()
   const dipWanted=!g.kitchen&&(dipHover||!!g.dipJob);if(dipWanted!==dipAudible){dipAudible=dipWanted;if(sound&&!paused)music.dipSlide()}
   const payment=g.lastPayment,receipt=el('counter-payment')
   const order=payment?cfg.orders[payment.guest]:undefined
@@ -651,11 +658,7 @@ async function open(){
   if(g.kitchen&&!['Kitchen','Food'].includes(panel))choose('Kitchen')
   if(el('shift-name').textContent!==shiftName(level))el('shift-name').textContent=shiftName(level)
   el('level').textContent=shiftName(level);el('coins').textContent=g.coins+' coins';el('count').textContent=g.served+' / '+g.guests.length+' served'
-  for(const id of ['Door','Window','Kitchen'] as const){const b=el(id.toLowerCase());b.setAttribute('aria-current',String(g.view===id));const waiting=activeOrderIds(g).filter(i=>cfg.orders[i].end===id).length;b.classList.toggle('waiting',waiting>0&&g.view!==id);b.textContent=id;if(id==='Window'&&waiting){b.append(tag('span',String(waiting),'window-count'));b.setAttribute('aria-label',`Window · ${waiting} active orders`)}else b.setAttribute('aria-label',id)}
-  el('area-switch').style.setProperty('--area',String(['Door','Window','Kitchen'].indexOf(g.view)))
-  const kitchenNav=el('kitchen')
-  kitchenNav.title=g.kitchen?'Kitchen':'Turn to the kitchen'
-  if(g.tick>=hintUntil){const d=g.groups[head];el('feedback').textContent=g.turn?'Turning…':g.kitchen?(!g.started?'Load a panino from the bin. Tap its plate to grill.':g.pressSlots.some(s=>s.state==='loaded')?'Tap a loaded plate to close its press.':g.guests.some(v=>v.state==='ready')?'Guests are at the counter. Visit Door or Window to see their orders.':'Tap a supply bin to load. Drag ready food onto the pass.'):g.basket!=='mounted'?'Group '+(g.serviceHead+1)+' · '+phaseName():d.pots.some(Boolean)?'Stage a cup. Tap a filled pitcher, then the cup, or drag to pour.':g.cups.some(c=>g.recipe(c))?'Serve a matching guest at the counter.':!g.started?'Tap a supply bin to load. Swipe the counter to change views.':'Assemble any drink. Select the guest when ready.'}
+    if(g.tick>=hintUntil){const d=g.groups[head];el('feedback').textContent=g.turn?'Turning…':g.kitchen?(!g.started?'Load a panino from the bin. Tap its plate to grill.':g.pressSlots.some(s=>s.state==='loaded')?'Tap a loaded plate to close its press.':g.guests.some(v=>v.state==='ready')?'Guests are at the counter. Visit Door or Window to see their orders.':'Tap a supply bin to load. Drag ready food onto the pass.'):g.basket!=='mounted'?'Group '+(g.serviceHead+1)+' · '+phaseName():d.pots.some(Boolean)?'Stage a cup. Tap a filled pitcher, then the cup, or drag to pour.':g.cups.some(c=>g.recipe(c))?'Serve a matching guest at the counter.':!g.started?'Tap a supply bin to load. Swipe the counter to change views.':'Assemble any drink. Select the guest when ready.'}
   music.score.set(!sound||document.hidden?'silent':paused||endShown?'menu':g.started?'service':'prep')
   music.state(sound&&g.started&&!paused&&(!g.done||!!g.delivery||!endShown));music.machines(g)
   hotspots()
@@ -668,7 +671,7 @@ async function open(){
   if(g.done&&!g.delivery&&!endShown){endShown=true;completeLevel(progress,level,g.stars,g.coins);saveProgress(progress);show('result')}
  }
  function close(){dialog.close();paused=false;clock.reset();last=0;sync()}
- function reset(next:number){if(next>progress.unlocked)return;clearPick();checkSignature='';travel.clear();endDrag();offered=null;placingPesto=false;level=next;cfg=levelConfig(base,level,progress.ranks);g=new Bench(cfg,tuning);hidePeek();head=0;endShown=false;signature=hotKey='';ticketKey='reset';hintUntil=0;previousView=g.view;uiTick=-1;choose(g.kitchen?'Kitchen':'Espresso');close();draw(g,0,head)}
+ function reset(next:number){if(next>progress.unlocked)return;clearPick();checkSignature='';travel.clear();endDrag();offered=null;placingPesto=false;level=next;cfg=reviewFrontConfig(levelConfig(base,level,progress.ranks));g=new Bench(cfg,tuning);hidePeek();head=0;endShown=false;signature=hotKey='';ticketKey='reset';hintUntil=0;previousView=g.view;uiTick=-1;choose(g.kitchen?'Kitchen':'Espresso');close();draw(g,0,head)}
  function changeShift(next:number){if(g.started&&!g.done){show('switch',next);return}reset(next)}
  function startTuning(){
   if(g.done)return
@@ -712,33 +715,17 @@ async function open(){
   if(page!=='result')s.append(button(g.done?'Results':'Resume',()=>g.done?show('result'):close()));if(!dialog.open)dialog.showModal()
  }
 
- // The engraved strip is also a short-travel thumb selector on touch screens.
- const strip=el('area-switch')
+ const strip=document.getElementById('area-switch')??document.createElement('nav')
  let navDrag:{id:number;x:number;moved:boolean}|null=null,navSuppress=0
  strip.addEventListener('pointerdown',e=>{if(e.isPrimary&&cancelledNavPointer!==null){cancelledNavPointer=null;navSuppress=0}if(!navDrag&&!drag&&e.isPrimary&&e.button===0&&!paused&&!g.turn)navDrag={id:e.pointerId,x:e.clientX,moved:false}})
- strip.addEventListener('pointermove',e=>{
-  if(navDrag?.id!==e.pointerId)return
-  if(!navDrag.moved&&Math.abs(e.clientX-navDrag.x)<6)return
-  navDrag.moved=true;strip.setPointerCapture(e.pointerId)
-  const r=strip.getBoundingClientRect()
-  strip.style.setProperty('--preview',String(Math.max(0,Math.min(2,(e.clientX-r.left)*3/r.width-.5))))
- })
- strip.addEventListener('pointerup',e=>{
-  if(navDrag?.id!==e.pointerId)return
-  if(navDrag.moved){
-   navSuppress=performance.now()+300
-   const r=strip.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)))
-   act({action:'to',view:(['Door','Window','Kitchen'] as const)[i]})
-  }
-  navDrag=null;strip.style.removeProperty('--preview')
- })
+ strip.addEventListener('pointermove',e=>{if(navDrag?.id!==e.pointerId)return;if(!navDrag.moved&&Math.abs(e.clientX-navDrag.x)<6)return;navDrag.moved=true;const r=strip!.getBoundingClientRect();strip!.style.setProperty('--preview',String(Math.max(0,Math.min(2,(e.clientX-r.left)*3/r.width-.5))))})
+ strip.addEventListener('pointerup',e=>{if(navDrag?.id!==e.pointerId)return;if(navDrag.moved){navSuppress=performance.now()+300;const r=strip!.getBoundingClientRect(),i=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)*3/r.width)));act({action:'to',view:(['Door','Window','Kitchen'] as const)[i]})}navDrag=null;strip!.style.removeProperty('--preview')})
  function cancelNav(){navDrag=null;strip.style.removeProperty('--preview')}
  strip.addEventListener('pointercancel',e=>{cancelOwnedPointer(navDrag,e.pointerId,cancelNav)})
  strip.addEventListener('lostpointercapture',e=>{cancelOwnedPointer(navDrag,e.pointerId,cancelNav)})
  strip.addEventListener('pointerleave',e=>{if(!navDrag?.moved)cancelOwnedPointer(navDrag,e.pointerId,cancelNav)})
  strip.addEventListener('click',e=>{if(cancelledNavPointer!==null||performance.now()<navSuppress){e.preventDefault();e.stopImmediatePropagation()}},true)
- for(const v of ['Door','Window','Kitchen'] as const)el(v.toLowerCase()).onclick=()=>act({action:'to',view:v})
- bindImmersive(el<HTMLButtonElement>('fullscreen'),()=>show('immersive'),()=>say('Could not exit full screen. Use your browser’s exit control.'))
+   bindImmersive(el<HTMLButtonElement>('fullscreen'),()=>show('immersive'),()=>say('Could not exit full screen. Use your browser’s exit control.'))
  el('recipes').onclick=()=>toggleBook(!bookOpen);el('close-book').onclick=()=>toggleBook(false);el('shifts').onclick=()=>show('shifts');el('menu').onclick=()=>show('menu');dialog.oncancel=e=>{e.preventDefault();if(!g.done)close()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&g.started)show('menu');if(document.hidden)music.score.set('silent');else sync()})
  let lastPaint=0
