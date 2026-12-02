@@ -39,7 +39,7 @@ export function recipeGuide(focus:HTMLElement,index:HTMLElement,scroll:HTMLEleme
    }
    ingredient(cup==='mug'?'/counter/mug-empty.webp':activeCupPath(activeCupId(cup,order?.size??'Medium')),(order&&takeCup(cup)?ounces(order.size)+' ':'')+cfg.cups[cup],'vessel',!!done?.vessel)
    if(r.shot)ingredient('/surfaces/'+r.shot+'.webp',r.shot==='short'?'Short shot':'Standard shot','coffee',!!done?.coffee)
-   r.add.forEach((add,i)=>ingredient((icons[add]??"/pantry/vanilla.webp"),cfg.finishes[add],add,!!done?.adds[i]))
+   r.add.forEach((add,i)=>ingredient((icons[add] ?? '/pantry/vanilla.webp'),cfg.finishes[add],add,!!done?.adds[i]))
    focus.append(strip)
    if(c)focus.append(node('small',`Saucer ${g.selected+1} · completed ingredients`,'book-progress'))
   }
