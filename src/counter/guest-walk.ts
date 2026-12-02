@@ -1,5 +1,6 @@
 import type {Bench} from './bench.ts'
 import {serveX} from './station-layout.ts'
+import {lineX} from './annotated-nav.ts'
 
 export const gaitAtlases=[...'abcdef'].map(id=>'gait-'+id).concat('gait-e-side','gait-f-side')
 export const gaitFrames=12
@@ -13,12 +14,13 @@ export const leavingCounter=(state:Guest['state'])=>state==='leaving'||state==='
 
 /** Ground-plane blocking. Advancing from the queue starts exactly where the guest was standing.
  * The outbound path crosses the near aisle and carries the actor entirely behind the side jamb. */
-export function guestWalk(o:{spot:number;look:string}, guest:Pick<Guest,'state'|'fromLine'>, age:number, entrance:number,departure:number,stride:number){
- const left=o.spot===0,frontFacing=o.look==='e'||o.look==='f'
- const counter:Mark={x:serveX[o.spot],y:643,h:413}
- const line:Mark={x:left?810:923,y:504,h:246}
- const doorway:Mark={x:frontFacing?counter.x+(left?-29:29):left?469:1165,y:445,h:168}
- const out:Mark={x:left?414:1232,y:614,h:358}
+export function guestWalk(o:{spot:number;look:string;frontLine?:boolean;queueDepth?:number}, guest:Pick<Guest,'state'|'fromLine'>, age:number, entrance:number,departure:number,stride:number){
+ const left=o.frontLine?o.spot<2:o.spot===0,frontFacing=o.look==='e'||o.look==='f'
+ const counter:Mark=o.frontLine?{x:lineX[o.spot]??lineX[0],y:441,h:285}:{x:serveX[o.spot],y:643,h:413}
+ const depth=Math.min(3,o.queueDepth??0)
+ const line:Mark=o.frontLine?{x:counter.x+(left?24:-24),y:345-depth*16,h:190-depth*24}:{x:left?810:923,y:504,h:246}
+ const doorway:Mark=o.frontLine?{x:counter.x+(left?-45:45),y:300,h:125}:{x:frontFacing?counter.x+(left?-29:29):left?469:1165,y:445,h:168}
+ const out:Mark=o.frontLine?{x:left?414:1232,y:420,h:255}:{x:left?414:1232,y:614,h:358}
  const departing=leavingCounter(guest.state),inLine=guest.state==='line'||guest.state==='joining'
  const start=departing?counter:walkState(guest.state)?guest.fromLine?line:doorway:inLine?line:counter
  const end=departing?out:inLine?line:counter

@@ -20,7 +20,7 @@ export type Add=ModularExtraAdd|Topping|'milk'|'water'|'cold'|'foam'|'ice'|'cold
 export type Station='knock'|'handleTravel'|'handleLock'|'grinder'|'steamer'|'oven'|Shot|'transfer'|'finish'|'load'|'service'|'turn'|'entrance'|'departure'|'press'|'tea'|'blend'|'lid'|'compact'|'wash'|'dishReturn'|'microwave'|'purge'|'foodFlight'|'refillMilk'|'fridgeDoor'|'citrus'|'water'|'syrup'|'coldmilk'|'pesto'|'refillIce'
 export function ingredientStation(add:Add):Station{return add==='water'?'water':add==='coldmilk'?'coldmilk':(['caramel','cocoa','vanilla','matcha','cherry'].includes(add)||drawerFor(add)==='syrup')?'syrup':'finish'}
 export type Recipe={name:string;cup:Cup;travelCup:Cup;shot:Shot|null;add:Add[];price:number}
-export type Order={end:End;spot:number;look:string;name:string;mode:Mode;size:Size;drink:string|null;food:Food|null;after:number;patience:number;archetype?:'Regular'|'Student'|'Remote worker'|'Tourist'|'Critic';tipMultiplier?:number;toppings?:Topping[]}
+export type Order={end:End;spot:number;frontLine?:boolean;queueDepth?:number;look:string;name:string;mode:Mode;size:Size;drink:string|null;food:Food|null;after:number;patience:number;archetype?:'Regular'|'Student'|'Remote worker'|'Tourist'|'Critic';tipMultiplier?:number;toppings?:Topping[]}
 export type Config={startView?:End|'Kitchen';seed:number;tickMs:number;stations:Record<Station,number>;capacity:{milkTank:number;carton:number;milkCartons:number;finishPortions:number;bin:number;heads:number;pitchers:number;ice:number;hopper:number;startBeans:number;basketDoses:number;beanBags:number;startGround:number;grindBatch:number;milkBatch:number;oven:number;press:number;saucers:number;towel:number;citrus:number;tea:number;blend:number;largePortions:number;ceramic:number;takeaway:number;lids?:number;reserve:number;wash:number};
  cups:Record<Cup,string>;finishes:Record<Add,string>;foods:Record<Food,{name:string;price:number}>;recipes:Record<string,Recipe>;orders:Order[];partialRelief?:number;ovenGrace?:number;pressGrace?:number;ovenWarning?:number;jitterSeconds:number}
 export type Drink={uid:number;cup:Cup;size:Size;shot:Shot|null;add:Add[];poured:boolean;lid:boolean;placed:number}
@@ -44,7 +44,7 @@ export type Input={action:'modularDrawer';drawer:DrawerName}|{action:'dip';slot:
 export class Bench{
  data:Config;tuning:Tuning;tick=0;age=0;started=false;end:End='Door';kitchen=false;turn:(Cycle&{to:End|'Kitchen'})|null=null;seed:number
  groups:Group[];serviceHead=0;ice:number;iceRefill:Cycle|null=null;microwave:Cycle|null=null;microReady=false;microLoaded=false;microDoorOpen=true
- modularDrawers=freshDrawers();altMilk={oatMilk:0,almondMilk:0,coconutMilk:0}
+ modularDrawers=freshDrawers();altMilk={oatMilk:0,almondMilk:0,coconutMilk:0};syrupFront:'cherry'|'orangeSyrup'='cherry'
  dipJob:{flavor:DipFlavor;start:number;end:number;item:Serving}|null=null
  get pulls(){return this.groups[this.serviceHead].pulls} set pulls(n:number){this.groups[this.serviceHead].pulls=n}
  assistedService=false

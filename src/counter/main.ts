@@ -570,7 +570,7 @@ async function open(){
     hit((kind==='raw'?'Cornetto':'Panino')+' supply '+(sourceSeat+1),pt.x+pt.w/2,pt.y+pt.h/2,pt.w,pt.h,()=>{choose('Food');act({action:kind==='raw'?'load':'sandwich',sourceSeat})},{kind:'supply',station,sourceSeat})
    }
   }
-  for(const seat of fullArt.supply.slots){const food=seat.id as import('./bench.ts').Snack,p=seat.hitbox;hit(cfg.foods[food].name,p.x+p.w/2,p.y+p.h/2,p.w,p.h,()=>{choose('Food');act({action:'snack',food})},undefined,food==='brownie'?'brownie':undefined)}
+  for(const seat of fullArt.supply.slots){const food=seat.id as import('./bench.ts').Snack,item=cfg.foods[food];if(!item)continue;const p=seat.hitbox;hit(item.name,p.x+p.w/2,p.y+p.h/2,p.w,p.h,()=>{choose('Food');act({action:'snack',food})},undefined,food==='brownie'?'brownie':undefined)}
   appliance('oven',frontHot.oven)
   {const pt=microwaveTouch(),n=hit(microLabel(g),pt.x,pt.y,pt.w,pt.h,()=>{choose('Food');act({action:'microwavePress'})});n.style.clipPath=pt.clip;n.disabled=!!g.microwave}
   for(const [i,flavor] of dipFlavors.entries()){const pt=dipTouch(i),n=hit(flavor.replaceAll('_',' ')+' dip',pt.x,pt.y,pt.w,pt.h,()=>{if(g.dipJob){if(g.dipJob.flavor===flavor)act({action:'dipTake'});return}if(g.source==='food')act({action:'dip',slot:g.foodIndex,flavor});else say('Drag a baked cornetto into a well')},undefined,'dipWell/'+i);n.style.clipPath=pt.clip}
