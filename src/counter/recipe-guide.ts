@@ -2,7 +2,7 @@ import {activeCupId,activeCupPath} from './active-cup.ts'
 import {takeCup,type Bench,type Add,type End} from './bench.ts'
 import {ounces} from './station-layout.ts'
 import {activeOrderIds,orderNumber,orderRecipe,ingredientProgress} from './order-guide.ts'
-const icons:Record<Add,string>={
+const icons:Partial<Record<Add,string>>={
  milk:'/surfaces/silky.webp',foam:'/surfaces/airy.webp',coldmilk:'/station/milk-carton.webp',
  ice:'/counter/scoop-loaded.webp',water:'/art/water-urn.webp',tea:'/counter/tea-carafe.webp',
  orange:'/station/orange-carafe.webp',vanilla:'/pantry/vanilla.webp',cherry:'/pantry/cherry.webp',cold:'/counter/blend-carafe.webp',matcha:'/pantry/matcha.webp',cocoa:'/pantry/cocoa.webp',caramel:'/pantry/caramel.webp',
@@ -39,7 +39,7 @@ export function recipeGuide(focus:HTMLElement,index:HTMLElement,scroll:HTMLEleme
    }
    ingredient(cup==='mug'?'/counter/mug-empty.webp':activeCupPath(activeCupId(cup,order?.size??'Medium')),(order&&takeCup(cup)?ounces(order.size)+' ':'')+cfg.cups[cup],'vessel',!!done?.vessel)
    if(r.shot)ingredient('/surfaces/'+r.shot+'.webp',r.shot==='short'?'Short shot':'Standard shot','coffee',!!done?.coffee)
-   r.add.forEach((add,i)=>ingredient(icons[add],cfg.finishes[add],add,!!done?.adds[i]))
+   r.add.forEach((add,i)=>ingredient((icons[add]??"/pantry/vanilla.webp"),cfg.finishes[add],add,!!done?.adds[i]))
    focus.append(strip)
    if(c)focus.append(node('small',`Saucer ${g.selected+1} · completed ingredients`,'book-progress'))
   }

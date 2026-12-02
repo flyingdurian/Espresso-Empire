@@ -1,6 +1,8 @@
 import {drawActionTimers} from './action-timers.ts'
 import {modularArt,supplyOrigin,dippedFood} from './modular-live.ts'
 import {makeModularLive} from './modular-live-art.ts'
+import {fullArt,drawerFor,newAdds,modularHome,snackArt,isAltMilk} from './modular-full.ts'
+import {loadFullArt,makeFullArt} from './modular-full-art.ts'
 import {reserveShell,reserveRecess,reservePocket,reserveLip} from './reserve-depth.ts'
 import {guestWalk,drawGait,leavingCounter,gaitAtlases} from './guest-walk.ts'
 import {servicePass,reserveHead,frontFoodSeat,pocketSeat,shotReserveArc,juiceRack,juiceSeat} from './service-pass.ts'
@@ -44,9 +46,11 @@ export async function workstation(canvas:HTMLCanvasElement){
  await Promise.all(MODULAR_ART_FILES.map(k=>load(k,'/empire_modular/'+k)))
  await Promise.all(modularArt.dip.flavors.map(f=>load(dippedFood(f.id as import('./modular-live.ts').DipFlavor),'/empire_modular/'+f.sprite)))
  const modular=makeModularLive(()=>ctx,image,prop,layer)
+ await loadFullArt(load,textures)
+ const full=makeFullArt(()=>ctx,image,prop,layer)
  // Resolve moving tools during setup, before a shift can start.
  textures.set('new-milk-pitcher',milkArt.pitcher)
- const pourActions=['transfer','ice','tea','cold','milk','foam','coldmilk','orange',...syrupKeys,...toppingKeys] as const
+ const pourActions=['transfer','ice','tea','cold','milk','foam','coldmilk','orange',...syrupKeys,...toppingKeys,...newAdds] as const
  const pourTools=new Map(pourActions.map(action=>{
   const spec=tool(action,0,0)
   const sprite=textures.get(spec.key)
@@ -101,7 +105,7 @@ export async function workstation(canvas:HTMLCanvasElement){
  }
  function drawServing(d:Delivery,x:number,y:number,height:number){
   if(d.drink){drink(d.drink,x,y,height);return}
-  if(d.food)prop(d.food.food==='pesto'?'grilled-pesto':d.food.food,x,y,height)
+  if(d.food){const a=snackArt(d.food.food);prop(d.food.food==='pesto'?'grilled-pesto':d.food.food,x,y,a?a.size[1]:height,a?a.rotationDeg*Math.PI/180:0)}
  }
  const handHistory=new WeakMap<Bench['guests'][number],{current:Delivery;previous:Delivery|null}>()
  const palms=new Map<number,{x:number;y:number;height:number}>()
@@ -237,7 +241,7 @@ export async function workstation(canvas:HTMLCanvasElement){
     const depth=foot-top
     ctx.fillStyle=old.fill?old.color:look.color;ctx.fillRect(cx-rx,top,2*rx,depth+ry)
     ctx.save();ctx.globalAlpha=fraction;ctx.fillStyle=look.color;ctx.fillRect(cx-rx,top,2*rx,depth+ry);ctx.restore()
-    const milkCoffee=c.poured&&c.add.includes('coldmilk')
+    const milkCoffee=c.poured&&(c.add.includes('coldmilk')||c.add.some(isAltMilk))
     const blended=c.add.includes('cold')
     if(milkCoffee||blended){
      // Keep the painted cream marbling visible through the glass. It descends with the incoming dose.
@@ -418,38 +422,14 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
   layer('fridge',1450,231,211,152,()=>drawColdStation(ctx,g,t,k=>textures.get(k)!,fixed,prop))
 
-  layer('mini-rack',1456,139,196,115,()=>{})
-  layer('supply-boxes',1456,139,196,115,()=>{
-   for(const seat of miniRack){
-    const {x,y,food}=seat
-    if(food==='panino'||food==='raw')continue
-    const bin='pastry-bin'
-    image('new-'+bin,x-31,y-40,62,40)
-    if(food){
-     const count=preview?.selected==='supply-boxes'&&preview.state==='empty'?0:preview?.selected==='supply-boxes'&&preview.state==='working'?1:2
-     for(let n=0;n<count;n++)prop(food,x-10+n*18,y-9-n*4,(['madeleine','brownie','chips','cookie'].includes(food)?22:17))
-    }
-    image('new-'+bin+'-lip',x-31,y-40,62,40)
-   }
-  })
-  const carton=finishSources.coldmilk
-  layer('cold-milk',carton.x-30,carton.y-carton.h,60,carton.h,()=>{if(g.milkReserve&&!(lifting?.kind==='add'&&lifting.add==='coldmilk')&&!g.pouringFrom('coldmilk'))prop(modularArt.milk.assets[0],carton.x,carton.y,carton.h)})
-   // Local compatibility caddies: retain every original recipe and pump identity.
-   // The eight-slot and powder motion art is recovered, but not enabled as fake gameplay.
-   modular.center(g,lifting,preview)
-   layer('syrup-shelf',548,395,452,71,()=>{for(const a of modularArt.compatibilityCaddies)image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])})
-   layer('syrup-rack',548,395,452,71,()=>{})
-  for(const key of syrupKeys){
-   const {x,y,h}=finishSources[key],im=textures.get(key)!,w=h*im.width/im.height
-   const job=g.pours.find(j=>j.action===key),travel=preview?.selected==='syrup/'+key&&preview.state==='working'?1:job?Math.sin(Math.PI*phase(progress(t,job),.28,.70)):0
-   const cut=Math.round(im.height*.26),headH=h*cut/im.height
-   layer('syrup/'+key,x-w/2,y-h,w,h,()=>{
-   if(job)return
-   ctx.drawImage(im,0,cut,im.width,im.height-cut,x-w/2,y-h+headH,w,h-headH)
-   ctx.drawImage(im,0,0,im.width,cut,x-w/2,y-h+travel*5,w,headH)
-   })
-  }
-  for(const a of modularArt.compatibilityCaddies)image(a.lip,a.rect[0],a.rect[1],a.rect[2],a.rect[3])
+  full.snacks(g,preview)
+  modular.center(g,lifting,preview)
+  full.caddies()
+  full.milk(g,lifting)
+  full.drawer(g,t,lifting,'powder',preview)
+  full.drawer(g,t,lifting,'syrup',preview)
+  const cherry=finishSources.cherry
+  if(!g.pouringFrom('cherry')&&!(lifting?.kind==='add'&&lifting.add==='cherry'))layer('syrup/cherry',cherry.x-18,cherry.y-cherry.h,36,cherry.h,()=>prop('cherry',cherry.x,cherry.y,cherry.h))
   for(const k of toppingKeys){const p=toppingSources[k];if(!g.pouringFrom(k))layer('topping/'+k,p.x-p.w/2,p.y-p.h,p.w,p.h,()=>prop(toppingAsset[k],p.x,p.y,p.h))}
   const citrus=citrusPress,jug=citrus.carafe,work=g.citrus?progress(t,g.citrus):0
   layer('citrus',citrus.x-citrus.w/2,citrus.y-citrus.h,citrus.w,citrus.h,()=>{
@@ -497,16 +477,16 @@ export async function workstation(canvas:HTMLCanvasElement){
   drawCupRacks(ctx,image,prop,g,lifting,layer,preview?.map)
   drawWastePress(ctx,image,prop,g,t,404,748,142,193)
   const {pesto}=frontGalley
-  if(lifting?.kind!=='pesto')prop('pesto',pesto.x,pesto.y+30,55)
+  // The source is now the registered pesto jar in the spread caddy.
   const shots=servicePass.shots.well
   layer('shot-reserve',shots.x,shots.y,shots.w,shots.h,()=>{
-   reserveShell(ctx,'shots',image)
+   const well=fullArt.reserves.shot;image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
    for(const [i,stored] of g.shotReserve.entries()){
-    const seat=pocketSeat('shots',i),r=reserveRecess('shots',i);reservePocket(ctx,r,image)
+    const seat=pocketSeat('shots',i)
     const job=g.stagedShotMotion.get(i)
     if(stored&&!job&&!(lifting?.kind==='pot'&&lifting.head===reserveHead&&lifting.lane===i))shotGlass(ctx,image,seat.x,seat.y,glassHeight*.76,0,doseVolume(stored),stored)
-    reserveLip(ctx,r,image)
    }
+   image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
    // Flying shots are above the tray until they land; seated ones are behind its front lip.
    for(const [i,job] of g.stagedShotMotion){
     const stored=g.shotReserve[i];if(!stored||lifting?.kind==='pot'&&lifting.head===reserveHead&&lifting.lane===i)continue
@@ -519,13 +499,12 @@ export async function workstation(canvas:HTMLCanvasElement){
    const food=g.foodAt(slot),seat=frontFoodSeat(slot,g.towel.length)
    if(!food||outputs.some(j=>j.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
    if(slot<g.towel.length)image('old-plate',seat.x-32,seat.y-12,64,17)
-   prop(food.food==='pesto'?'grilled-pesto':food.food,seat.x,seat.y,seat.h)
+   {const a=snackArt(food.food);prop(food.food==='pesto'?'grilled-pesto':food.food,seat.x,seat.y,a?a.size[1]:seat.h,a?a.rotationDeg*Math.PI/180:0)}
   }
   for(const section of ['panini','pastries'] as const){
    const bay=servicePass[section],r=bay.well,first=g.towel.length+(section==='panini'?0:servicePass.panini.capacity)
    layer(section==='panini'?'panini-reserve':'pastry-reserve',r.x,r.y,r.w,r.h,()=>{
-    reserveShell(ctx,section,image)
-    for(let i=0;i<bay.capacity;i++){const pocket=reserveRecess(section,i);reservePocket(ctx,pocket,image);stagedFood(first+i);reserveLip(ctx,pocket,image)}
+    const well=fullArt.reserves[section==='panini'?'sandwich':'pastry'];image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);for(let i=0;i<bay.capacity;i++)stagedFood(first+i);image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
    })
   }
   for(let i=0;i<g.towel.length;i++)stagedFood(i)
@@ -542,13 +521,17 @@ export async function workstation(canvas:HTMLCanvasElement){
    const fill=mix(drinkLook(c).fill,drinkLook(visual).fill,amount)
    // Stop the exterior stream at the opening of an opaque vessel; the contents are hidden.
    const landed=shape.glass?liquidTop(geo,fill):rim
-   if(isSyrup(a)){
-    const im=textures.get(a)!,pose=travelingPumpPose(a,p,{x:cx,y:rim},im.width/im.height),w=pose.h*im.width/im.height,cut=Math.round(im.height*.26),headH=pose.h*cut/im.height
+   if(a!=='water'&&a!=='transfer'&&(drawerFor(a)==='syrup'||a==='cherry')){
+    const im=textures.get(a)!,pose=travelingPumpPose(a,p,{x:cx,y:rim},im.width/im.height,modularHome(a,g,t)),w=pose.h*im.width/im.height,cut=Math.round(im.height*.26),headH=pose.h*cut/im.height
     drink(visual,x,stageCupY,h,c,amount)
     ctx.drawImage(im,0,cut,im.width,im.height-cut,pose.x-w/2,pose.y-pose.h+headH,w,pose.h-headH)
     ctx.drawImage(im,0,0,im.width,cut,pose.x-w/2,pose.y-pose.h+pose.plunger,w,headH)
     flowing(pose.nozzle,{x:cx,y:landed},p,tool(a,0,0).color,3.2)
     continue
+   }
+   if(a!=='water'&&drawerFor(a)==='powder'){
+    const src=modularHome(a,g,t)!,reach=phase(p,0,.25)*(1-phase(p,.78,1)),work=phase(p,.27,.73),xx=mix(src.x,cx,reach)+Math.sin(work*Math.PI*4)*7*reach,yy=mix(src.y,rim-14+src.h*.5,reach)-12*Math.sin(Math.PI*reach),angle=Math.PI*.75*reach
+    drink(p>.58?visual:c,x,stageCupY,h);prop(a,xx,yy,src.h,angle);if(p>.28&&p<.77){ctx.save();ctx.fillStyle=tool(a,0,0).color;for(let j=0;j<12;j++){const f=(work*2+j/12)%1;ctx.globalAlpha=.75*(1-f*.5);ctx.beginPath();ctx.ellipse(mix(xx,cx+(j%5-2)*3,f),mix(yy-src.h*.3,rim,f*f),.8,.9,0,0,Math.PI*2);ctx.fill()}ctx.restore()}continue
    }
    if(isTopping(a)){
     const src=toppingSources[a],sauce=a==='strawberryDrizzle'||a==='caramelDrizzle',reach=phase(p,0,.25)*(1-phase(p,.78,1)),working=phase(p,.27,.73),color=tool(a,0,0).color
@@ -571,7 +554,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    const release=releases.get(g)?.get(i)
    const matches=release?.tick===transit.start&&(a==='transfer'?release.carry.kind==='pot'&&release.carry.head===transit.head&&release.carry.lane===transit.lane:release.carry.kind==='add'&&release.carry.add===a)
    const spec=tool(a,transit.head??0,transit.lane??0),toolIm=pourTools.get(spec.key)!
-   const pose=pourPose(a,p,transit.head??0,transit.lane??0,{x:cx,y:rim},toolIm.width/toolIm.height,matches?release:undefined)
+   const pose=pourPose(a,p,transit.head??0,transit.lane??0,{x:cx,y:rim},toolIm.width/toolIm.height,matches?release:undefined,modularHome(a,g,t))
    drink(visual,x,stageCupY,h,c,amount,a==='ice'?iceProgress:1)
    if(a==='ice'){
     const portions=icePortions(c.size,g.data.capacity.largePortions),count=iceCubeCount(portions)
@@ -648,7 +631,7 @@ export async function workstation(canvas:HTMLCanvasElement){
     h=rackFoodHeight(item.station,g.kitchen?(item.station==='oven'?278:304):frontHot[item.station].w,count);break
    }
    case 'cup':{contents=g.cups[item.slot];if(contents){key=activeCupId(contents.cup,contents.size);h=vesselHeight(contents.cup,contents.size)}break}
-   case 'food':{const f=g.foodAt(item.slot);key=f?.food==='pesto'?'grilled-pesto':f?.food??'brownie';h=g.kitchen?62:frontFoodSeat(item.slot,g.towel.length).h;break}
+   case 'food':{const f=g.foodAt(item.slot);key=f?.food==='pesto'?'grilled-pesto':f?.food??'brownie';h=g.kitchen?62:frontFoodSeat(item.slot,g.towel.length).h;const a=f&&snackArt(f.food);if(a){h=a.size[1];angle=a.rotationDeg*Math.PI/180}break}
    case 'holder':{const b=holders[item.index];key=activeCupId(b.cup,b.size);h=b.h;break}
    case 'pot':key='shot-glass';h=glassHeight*(item.head===reserveHead?.88:1);break
    case 'juicePitcher':key=item.from===-1&&g.orangeDock?'orange-carafe':'carafe-empty';h=item.from===-1?citrusPress.carafe.h:juiceSeat(item.from).h;break
@@ -657,6 +640,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    case 'tamper':key='new-tamper';h=49;break
    case 'add':{
     const a=item.add
+    const registered=modularHome(a,g);if(registered){key=a;h=registered.h;break}
     if(isSyrup(a)){
      // The dose selection is a proxy; the upright bottle travels on commit.
      const ghost=document.createElement('canvas');ghost.width=56;ghost.height=72
