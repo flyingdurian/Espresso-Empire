@@ -1,0 +1,4884 @@
+{
+  "schema": 2,
+  "stage": "two-tier third compartment review; fourth untouched",
+  "reviewViewport": [
+    736,
+    414
+  ],
+  "shell": {
+    "asset": "empire_rear_counter_shell_warm.webp",
+    "rect": [
+      524,
+      360,
+      586,
+      187
+    ]
+  },
+  "interiors": {
+    "leftTop": [
+      545,
+      401,
+      194,
+      65
+    ],
+    "leftBottom": [
+      545,
+      469,
+      194,
+      67
+    ],
+    "center": [
+      750,
+      401,
+      154,
+      135
+    ],
+    "rightTopLeft": [
+      917,
+      401,
+      85,
+      65
+    ],
+    "rightTopRight": [
+      1007,
+      401,
+      85,
+      65
+    ],
+    "rightBottomLeft": [
+      917,
+      469,
+      85,
+      67
+    ],
+    "rightBottomRight": [
+      1007,
+      469,
+      85,
+      67
+    ]
+  },
+  "rows": {
+    "sauce": {
+      "asset": "empire_lock_caddy_sauce.webp",
+      "lip": "empire_lock_caddy_sauce_lip.webp",
+      "rect": [
+        548,
+        425,
+        188,
+        41
+      ],
+      "anchors": [
+        [
+          579.96,
+          450.29
+        ],
+        [
+          621.32,
+          450.29
+        ],
+        [
+          662.68,
+          450.29
+        ],
+        [
+          704.04,
+          450.29
+        ]
+      ],
+      "itemH": 55,
+      "category": "sauce",
+      "ids": [
+        "caramel",
+        "strawberry",
+        "white_chocolate_mocha",
+        "honey"
+      ]
+    },
+    "spread": {
+      "asset": "empire_lock_caddy_spread.webp",
+      "lip": "empire_lock_caddy_spread_lip.webp",
+      "rect": [
+        548,
+        494,
+        188,
+        41
+      ],
+      "anchors": [
+        [
+          579.96,
+          519.29
+        ],
+        [
+          621.32,
+          519.29
+        ],
+        [
+          662.68,
+          519.29
+        ],
+        [
+          704.04,
+          519.29
+        ]
+      ],
+      "itemH": 53,
+      "category": "spread",
+      "ids": [
+        "pesto",
+        "aioli",
+        null,
+        null
+      ]
+    },
+    "powderLeft": {
+      "asset": "empire_lock_caddy_powder2.webp",
+      "lip": "empire_lock_caddy_powder2_lip.webp",
+      "rect": [
+        918,
+        439,
+        82,
+        26
+      ],
+      "anchors": [
+        [
+          938.5,
+          453.94
+        ],
+        [
+          979.5,
+          453.94
+        ]
+      ],
+      "itemH": 49,
+      "category": "powder",
+      "ids": [
+        "vanilla_bean",
+        "matcha"
+      ]
+    },
+    "powderRight": {
+      "asset": "empire_lock_caddy_powder2.webp",
+      "lip": "empire_lock_caddy_powder2_lip.webp",
+      "rect": [
+        1008,
+        439,
+        82,
+        26
+      ],
+      "anchors": [
+        [
+          1028.5,
+          453.94
+        ],
+        [
+          1069.5,
+          453.94
+        ]
+      ],
+      "itemH": 49,
+      "category": "powder",
+      "ids": [
+        "cinnamon",
+        "cocoa"
+      ]
+    },
+    "drawerRear": {
+      "asset": "empire_lock_drawer_base.webp",
+      "lip": "empire_lock_drawer_base_lip.webp",
+      "rect": [
+        1126,
+        449,
+        120,
+        60
+      ],
+      "anchors": [
+        [
+          1145,
+          493
+        ],
+        [
+          1173,
+          493
+        ],
+        [
+          1201,
+          493
+        ],
+        [
+          1229,
+          493
+        ]
+      ],
+      "itemH": 53,
+      "category": "syrup",
+      "ids": [
+        "mocha",
+        "peppermint",
+        "lavender",
+        "raspberry"
+      ]
+    },
+    "drawerFront": {
+      "asset": "empire_lock_drawer_tray.webp",
+      "lip": "empire_lock_drawer_tray_lip.webp",
+      "rect": [
+        1123,
+        489,
+        128,
+        47
+      ],
+      "anchors": [
+        [
+          1145,
+          524
+        ],
+        [
+          1173,
+          524
+        ],
+        [
+          1201,
+          524
+        ],
+        [
+          1229,
+          524
+        ]
+      ],
+      "itemH": 53,
+      "category": "syrup",
+      "ids": [
+        "vanilla",
+        "hazelnut",
+        "caramel",
+        "toffee_nut"
+      ]
+    },
+    "sixAlternative": {
+      "asset": "empire_caddy_syrup_6slot.webp",
+      "lip": "empire_caddy_syrup_6slot_lip.webp",
+      "rect": [
+        548,
+        424,
+        188,
+        42
+      ],
+      "anchors": [
+        [
+          571.124,
+          454.98
+        ],
+        [
+          599.512,
+          454.98
+        ],
+        [
+          627.9,
+          454.98
+        ],
+        [
+          656.1,
+          454.98
+        ],
+        [
+          684.488,
+          454.98
+        ],
+        [
+          712.876,
+          454.98
+        ]
+      ],
+      "itemH": 51,
+      "category": "syrup",
+      "ids": [
+        "vanilla",
+        "hazelnut",
+        "caramel",
+        "mocha",
+        "peppermint",
+        "raspberry"
+      ]
+    }
+  },
+  "drawer": {
+    "travelY": 45,
+    "durationMs": 320,
+    "lipClosed": [
+      1123,
+      521,
+      128,
+      15
+    ],
+    "lipOpen": [
+      1112,
+      566,
+      128,
+      15
+    ],
+    "rearHiddenUntilOpen": true,
+    "autoRetractOnSyrupSelect": true,
+    "lowerRowClosedInteractive": true,
+    "lowerRowRect": [
+      750,
+      401,
+      154,
+      135
+    ],
+    "lowerRowExtendedOccluded": false,
+    "projection": "front tray moves (-11,+45) stage px; fixed rear riser; uniform bottle height; no rear scale reduction",
+    "lockTargetsDuringMotion": true,
+    "bay": "former microwave",
+    "travelX": -11,
+    "frontScaleOpen": 1,
+    "microwaveInfill": [
+      1124,
+      421,
+      124,
+      128
+    ],
+    "microwaveInfillAsset": "empire_lock_microwave_walnut_backing.webp",
+    "referenceStatus": "provisional hidden-surface reconstruction from painted empty wells; no new generation",
+    "railAssets": [
+      "empire_lock_drawer_rail_left.webp",
+      "empire_lock_drawer_rail_right.webp"
+    ],
+    "railRectOpen": [
+      [
+        1110,
+        480,
+        22,
+        96
+      ],
+      [
+        1234,
+        480,
+        18,
+        96
+      ]
+    ],
+    "slotTargetWidth": 27,
+    "note": "State plates replace legacy drawer rows in review; legacy rows retained for reference only. Other ingredient caddies remain unchanged.",
+    "frontAndRearItemHeight": 53,
+    "tooltip": {
+      "nameSource": "items[id].name",
+      "categorySource": "items[id].category",
+      "style": {
+        "background": "#fff6e4",
+        "border": "#ad9369",
+        "nameColor": "#293a2f",
+        "categoryColor": "#6a513a",
+        "nameFont": "bold 28px Georgia,serif",
+        "categoryFont": "21px Georgia,serif"
+      },
+      "hitPolicy": "draw last; never hit-tested; focus on visible slot only"
+    },
+    "artLimit": "fixed rear and tray reused from prior isolated masters; silver rail extracted from populated approved image; backing uses prior wood plus exact source light crop",
+    "statePlates": {
+      "mode": "complete-state-plates",
+      "states": {
+        "closed": {
+          "asset": "empire_syrup_drawer_state_closed.webp",
+          "rect": [
+            1124,
+            408,
+            126,
+            167
+          ],
+          "nativeSize": [
+            378,
+            501
+          ],
+          "sourceImage": "walnut_café_bar_with_syrup_drawer.png",
+          "sourcePolygon": [
+            [
+              1119.0,
+              398.0
+            ],
+            [
+              1421.0,
+              398.0
+            ],
+            [
+              1421.0,
+              603.0
+            ],
+            [
+              1119.0,
+              603.0
+            ]
+          ],
+          "sourceFixedQuad": [
+            [
+              1119.0,
+              398.0
+            ],
+            [
+              1421.0,
+              398.0
+            ],
+            [
+              1421.0,
+              603.0
+            ],
+            [
+              1119.0,
+              603.0
+            ]
+          ],
+          "targetQuad": [
+            [
+              1125.0,
+              409.0
+            ],
+            [
+              1249.0,
+              409.9306335449219
+            ],
+            [
+              1249.0,
+              573.9197387695312
+            ],
+            [
+              1125.0,
+              557.0
+            ]
+          ],
+          "hitboxes": [
+            {
+              "x": 1135.09,
+              "y": 435.29,
+              "w": 21.9,
+              "h": 99.36,
+              "syrupId": "strawberry",
+              "label": "Strawberry syrup",
+              "liquidColor": "#b70d22",
+              "sourceRect": [
+                1146,
+                434,
+                57,
+                133
+              ]
+            },
+            {
+              "x": 1159.35,
+              "y": 436.03,
+              "w": 22.84,
+              "h": 101.49,
+              "syrupId": "raspberry",
+              "label": "Raspberry syrup",
+              "liquidColor": "#9f103c",
+              "sourceRect": [
+                1209,
+                434,
+                57,
+                133
+              ]
+            },
+            {
+              "x": 1185.05,
+              "y": 436.8,
+              "w": 23.85,
+              "h": 103.76,
+              "syrupId": "blueberry",
+              "label": "Blueberry syrup",
+              "liquidColor": "#43256a",
+              "sourceRect": [
+                1273,
+                434,
+                57,
+                133
+              ]
+            },
+            {
+              "x": 1211.47,
+              "y": 437.6,
+              "w": 24.92,
+              "h": 106.09,
+              "syrupId": "orange",
+              "label": "Orange syrup",
+              "liquidColor": "#e77910",
+              "sourceRect": [
+                1336,
+                434,
+                57,
+                133
+              ]
+            }
+          ],
+          "lip": [
+            1135.09,
+            539.44,
+            100.4,
+            26.3
+          ],
+          "sha256": "9abeb760519dba3640b1a527ea6d975cd29b86f025edc77e878717767be8aa6f"
+        },
+        "extended": {
+          "asset": "empire_syrup_drawer_state_extended.webp",
+          "rect": [
+            1105,
+            408,
+            145,
+            224
+          ],
+          "nativeSize": [
+            435,
+            672
+          ],
+          "sourceImage": "extended_syrup_drawer_café_counter.png",
+          "sourcePolygon": [
+            [
+              1117.0,
+              392.0
+            ],
+            [
+              1428.0,
+              392.0
+            ],
+            [
+              1428.0,
+              641.0
+            ],
+            [
+              1416.0,
+              650.0
+            ],
+            [
+              1401.0,
+              667.0
+            ],
+            [
+              1386.0,
+              683.0
+            ],
+            [
+              1067.0,
+              680.0
+            ],
+            [
+              1065.0,
+              661.0
+            ],
+            [
+              1070.0,
+              636.0
+            ],
+            [
+              1083.0,
+              605.0
+            ],
+            [
+              1101.0,
+              562.0
+            ],
+            [
+              1117.0,
+              519.0
+            ]
+          ],
+          "sourceFixedQuad": [
+            [
+              1117.0,
+              392.0
+            ],
+            [
+              1428.0,
+              392.0
+            ],
+            [
+              1428.0,
+              605.0
+            ],
+            [
+              1117.0,
+              605.0
+            ]
+          ],
+          "targetQuad": [
+            [
+              1125.0,
+              409.0
+            ],
+            [
+              1249.0,
+              409.9306335449219
+            ],
+            [
+              1249.0,
+              573.9197387695312
+            ],
+            [
+              1125.0,
+              557.0
+            ]
+          ],
+          "hitboxes": [
+            {
+              "x": 1139.58,
+              "y": 423.89,
+              "w": 21.04,
+              "h": 53.44,
+              "syrupId": "vanilla",
+              "label": "Vanilla syrup",
+              "liquidColor": "#d7a63f",
+              "sourceRect": [
+                1157,
+                413,
+                56,
+                74
+              ]
+            },
+            {
+              "x": 1162.92,
+              "y": 424.36,
+              "w": 21.9,
+              "h": 54.54,
+              "syrupId": "caramel",
+              "label": "Caramel syrup",
+              "liquidColor": "#ad581c",
+              "sourceRect": [
+                1219,
+                413,
+                56,
+                74
+              ]
+            },
+            {
+              "x": 1187.61,
+              "y": 424.86,
+              "w": 22.83,
+              "h": 55.71,
+              "syrupId": "hazelnut",
+              "label": "Hazelnut syrup",
+              "liquidColor": "#75411e",
+              "sourceRect": [
+                1282,
+                413,
+                56,
+                74
+              ]
+            },
+            {
+              "x": 1212.94,
+              "y": 425.37,
+              "w": 23.81,
+              "h": 56.91,
+              "syrupId": "pistachio",
+              "label": "Pistachio syrup",
+              "liquidColor": "#647a19",
+              "sourceRect": [
+                1344,
+                413,
+                56,
+                74
+              ]
+            },
+            {
+              "x": 1123.56,
+              "y": 482.55,
+              "w": 22.69,
+              "h": 100.0,
+              "syrupId": "strawberry",
+              "label": "Strawberry syrup",
+              "liquidColor": "#b70d22",
+              "sourceRect": [
+                1113,
+                498,
+                62,
+                139
+              ]
+            },
+            {
+              "x": 1149.25,
+              "y": 484.39,
+              "w": 23.73,
+              "h": 102.32,
+              "syrupId": "raspberry",
+              "label": "Raspberry syrup",
+              "liquidColor": "#9f103c",
+              "sourceRect": [
+                1183,
+                498,
+                62,
+                139
+              ]
+            },
+            {
+              "x": 1176.51,
+              "y": 486.34,
+              "w": 24.86,
+              "h": 104.79,
+              "syrupId": "blueberry",
+              "label": "Blueberry syrup",
+              "liquidColor": "#43256a",
+              "sourceRect": [
+                1254,
+                498,
+                62,
+                139
+              ]
+            },
+            {
+              "x": 1204.66,
+              "y": 488.36,
+              "w": 26.06,
+              "h": 107.35,
+              "syrupId": "orange",
+              "label": "Orange syrup",
+              "liquidColor": "#e77910",
+              "sourceRect": [
+                1324,
+                498,
+                62,
+                139
+              ]
+            }
+          ],
+          "lip": [
+            1113.6,
+            587.09,
+            110.71,
+            35.55
+          ],
+          "sha256": "55e1a1bfd3171bd1d74bf28eec31d2487b80427e9535c6e387190b98099b419d"
+        }
+      },
+      "coordinates": "1672x941 logical stage; scale by viewport dimensions",
+      "interaction": "exact-hit only; visible state targets only; commit accepted syrup event then retract; no independent visual bottle transforms",
+      "tooltip": {
+        "nameSource": "items[id].name",
+        "categorySource": "items[id].category",
+        "style": {
+          "background": "#fff6e4",
+          "border": "#ad9369",
+          "nameColor": "#293a2f",
+          "categoryColor": "#6a513a",
+          "nameFont": "bold 28px Georgia,serif",
+          "categoryFont": "21px Georgia,serif"
+        },
+        "hitPolicy": "draw last; never hit-tested; focus on visible slot only"
+      },
+      "transition": "atomic state swap; no crossfade or fabricated interpolated movement",
+      "bayTopAngleDeg": 0.43,
+      "bayBottomAngleDeg": 7.77,
+      "legacySeparateDrawerInactive": true,
+      "catalog": {
+        "vanilla": {
+          "label": "Vanilla syrup",
+          "liquidColor": "#d7a63f",
+          "visual": "baked in complete state plate"
+        },
+        "caramel": {
+          "label": "Caramel syrup",
+          "liquidColor": "#ad581c",
+          "visual": "baked in complete state plate"
+        },
+        "hazelnut": {
+          "label": "Hazelnut syrup",
+          "liquidColor": "#75411e",
+          "visual": "baked in complete state plate"
+        },
+        "pistachio": {
+          "label": "Pistachio syrup",
+          "liquidColor": "#647a19",
+          "visual": "baked in complete state plate"
+        },
+        "strawberry": {
+          "label": "Strawberry syrup",
+          "liquidColor": "#b70d22",
+          "visual": "baked in complete state plate"
+        },
+        "raspberry": {
+          "label": "Raspberry syrup",
+          "liquidColor": "#9f103c",
+          "visual": "baked in complete state plate"
+        },
+        "blueberry": {
+          "label": "Blueberry syrup",
+          "liquidColor": "#43256a",
+          "visual": "baked in complete state plate"
+        },
+        "orange": {
+          "label": "Orange syrup",
+          "liquidColor": "#e77910",
+          "visual": "baked in complete state plate"
+        }
+      },
+      "dispatch": {
+        "event": "syrupselect",
+        "payload": [
+          "syrupId",
+          "label",
+          "liquidColor"
+        ],
+        "production": "validate selected cup and recipe-compatible inventory before committing dispense; retract only on accepted action",
+        "prototype": "selection event only; no actual drink simulation"
+      }
+    },
+    "activeMode": "separated-empty-plates-and-vessel",
+    "modular": {
+      "mode": "separated-empty-plates-and-vessel",
+      "reference": "3:51 AM complete state plates; immutable",
+      "sourceWellTexture": "syrup_dispenser_loadout_showcase.png, left panel; front four wells, rear two repeated",
+      "bayAngles": [
+        0.43,
+        7.77
+      ],
+      "nativePixelsPerLogical": 3,
+      "bottle": {
+        "base": "empire_syrup_bottle_base.webp",
+        "liquidMask": "empire_syrup_liquid_mask.webp",
+        "label": "empire_syrup_label_clean.webp",
+        "nativeSize": [
+          520,
+          991
+        ],
+        "labelRect": [
+          61,
+          566,
+          365,
+          252
+        ],
+        "iconRect": [
+          104,
+          593,
+          279,
+          196
+        ],
+        "blend": "painted fill luminance * configured hex plus specular highlight, opacity and saturation; retain glass edge/pump"
+      },
+      "catalog": {
+        "strawberry": {
+          "syrupId": "strawberry",
+          "label": "Strawberry syrup",
+          "liquidColor": "#b70d22",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "strawberry",
+          "iconWebp": "empire_syrup_icon_strawberry.webp",
+          "iconVector": "empire_syrup_icon_strawberry.svg"
+        },
+        "raspberry": {
+          "syrupId": "raspberry",
+          "label": "Raspberry syrup",
+          "liquidColor": "#9f103c",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "raspberry",
+          "iconWebp": "empire_syrup_icon_raspberry.webp",
+          "iconVector": "empire_syrup_icon_raspberry.svg"
+        },
+        "blueberry": {
+          "syrupId": "blueberry",
+          "label": "Blueberry syrup",
+          "liquidColor": "#43256a",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "blueberry",
+          "iconWebp": "empire_syrup_icon_blueberry.webp",
+          "iconVector": "empire_syrup_icon_blueberry.svg"
+        },
+        "orange": {
+          "syrupId": "orange",
+          "label": "Orange syrup",
+          "liquidColor": "#e77910",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "orange",
+          "iconWebp": "empire_syrup_icon_orange.webp",
+          "iconVector": "empire_syrup_icon_orange.svg"
+        },
+        "vanilla": {
+          "syrupId": "vanilla",
+          "label": "Vanilla syrup",
+          "liquidColor": "#d7a63f",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "vanilla",
+          "iconWebp": "empire_syrup_icon_vanilla.webp",
+          "iconVector": "empire_syrup_icon_vanilla.svg"
+        },
+        "caramel": {
+          "syrupId": "caramel",
+          "label": "Caramel syrup",
+          "liquidColor": "#ad581c",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "caramel",
+          "iconWebp": "empire_syrup_icon_caramel.webp",
+          "iconVector": "empire_syrup_icon_caramel.svg"
+        },
+        "hazelnut": {
+          "syrupId": "hazelnut",
+          "label": "Hazelnut syrup",
+          "liquidColor": "#75411e",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "hazelnut",
+          "iconWebp": "empire_syrup_icon_hazelnut.webp",
+          "iconVector": "empire_syrup_icon_hazelnut.svg"
+        },
+        "pistachio": {
+          "syrupId": "pistachio",
+          "label": "Pistachio syrup",
+          "liquidColor": "#647a19",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "pistachio",
+          "iconWebp": "empire_syrup_icon_pistachio.webp",
+          "iconVector": "empire_syrup_icon_pistachio.svg"
+        }
+      },
+      "slots": {
+        "slot_0": {
+          "syrupId": "strawberry",
+          "label": "Strawberry syrup",
+          "liquidColor": "#b70d22",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "strawberry",
+          "iconWebp": "empire_syrup_icon_strawberry.webp",
+          "iconVector": "empire_syrup_icon_strawberry.svg"
+        },
+        "slot_1": {
+          "syrupId": "raspberry",
+          "label": "Raspberry syrup",
+          "liquidColor": "#9f103c",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "raspberry",
+          "iconWebp": "empire_syrup_icon_raspberry.webp",
+          "iconVector": "empire_syrup_icon_raspberry.svg"
+        },
+        "slot_2": {
+          "syrupId": "blueberry",
+          "label": "Blueberry syrup",
+          "liquidColor": "#43256a",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "blueberry",
+          "iconWebp": "empire_syrup_icon_blueberry.webp",
+          "iconVector": "empire_syrup_icon_blueberry.svg"
+        },
+        "slot_3": {
+          "syrupId": "orange",
+          "label": "Orange syrup",
+          "liquidColor": "#e77910",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "orange",
+          "iconWebp": "empire_syrup_icon_orange.webp",
+          "iconVector": "empire_syrup_icon_orange.svg"
+        },
+        "slot_4": {
+          "syrupId": "vanilla",
+          "label": "Vanilla syrup",
+          "liquidColor": "#d7a63f",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "vanilla",
+          "iconWebp": "empire_syrup_icon_vanilla.webp",
+          "iconVector": "empire_syrup_icon_vanilla.svg"
+        },
+        "slot_5": {
+          "syrupId": "caramel",
+          "label": "Caramel syrup",
+          "liquidColor": "#ad581c",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "caramel",
+          "iconWebp": "empire_syrup_icon_caramel.webp",
+          "iconVector": "empire_syrup_icon_caramel.svg"
+        },
+        "slot_6": {
+          "syrupId": "hazelnut",
+          "label": "Hazelnut syrup",
+          "liquidColor": "#75411e",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "hazelnut",
+          "iconWebp": "empire_syrup_icon_hazelnut.webp",
+          "iconVector": "empire_syrup_icon_hazelnut.svg"
+        },
+        "slot_7": {
+          "syrupId": "pistachio",
+          "label": "Pistachio syrup",
+          "liquidColor": "#647a19",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "pistachio",
+          "iconWebp": "empire_syrup_icon_pistachio.webp",
+          "iconVector": "empire_syrup_icon_pistachio.svg"
+        }
+      },
+      "states": {
+        "closed": {
+          "asset": "empire_syrup_drawer_empty_closed_unlit.webp",
+          "lip": "empire_syrup_drawer_front_lip_closed.webp",
+          "rect": [
+            1124,
+            408,
+            126,
+            167
+          ],
+          "nativeSize": [
+            378,
+            501
+          ],
+          "slots": {
+            "slot_0": {
+              "seatNative": [
+                64,
+                379
+              ],
+              "rect": [
+                1132.167,
+                429.0,
+                26.333,
+                105.333
+              ],
+              "hitbox": {
+                "x": 1135.09,
+                "y": 435.29,
+                "w": 21.9,
+                "h": 99.36
+              },
+              "row": "front"
+            },
+            "slot_1": {
+              "seatNative": [
+                143,
+                390
+              ],
+              "rect": [
+                1158.167,
+                431.333,
+                27.0,
+                106.667
+              ],
+              "hitbox": {
+                "x": 1159.35,
+                "y": 436.03,
+                "w": 22.84,
+                "h": 101.49
+              },
+              "row": "front"
+            },
+            "slot_2": {
+              "seatNative": [
+                224,
+                401
+              ],
+              "rect": [
+                1184.833,
+                433.667,
+                27.667,
+                108.0
+              ],
+              "hitbox": {
+                "x": 1185.05,
+                "y": 436.8,
+                "w": 23.85,
+                "h": 103.76
+              },
+              "row": "front"
+            },
+            "slot_3": {
+              "seatNative": [
+                306,
+                412
+              ],
+              "rect": [
+                1211.833,
+                436.0,
+                28.333,
+                109.333
+              ],
+              "hitbox": {
+                "x": 1211.47,
+                "y": 437.6,
+                "w": 24.92,
+                "h": 106.09
+              },
+              "row": "front"
+            }
+          },
+          "handle": [
+            1135.09,
+            539.44,
+            100.4,
+            26.3
+          ]
+        },
+        "extended": {
+          "asset": "empire_syrup_drawer_empty_extended.webp",
+          "lip": "empire_syrup_drawer_front_lip.webp",
+          "rect": [
+            1105,
+            408,
+            145,
+            224
+          ],
+          "nativeSize": [
+            435,
+            672
+          ],
+          "slots": {
+            "slot_0": {
+              "seatNative": [
+                85,
+                526
+              ],
+              "rect": [
+                1119.833,
+                476.0,
+                27.0,
+                107.333
+              ],
+              "hitbox": {
+                "x": 1123.56,
+                "y": 482.55,
+                "w": 22.69,
+                "h": 100.0
+              },
+              "row": "front"
+            },
+            "slot_1": {
+              "seatNative": [
+                165,
+                541
+              ],
+              "rect": [
+                1146.167,
+                479.333,
+                27.667,
+                109.0
+              ],
+              "hitbox": {
+                "x": 1149.25,
+                "y": 484.39,
+                "w": 23.73,
+                "h": 102.32
+              },
+              "row": "front"
+            },
+            "slot_2": {
+              "seatNative": [
+                248,
+                555
+              ],
+              "rect": [
+                1173.5,
+                482.333,
+                28.333,
+                110.667
+              ],
+              "hitbox": {
+                "x": 1176.51,
+                "y": 486.34,
+                "w": 24.86,
+                "h": 104.79
+              },
+              "row": "front"
+            },
+            "slot_3": {
+              "seatNative": [
+                332,
+                570
+              ],
+              "rect": [
+                1201.167,
+                485.667,
+                29.0,
+                112.333
+              ],
+              "hitbox": {
+                "x": 1204.66,
+                "y": 488.36,
+                "w": 26.06,
+                "h": 107.35
+              },
+              "row": "front"
+            },
+            "slot_4": {
+              "seatNative": [
+                124,
+                354
+              ],
+              "rect": [
+                1133.833,
+                423.667,
+                25.0,
+                102.333
+              ],
+              "hitbox": {
+                "x": 1139.58,
+                "y": 423.89,
+                "w": 21.04,
+                "h": 53.44
+              },
+              "row": "rear"
+            },
+            "slot_5": {
+              "seatNative": [
+                207,
+                363
+              ],
+              "rect": [
+                1161.167,
+                425.0,
+                25.667,
+                104.0
+              ],
+              "hitbox": {
+                "x": 1162.92,
+                "y": 424.36,
+                "w": 21.9,
+                "h": 54.54
+              },
+              "row": "rear"
+            },
+            "slot_6": {
+              "seatNative": [
+                283,
+                373
+              ],
+              "rect": [
+                1186.167,
+                426.667,
+                26.333,
+                105.667
+              ],
+              "hitbox": {
+                "x": 1187.61,
+                "y": 424.86,
+                "w": 22.83,
+                "h": 55.71
+              },
+              "row": "rear"
+            },
+            "slot_7": {
+              "seatNative": [
+                359,
+                382
+              ],
+              "rect": [
+                1211.167,
+                428.0,
+                27.0,
+                107.333
+              ],
+              "hitbox": {
+                "x": 1212.94,
+                "y": 425.37,
+                "w": 23.81,
+                "h": 56.91
+              },
+              "row": "rear"
+            }
+          },
+          "handle": [
+            1113.6,
+            587.09,
+            110.71,
+            35.55
+          ],
+          "rearLip": "empire_syrup_drawer_rear_lip.webp"
+        }
+      },
+      "transition": "320ms smoothstep like powder; 17 art-derived projected tray frames and matching occlusion, independently interpolated front bottle rects; rear row fades in behind moving front tier; targets disabled while moving",
+      "iconRegistry": {
+        "strawberry": "empire_syrup_icon_strawberry.webp",
+        "raspberry": "empire_syrup_icon_raspberry.webp",
+        "blueberry": "empire_syrup_icon_blueberry.webp",
+        "orange": "empire_syrup_icon_orange.webp",
+        "vanilla": "empire_syrup_icon_vanilla.webp",
+        "caramel": "empire_syrup_icon_caramel.webp",
+        "hazelnut": "empire_syrup_icon_hazelnut.webp",
+        "pistachio": "empire_syrup_icon_pistachio.webp"
+      },
+      "interaction": "exact visible target ownership; empty slots have no syrup target; lift suppresses source slot; return restores it; rear hidden closed; single primary pointer; tooltip noninteractive",
+      "transitionMs": 320,
+      "transitionFrames": [
+        "empire_syrup_slide_frame_00.webp",
+        "empire_syrup_slide_frame_01.webp",
+        "empire_syrup_slide_frame_02.webp",
+        "empire_syrup_slide_frame_03.webp",
+        "empire_syrup_slide_frame_04.webp",
+        "empire_syrup_slide_frame_05.webp",
+        "empire_syrup_slide_frame_06.webp",
+        "empire_syrup_slide_frame_07.webp",
+        "empire_syrup_slide_frame_08.webp",
+        "empire_syrup_slide_frame_09.webp",
+        "empire_syrup_slide_frame_10.webp",
+        "empire_syrup_slide_frame_11.webp",
+        "empire_syrup_slide_frame_12.webp",
+        "empire_syrup_slide_frame_13.webp",
+        "empire_syrup_slide_frame_14.webp",
+        "empire_syrup_slide_frame_15.webp",
+        "empire_syrup_slide_frame_16.webp"
+      ],
+      "transitionLips": [
+        "empire_syrup_slide_lip_00.webp",
+        "empire_syrup_slide_lip_01.webp",
+        "empire_syrup_slide_lip_02.webp",
+        "empire_syrup_slide_lip_03.webp",
+        "empire_syrup_slide_lip_04.webp",
+        "empire_syrup_slide_lip_05.webp",
+        "empire_syrup_slide_lip_06.webp",
+        "empire_syrup_slide_lip_07.webp",
+        "empire_syrup_slide_lip_08.webp",
+        "empire_syrup_slide_lip_09.webp",
+        "empire_syrup_slide_lip_10.webp",
+        "empire_syrup_slide_lip_11.webp",
+        "empire_syrup_slide_lip_12.webp",
+        "empire_syrup_slide_lip_13.webp",
+        "empire_syrup_slide_lip_14.webp",
+        "empire_syrup_slide_lip_15.webp",
+        "empire_syrup_slide_lip_16.webp"
+      ],
+      "transitionRect": [
+        1105,
+        408,
+        145,
+        224
+      ],
+      "closedLampRemoved": true,
+      "transitionArtStatus": "endpoint-constrained interpolation of painted tray slices, not separately authored 3D perspective frames"
+    }
+  },
+  "templates": {
+    "syrup": {
+      "base": "empire_syrup_vessel_base.webp",
+      "fillSource": "empire_syrup_fill_layer.webp",
+      "fillAligned": "empire_syrup_fill_aligned.webp",
+      "size": [
+        520,
+        991
+      ],
+      "fillRect": [
+        23,
+        456,
+        445,
+        486
+      ],
+      "labelBadge": "empire_syrup_label_badge.webp",
+      "labelRect": [
+        99,
+        659,
+        291,
+        119
+      ],
+      "labelExclusionPolygon": [
+        [
+          60,
+          595
+        ],
+        [
+          146,
+          595
+        ],
+        [
+          177,
+          575
+        ],
+        [
+          234,
+          565
+        ],
+        [
+          307,
+          575
+        ],
+        [
+          343,
+          595
+        ],
+        [
+          411,
+          595
+        ],
+        [
+          426,
+          634
+        ],
+        [
+          426,
+          783
+        ],
+        [
+          395,
+          818
+        ],
+        [
+          94,
+          818
+        ],
+        [
+          60,
+          783
+        ]
+      ],
+      "labelColor": "#49301b",
+      "labelMode": "borderless cream / two-tone icon only",
+      "labelBackground": "#f6e5c4",
+      "badgeSourceStatus": "legacy texture, not drawn in current icon renderer",
+      "capTintStatus": "upper-region prototype; production requires authored neck-band/cap material masks",
+      "labelRectLocked": [
+        57,
+        562,
+        372,
+        259
+      ],
+      "capBandNormalized": [
+        0.295,
+        0.337
+      ],
+      "iconFit": 0.8
+    },
+    "sauce": {
+      "base": "empire_sauce_vessel_base.webp",
+      "fillSource": "empire_sauce_fill_layer.webp",
+      "fillAligned": "empire_sauce_fill_aligned.webp",
+      "size": [
+        548,
+        995
+      ],
+      "fillRect": [
+        22,
+        368,
+        504,
+        587
+      ],
+      "labelBadge": "empire_sauce_label_badge.webp",
+      "labelRect": [
+        104,
+        567,
+        340,
+        179
+      ],
+      "labelExclusionPolygon": [
+        [
+          49,
+          527
+        ],
+        [
+          77,
+          498
+        ],
+        [
+          181,
+          498
+        ],
+        [
+          230,
+          478
+        ],
+        [
+          274,
+          473
+        ],
+        [
+          318,
+          478
+        ],
+        [
+          367,
+          498
+        ],
+        [
+          477,
+          498
+        ],
+        [
+          499,
+          537
+        ],
+        [
+          499,
+          736
+        ],
+        [
+          466,
+          796
+        ],
+        [
+          82,
+          796
+        ],
+        [
+          49,
+          746
+        ]
+      ],
+      "labelColor": "#49301b",
+      "labelMode": "borderless cream / two-tone icon only",
+      "labelBackground": "#f6e5c4",
+      "badgeSourceStatus": "legacy texture, not drawn in current icon renderer",
+      "capTintStatus": "upper-region prototype; production requires authored neck-band/cap material masks",
+      "labelRectLocked": [
+        46,
+        470,
+        456,
+        329
+      ],
+      "capBandNormalized": [
+        0.23,
+        0.32
+      ],
+      "iconFit": 0.8
+    },
+    "spread": {
+      "base": "empire_spread_vessel_base.webp",
+      "fillSource": "empire_spread_fill_layer.webp",
+      "fillAligned": "empire_spread_fill_aligned.webp",
+      "size": [
+        736,
+        963
+      ],
+      "fillRect": [
+        81,
+        457,
+        574,
+        457
+      ],
+      "labelBadge": "empire_spread_label_badge.webp",
+      "labelRect": [
+        184,
+        616,
+        368,
+        116
+      ],
+      "labelExclusionPolygon": [
+        [
+          132,
+          597
+        ],
+        [
+          169,
+          568
+        ],
+        [
+          559,
+          568
+        ],
+        [
+          604,
+          597
+        ],
+        [
+          604,
+          732
+        ],
+        [
+          559,
+          780
+        ],
+        [
+          169,
+          780
+        ],
+        [
+          132,
+          732
+        ]
+      ],
+      "labelColor": "#49301b",
+      "labelMode": "borderless cream / two-tone icon only",
+      "labelBackground": "#f6e5c4",
+      "badgeSourceStatus": "legacy texture, not drawn in current icon renderer",
+      "capTintStatus": "upper-region prototype; production requires authored neck-band/cap material masks",
+      "labelRectLocked": [
+        129,
+        565,
+        478,
+        218
+      ],
+      "capBandNormalized": [
+        0.44,
+        0.48
+      ],
+      "iconFit": 0.8
+    },
+    "powder": {
+      "base": "empire_powder_vessel_base.webp",
+      "fillSource": "empire_powder_fill_layer.webp",
+      "fillAligned": "empire_powder_fill_aligned.webp",
+      "size": [
+        652,
+        950
+      ],
+      "fillRect": [
+        36,
+        332,
+        580,
+        570
+      ],
+      "labelBadge": "empire_powder_label_badge.webp",
+      "labelRect": [
+        124,
+        537,
+        404,
+        152
+      ],
+      "labelExclusionPolygon": [
+        [
+          65,
+          494
+        ],
+        [
+          104,
+          466
+        ],
+        [
+          235,
+          466
+        ],
+        [
+          280,
+          442
+        ],
+        [
+          326,
+          432
+        ],
+        [
+          385,
+          446
+        ],
+        [
+          424,
+          466
+        ],
+        [
+          548,
+          466
+        ],
+        [
+          587,
+          494
+        ],
+        [
+          587,
+          703
+        ],
+        [
+          548,
+          760
+        ],
+        [
+          104,
+          760
+        ],
+        [
+          65,
+          712
+        ]
+      ],
+      "labelColor": "#49301b",
+      "labelMode": "borderless cream / two-tone icon only",
+      "labelBackground": "#f6e5c4",
+      "badgeSourceStatus": "legacy texture, not drawn in current icon renderer",
+      "capTintStatus": "upper-region prototype; production requires authored neck-band/cap material masks",
+      "labelRectLocked": [
+        62,
+        429,
+        528,
+        334
+      ],
+      "capBandNormalized": [
+        0.25,
+        0.31
+      ],
+      "iconFit": 0.8
+    }
+  },
+  "items": {
+    "syrup/vanilla": {
+      "id": "syrup/vanilla",
+      "category": "syrup",
+      "name": "Vanilla",
+      "color": "#f1dfb6",
+      "icon": "empire_lock_icon_vanilla.webp",
+      "capColor": "#f1dfb6",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_vanilla.webp",
+      "tooltip": "Vanilla syrup"
+    },
+    "syrup/hazelnut": {
+      "id": "syrup/hazelnut",
+      "category": "syrup",
+      "name": "Hazelnut",
+      "color": "#965027",
+      "icon": "empire_lock_icon_hazelnut.webp",
+      "capColor": "#965027",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_hazelnut.webp",
+      "tooltip": "Hazelnut syrup"
+    },
+    "syrup/caramel": {
+      "id": "syrup/caramel",
+      "category": "syrup",
+      "name": "Caramel",
+      "color": "#d27814",
+      "icon": "empire_lock_icon_caramel.webp",
+      "capColor": "#d27814",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_caramel.webp",
+      "tooltip": "Caramel syrup"
+    },
+    "syrup/toffee_nut": {
+      "id": "syrup/toffee_nut",
+      "category": "syrup",
+      "name": "Toffee nut",
+      "color": "#a66536",
+      "icon": "empire_lock_icon_toffee_nut.webp",
+      "capColor": "#a66536",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_toffee_nut.webp",
+      "tooltip": "Toffee nut syrup"
+    },
+    "syrup/mocha": {
+      "id": "syrup/mocha",
+      "category": "syrup",
+      "name": "Mocha",
+      "color": "#58301f",
+      "icon": "empire_lock_icon_mocha.webp",
+      "capColor": "#58301f",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_mocha.webp",
+      "tooltip": "Mocha syrup"
+    },
+    "syrup/peppermint": {
+      "id": "syrup/peppermint",
+      "category": "syrup",
+      "name": "Peppermint",
+      "color": "#229348",
+      "icon": "empire_lock_icon_peppermint.webp",
+      "capColor": "#229348",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_syrup_peppermint.webp",
+      "tooltip": "Peppermint syrup"
+    },
+    "syrup/lavender": {
+      "id": "syrup/lavender",
+      "category": "syrup",
+      "name": "Lavender",
+      "color": "#8141ae",
+      "icon": "empire_lock_icon_lavender.webp",
+      "capColor": "#8141ae",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_lavender.webp",
+      "tooltip": "Lavender syrup"
+    },
+    "syrup/raspberry": {
+      "id": "syrup/raspberry",
+      "category": "syrup",
+      "name": "Raspberry",
+      "color": "#bf123e",
+      "icon": "empire_lock_icon_raspberry.webp",
+      "capColor": "#bf123e",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_syrup_raspberry.webp",
+      "tooltip": "Raspberry syrup"
+    },
+    "sauce/caramel": {
+      "id": "sauce/caramel",
+      "category": "sauce",
+      "name": "Caramel",
+      "color": "#d27814",
+      "icon": "empire_lock_icon_caramel.webp",
+      "capColor": "#d27814",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_sauce_caramel.webp",
+      "tooltip": "Caramel sauce"
+    },
+    "sauce/strawberry": {
+      "id": "sauce/strawberry",
+      "category": "sauce",
+      "name": "Strawberry",
+      "color": "#c71935",
+      "icon": "empire_lock_icon_strawberry.webp",
+      "capColor": "#c71935",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_sauce_strawberry.webp",
+      "tooltip": "Strawberry sauce"
+    },
+    "sauce/white_chocolate_mocha": {
+      "id": "sauce/white_chocolate_mocha",
+      "category": "sauce",
+      "name": "White Chocolate Mocha",
+      "color": "#f0d7aa",
+      "icon": "empire_lock_icon_white_chocolate_mocha.webp",
+      "capColor": "#f0d7aa",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_sauce_white_chocolate_mocha.webp",
+      "tooltip": "White Chocolate Mocha sauce"
+    },
+    "sauce/honey": {
+      "id": "sauce/honey",
+      "category": "sauce",
+      "name": "Honey",
+      "color": "#edab0a",
+      "icon": "empire_lock_icon_honey.webp",
+      "capColor": "#edab0a",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_sauce_honey.webp",
+      "tooltip": "Honey sauce"
+    },
+    "spread/pesto": {
+      "id": "spread/pesto",
+      "category": "spread",
+      "name": "Pesto",
+      "color": "#5d9023",
+      "icon": "empire_lock_icon_pesto.webp",
+      "capColor": "#5d9023",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_spread_pesto.webp",
+      "tooltip": "Pesto spread"
+    },
+    "spread/aioli": {
+      "id": "spread/aioli",
+      "category": "spread",
+      "name": "Aioli",
+      "color": "#f0dfb4",
+      "icon": "empire_lock_icon_aioli.webp",
+      "capColor": "#f0dfb4",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_spread_aioli.webp",
+      "tooltip": "Aioli spread"
+    },
+    "spread/tomato": {
+      "id": "spread/tomato",
+      "category": "spread",
+      "name": "Tomato",
+      "color": "#cf401f",
+      "icon": "empire_lock_icon_tomato.webp",
+      "capColor": "#cf401f",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_spread_tomato.webp",
+      "tooltip": "Tomato spread"
+    },
+    "spread/tapenade": {
+      "id": "spread/tapenade",
+      "category": "spread",
+      "name": "Tapenade",
+      "color": "#593e65",
+      "icon": "empire_lock_icon_tapenade.webp",
+      "capColor": "#593e65",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_spread_tapenade.webp",
+      "tooltip": "Tapenade spread"
+    },
+    "powder/vanilla_bean": {
+      "id": "powder/vanilla_bean",
+      "category": "powder",
+      "name": "Vanilla bean",
+      "color": "#ebdcb8",
+      "icon": "empire_lock_icon_vanilla_bean.webp",
+      "capColor": "#ebdcb8",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_powder_vanilla_bean.webp",
+      "tooltip": "Vanilla bean powder"
+    },
+    "powder/matcha": {
+      "id": "powder/matcha",
+      "category": "powder",
+      "name": "Matcha",
+      "color": "#638d25",
+      "icon": "empire_lock_icon_matcha.webp",
+      "capColor": "#638d25",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_powder_matcha.webp",
+      "tooltip": "Matcha powder"
+    },
+    "powder/cinnamon": {
+      "id": "powder/cinnamon",
+      "category": "powder",
+      "name": "Cinnamon",
+      "color": "#ba672f",
+      "icon": "empire_lock_icon_cinnamon.webp",
+      "capColor": "#ba672f",
+      "iconStatus": "two-tone derivative of existing icon; not on locked board",
+      "sprite": "empire_lock_powder_cinnamon.webp",
+      "tooltip": "Cinnamon powder"
+    },
+    "powder/cocoa": {
+      "id": "powder/cocoa",
+      "category": "powder",
+      "name": "Cocoa",
+      "color": "#6e3726",
+      "icon": "empire_lock_icon_cocoa.webp",
+      "capColor": "#6e3726",
+      "iconStatus": "two-tone raster derivative of locked board",
+      "sprite": "empire_lock_powder_cocoa.webp",
+      "tooltip": "Cocoa powder"
+    },
+    "dip/dark_chocolate": {
+      "id": "dip/dark_chocolate",
+      "category": "dip",
+      "name": "Dark chocolate",
+      "color": "#582511",
+      "gloss": 0.78,
+      "icon": "empire_icon_dark_chocolate.webp",
+      "capColor": "#582511",
+      "iconStatus": "provisional glyph"
+    },
+    "dip/hazelnut": {
+      "id": "dip/hazelnut",
+      "category": "dip",
+      "name": "Hazelnut",
+      "color": "#965027",
+      "gloss": 0.7,
+      "icon": "empire_icon_hazelnut.webp",
+      "capColor": "#965027",
+      "iconStatus": "painted crop"
+    },
+    "dip/white_chocolate": {
+      "id": "dip/white_chocolate",
+      "category": "dip",
+      "name": "White chocolate",
+      "color": "#eacb91",
+      "gloss": 0.75,
+      "icon": "empire_icon_white_chocolate.webp",
+      "capColor": "#eacb91",
+      "iconStatus": "provisional glyph"
+    },
+    "dip/raspberry": {
+      "id": "dip/raspberry",
+      "category": "dip",
+      "name": "Raspberry",
+      "color": "#bf123e",
+      "gloss": 0.85,
+      "icon": "empire_icon_raspberry.webp",
+      "capColor": "#bf123e",
+      "iconStatus": "painted crop"
+    },
+    "dip/pistachio": {
+      "id": "dip/pistachio",
+      "category": "dip",
+      "name": "Pistachio",
+      "color": "#9eaa57",
+      "gloss": 0.68,
+      "icon": "empire_icon_pistachio.webp",
+      "capColor": "#9eaa57",
+      "iconStatus": "painted crop"
+    }
+  },
+  "milk": {
+    "h": 116.875,
+    "seats": [
+      [
+        1169,
+        726
+      ],
+      [
+        1218,
+        756
+      ],
+      [
+        1267,
+        786
+      ],
+      [
+        1316,
+        812
+      ]
+    ],
+    "assets": [
+      "empire_milk_regular.webp",
+      "empire_milk_oat.webp",
+      "empire_milk_almond.webp",
+      "empire_milk_coconut.webp"
+    ],
+    "labels": [
+      "Whole milk",
+      "Oat milk",
+      "Almond milk",
+      "Coconut milk"
+    ],
+    "gameplay": false,
+    "scaleFromPrior": 1.1,
+    "hitboxWidth": 48.12500000000001,
+    "scaleFromBeforeRefinement": 1.5625,
+    "placement": "individual cartons grounded directly on diagonal marble edge; no tray, lip, mounts",
+    "rackRemoved": true,
+    "contactShadows": [
+      [
+        1169,
+        724,
+        47,
+        13
+      ],
+      [
+        1218,
+        754,
+        47,
+        13
+      ],
+      [
+        1267,
+        784,
+        47,
+        13
+      ],
+      [
+        1316,
+        810,
+        47,
+        13
+      ]
+    ],
+    "occlusionPolicy": "closed/visible only, suppress milk hit within syrup state plate rectangle; extended drawer can temporarily hide first carton cap; visible lower body remains selectable"
+  },
+  "note": "Locked art review only. No dip or glass cover rendered. No gameplay patch or changes to original plate.",
+  "dipStation": {
+    "enabledForReview": true,
+    "layout": "2x2",
+    "rect": [
+      1320,
+      660,
+      235,
+      115.1960784314
+    ],
+    "states": {
+      "empty": "empire_dip_refined_2x2_empty.webp",
+      "filled": "empire_dip_refined_2x2_filled.webp"
+    },
+    "flavors": [
+      {
+        "id": "strawberry",
+        "label": "Strawberry",
+        "color": "#d94558",
+        "sprite": "empire_polish_cornetto_strawberry.webp"
+      },
+      {
+        "id": "melted_chocolate",
+        "label": "Melted chocolate",
+        "color": "#62301c",
+        "sprite": "empire_polish_cornetto_melted_chocolate.webp"
+      },
+      {
+        "id": "hazelnut",
+        "label": "Hazelnut",
+        "color": "#b17943",
+        "sprite": "empire_polish_cornetto_hazelnut.webp"
+      },
+      {
+        "id": "vanilla_bean",
+        "label": "Vanilla bean",
+        "color": "#e5d0a3",
+        "sprite": "empire_polish_cornetto_vanilla_bean.webp"
+      }
+    ],
+    "wellCenters": [
+      [
+        254,
+        107
+      ],
+      [
+        400,
+        118
+      ],
+      [
+        221,
+        170
+      ],
+      [
+        376,
+        185
+      ]
+    ],
+    "base": "empire_dip_refined_2x2_empty.webp",
+    "stateRule": "Exactly two base plates (empty, filled); glass state and dipped pastry rendered independently.",
+    "interaction": "Baked pastry enters station: slide left into a slim recessed glass pocket with slide sound. Exact well drop queues until fully open; close on departure or retrieval; empty wells reject.",
+    "artSource": "Approved pastry station concept; exposed painted brass flange, dip surfaces, trim and glass extracted from reference; hidden chocolate rail/pocket reconstructed from other painted source pixels; empty cavity surfaces reconstructed using existing recessed brass asset. No full-scene generated imagery.",
+    "reviewPastryHome": [
+      1305,
+      653
+    ],
+    "cover": "empire_dip_refined_2x2_glass.webp",
+    "coverParked": "empire_dip_refined_2x2_glass_parked.webp",
+    "lip": "empire_dip_refined_2x2_front_lip.webp",
+    "nativeSize": [
+      510,
+      250
+    ],
+    "wellPolygons": [
+      [
+        [
+          201,
+          77
+        ],
+        [
+          324,
+          87
+        ],
+        [
+          305,
+          134
+        ],
+        [
+          180,
+          125
+        ]
+      ],
+      [
+        [
+          344,
+          88
+        ],
+        [
+          473,
+          100
+        ],
+        [
+          456,
+          148
+        ],
+        [
+          322,
+          139
+        ]
+      ],
+      [
+        [
+          167,
+          138
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          280,
+          202
+        ],
+        [
+          140,
+          191
+        ]
+      ],
+      [
+        [
+          316,
+          151
+        ],
+        [
+          456,
+          164
+        ],
+        [
+          441,
+          222
+        ],
+        [
+          286,
+          210
+        ]
+      ]
+    ],
+    "slideMs": 360,
+    "slideVectorNative": [
+      -322,
+      -24
+    ],
+    "coverClipNative": [
+      [
+        155,
+        52
+      ],
+      [
+        498,
+        78
+      ],
+      [
+        473,
+        236
+      ],
+      [
+        91,
+        205
+      ]
+    ],
+    "revision": "Slimmed left channel to 48% of previous width; neutralized dark channel/cover hardware, reduced left grip; original wells and dimensions retained; translated toward front edge."
+  },
+  "rendering": {
+    "logicalStage": [
+      1672,
+      941
+    ],
+    "backingStore": "round(cssWidth * devicePixelRatio), round(cssHeight * devicePixelRatio)",
+    "imageSmoothingQuality": "high",
+    "labels": "icon only; full name in hover/focus card",
+    "minReadableLabelCssPx": 9,
+    "note": "Native HiDPI improves edges but cannot make sub-9 CSS px type reliably legible.",
+    "prototypeVerification": "Chromium offline set_content; actual lip tap 4→8 at DPR1/2, Lavender hover, selection auto-retract; 0 page errors. No gameplay or Safari verification.",
+    "gameplayIntegration": false,
+    "vesselRendering": "review uses independent precompiled WebP variants; retain source masters/fill masks and config for runtime variant generation",
+    "contextSHA256": "a37d7c3be3b14956fd185f9c725c693f5dc0bef53b14b164abce518b8ac50d18"
+  },
+  "assetDimensions": {
+    "empire_microwave_top_heating.webp": [
+      666,
+      471
+    ],
+    "empire_caddy_powder_2slot_lip.webp": [
+      1120,
+      563
+    ],
+    "empire_powder_drawer_icon_matcha.webp": [
+      340,
+      267
+    ],
+    "empire_caddy_slide_tray_2x4.webp": [
+      1394,
+      429
+    ],
+    "empire_powder_fill_aligned.webp": [
+      652,
+      950
+    ],
+    "empire_review_ice_old_infill.webp": [
+      314,
+      110
+    ],
+    "empire_powder_drawer_shaker_base.webp": [
+      652,
+      950
+    ],
+    "empire_microwave_far_left_done.webp": [
+      320,
+      568
+    ],
+    "empire_spread_fill_layer.webp": [
+      583,
+      566
+    ],
+    "empire_syrup_slide_lip_06.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_lip_09.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_slide_base_2x4_lip.webp": [
+      1426,
+      757
+    ],
+    "empire_syrup_slide_lip_07.webp": [
+      435,
+      672
+    ],
+    "empire_polish_dip_station_empty.webp": [
+      1422,
+      642
+    ],
+    "empire_syrup_slide_lip_15.webp": [
+      435,
+      672
+    ],
+    "empire_polish_clear.webp": [
+      284,
+      360
+    ],
+    "empire_polish_panino.webp": [
+      404,
+      303
+    ],
+    "empire_sauce_label_badge.webp": [
+      340,
+      179
+    ],
+    "empire_right_fridge_open.webp": [
+      422,
+      290
+    ],
+    "empire_dip_bowl_front.webp": [
+      935,
+      652
+    ],
+    "empire_lock_drawer_rail_left.webp": [
+      97,
+      204
+    ],
+    "empire_microwave_far_left_surround.webp": [
+      320,
+      568
+    ],
+    "empire_polish_dip_station_dipped_strawberry.webp": [
+      1422,
+      642
+    ],
+    "empire_powder_drawer_icon_vanilla_bean.webp": [
+      272,
+      267
+    ],
+    "empire_spread_fill_aligned.webp": [
+      736,
+      963
+    ],
+    "empire_lock_caddy_spread_lip.webp": [
+      2037,
+      563
+    ],
+    "empire_syrup_slide_lip_03.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_icon_vanilla.webp": [
+      84,
+      68
+    ],
+    "empire_powder_vessel_base.webp": [
+      652,
+      950
+    ],
+    "empire_lock_caddy_sauce_lip.webp": [
+      2037,
+      563
+    ],
+    "empire_milk_oat.webp": [
+      261,
+      503
+    ],
+    "empire_caddy_slide_tray_2x4_lip.webp": [
+      1394,
+      429
+    ],
+    "empire_milk_edge_rack_lip.webp": [
+      2033,
+      173
+    ],
+    "empire_syrup_drawer_rear_lip.webp": [
+      435,
+      672
+    ],
+    "empire_reserve_pastry_polished_brass.webp": [
+      111,
+      92
+    ],
+    "empire_polish_juice_carafe.webp": [
+      418,
+      450
+    ],
+    "empire_polish_dip_station_dipped_vanilla_bean.webp": [
+      1422,
+      642
+    ],
+    "empire_syrup_icon_hazelnut.webp": [
+      100,
+      68
+    ],
+    "empire_supply_madeleine.webp": [
+      330,
+      223
+    ],
+    "empire_caddy_powder_4slot.webp": [
+      2037,
+      563
+    ],
+    "empire_powder_drawer_label.webp": [
+      652,
+      950
+    ],
+    "empire_powder_drawer_front_lip_warm.webp": [
+      1120,
+      563
+    ],
+    "empire_powder_drawer_fill_mask.webp": [
+      652,
+      950
+    ],
+    "empire_kitchen_raw_cornetto.webp": [
+      440,
+      269
+    ],
+    "empire_syrup_drawer_front_lip.webp": [
+      435,
+      672
+    ],
+    "empire_reserve_pastry_polished_brass_lip.webp": [
+      111,
+      92
+    ],
+    "empire_syrup_slide_frame_16.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_label_clean.webp": [
+      520,
+      991
+    ],
+    "empire_syrup_slide_lip_14.webp": [
+      435,
+      672
+    ],
+    "empire_snack_shelf_horizontal_rice_krispie.webp": [
+      451,
+      356
+    ],
+    "empire_powder_fill_layer.webp": [
+      581,
+      617
+    ],
+    "empire_snack_wrapped_brownie.webp": [
+      371,
+      484
+    ],
+    "empire_dip_fill_mask.webp": [
+      855,
+      540
+    ],
+    "empire_sauce_vessel_base.webp": [
+      548,
+      995
+    ],
+    "empire_syrup_slide_frame_05.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_frame_12.webp": [
+      435,
+      672
+    ],
+    "empire_snack_shelf_flipped_brownie.webp": [
+      484,
+      371
+    ],
+    "empire_sauce_fill_aligned.webp": [
+      548,
+      995
+    ],
+    "empire_snack_shelf_flipped_madeleine.webp": [
+      483,
+      383
+    ],
+    "empire_syrup_icon_pistachio.webp": [
+      92,
+      68
+    ],
+    "empire_powder_drawer_front_lip.webp": [
+      1120,
+      563
+    ],
+    "empire_milk_coconut.webp": [
+      264,
+      503
+    ],
+    "empire_powder_drawer_riser.webp": [
+      275,
+      40
+    ],
+    "empire_polish_orange_half.webp": [
+      390,
+      369
+    ],
+    "empire_polish_cornetto_melted_chocolate.webp": [
+      457,
+      314
+    ],
+    "empire_syrup_slide_lip_01.webp": [
+      435,
+      672
+    ],
+    "empire_snack_wrapped_cookie.webp": [
+      382,
+      473
+    ],
+    "empire_polish_guest_teen_boy.webp": [
+      186,
+      520
+    ],
+    "empire_lock_caddy_powder2_lip.webp": [
+      1120,
+      563
+    ],
+    "empire_review_ice_full_relocated.webp": [
+      218,
+      98
+    ],
+    "empire_syrup_slide_lip_16.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_frame_04.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_frame_13.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_sauce_4slot_lip.webp": [
+      2037,
+      563
+    ],
+    "empire_syrup_drawer_empty_extended.webp": [
+      435,
+      672
+    ],
+    "empire_milk_regular.webp": [
+      262,
+      503
+    ],
+    "empire_microwave_top_open.webp": [
+      666,
+      471
+    ],
+    "empire_supply_cookie.webp": [
+      330,
+      223
+    ],
+    "empire_lock_caddy_powder4.webp": [
+      2037,
+      563
+    ],
+    "empire_supply_chips.webp": [
+      330,
+      223
+    ],
+    "empire_snack_wrapped_pretzel.webp": [
+      369,
+      472
+    ],
+    "empire_syrup_slide_frame_15.webp": [
+      435,
+      672
+    ],
+    "empire_lock_drawer_tray.webp": [
+      1394,
+      429
+    ],
+    "empire_caddy_powder_4slot_lip.webp": [
+      2037,
+      563
+    ],
+    "empire_milk_mount_bracket.webp": [
+      45,
+      57
+    ],
+    "empire_polish_guest_kid_girl.webp": [
+      171,
+      520
+    ],
+    "empire_syrup_icon_orange.webp": [
+      92,
+      70
+    ],
+    "empire_sauce_fill_layer.webp": [
+      498,
+      627
+    ],
+    "empire_lock_caddy_spread.webp": [
+      2037,
+      563
+    ],
+    "empire_syrup_slide_lip_11.webp": [
+      435,
+      672
+    ],
+    "empire_polish_dip_station_filled.webp": [
+      1422,
+      642
+    ],
+    "empire_syrup_slide_frame_14.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_spread_4slot.webp": [
+      2037,
+      563
+    ],
+    "empire_rear_counter_shell_warm.webp": [
+      2164,
+      648
+    ],
+    "empire_snack_shelf_flipped_pretzel.webp": [
+      472,
+      369
+    ],
+    "empire_snack_wrapped_rice_krispie.webp": [
+      356,
+      451
+    ],
+    "empire_rear_counter_shell.webp": [
+      2164,
+      648
+    ],
+    "empire_powder_drawer_icon_cocoa.webp": [
+      395,
+      267
+    ],
+    "empire_polish_guest_a.webp": [
+      350,
+      520
+    ],
+    "empire_syrup_icon_blueberry.webp": [
+      92,
+      66
+    ],
+    "empire_snack_shelf_flipped_cake_pops.webp": [
+      487,
+      337
+    ],
+    "empire_syrup_icon_caramel.webp": [
+      84,
+      72
+    ],
+    "empire_microwave_top_surround.webp": [
+      666,
+      471
+    ],
+    "empire_lock_caddy_powder2.webp": [
+      1120,
+      563
+    ],
+    "empire_snack_shelf_horizontal_pretzel.webp": [
+      472,
+      369
+    ],
+    "empire_supply_rack_3x2_lip.webp": [
+      950,
+      755
+    ],
+    "empire_syrup_slide_frame_06.webp": [
+      435,
+      672
+    ],
+    "empire_lock_powder_cinnamon.webp": [
+      652,
+      950
+    ],
+    "empire_syrup_slide_lip_08.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_syrup_6slot.webp": [
+      2088,
+      566
+    ],
+    "empire_powder_drawer_tray_warm.webp": [
+      1120,
+      563
+    ],
+    "empire_right_fridge.webp": [
+      400,
+      304
+    ],
+    "empire_caddy_powder_2slot.webp": [
+      1120,
+      563
+    ],
+    "empire_syrup_slide_lip_05.webp": [
+      435,
+      672
+    ],
+    "empire_lock_powder_vanilla_bean.webp": [
+      652,
+      950
+    ],
+    "empire_supply_panino.webp": [
+      400,
+      299
+    ],
+    "empire_syrup_slide_frame_02.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_slide_base_2x4.webp": [
+      1426,
+      757
+    ],
+    "empire_polish_guest_e.webp": [
+      340,
+      538
+    ],
+    "empire_reserve_sandwich_polished_brass.webp": [
+      130,
+      92
+    ],
+    "empire_microwave_far_left_heating.webp": [
+      320,
+      568
+    ],
+    "empire_polish_guest_f.webp": [
+      340,
+      538
+    ],
+    "empire_lock_spread_pesto.webp": [
+      736,
+      963
+    ],
+    "empire_lock_powder_cocoa.webp": [
+      652,
+      950
+    ],
+    "empire_powder_drawer_riser_warm.webp": [
+      275,
+      40
+    ],
+    "empire_polish_guest_d.webp": [
+      350,
+      520
+    ],
+    "empire_snack_shelf_horizontal_cookie.webp": [
+      473,
+      382
+    ],
+    "empire_syrup_slide_frame_09.webp": [
+      435,
+      672
+    ],
+    "empire_polish_cornetto_vanilla_bean.webp": [
+      446,
+      316
+    ],
+    "empire_syrup_slide_frame_07.webp": [
+      435,
+      672
+    ],
+    "empire_snack_row_0_rail.webp": [
+      950,
+      755
+    ],
+    "empire_lock_drawer_rail_right.webp": [
+      97,
+      204
+    ],
+    "empire_polish_guest_kid_boy.webp": [
+      172,
+      520
+    ],
+    "empire_supply_raw.webp": [
+      440,
+      269
+    ],
+    "empire_syrup_slide_frame_01.webp": [
+      435,
+      672
+    ],
+    "empire_lock_sauce_white_chocolate_mocha.webp": [
+      548,
+      995
+    ],
+    "empire_lock_sauce_caramel.webp": [
+      548,
+      995
+    ],
+    "empire_reserve_sandwich_polished_brass_lip.webp": [
+      130,
+      92
+    ],
+    "empire_reserve_shot_polished_brass_lip.webp": [
+      174,
+      88
+    ],
+    "empire_snack_shelf_horizontal_madeleine.webp": [
+      483,
+      383
+    ],
+    "empire_polish_door.webp": [
+      1086,
+      724
+    ],
+    "empire_polish_guest_b.webp": [
+      350,
+      520
+    ],
+    "empire_supply_brownie.webp": [
+      330,
+      223
+    ],
+    "empire_polish_dip_station_dipped_melted_chocolate.webp": [
+      1422,
+      642
+    ],
+    "empire_lock_sauce_strawberry.webp": [
+      548,
+      995
+    ],
+    "empire_powder_drawer_rail_right.webp": [
+      97,
+      204
+    ],
+    "empire_polish_demi.webp": [
+      298,
+      271
+    ],
+    "empire_snack_wrapped_madeleine.webp": [
+      383,
+      483
+    ],
+    "empire_powder_drawer_tray.webp": [
+      1120,
+      563
+    ],
+    "empire_snack_shelf_horizontal_brownie.webp": [
+      484,
+      371
+    ],
+    "empire_milk_almond.webp": [
+      263,
+      503
+    ],
+    "empire_reserve_shot_polished_brass.webp": [
+      174,
+      88
+    ],
+    "empire_microwave_top_done.webp": [
+      666,
+      471
+    ],
+    "empire_supply_bay_clean.webp": [
+      196,
+      161
+    ],
+    "empire_syrup_icon_strawberry.webp": [
+      88,
+      64
+    ],
+    "empire_syrup_drawer_state_extended.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_frame_03.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_lip_04.webp": [
+      435,
+      672
+    ],
+    "empire_powder_label_badge.webp": [
+      404,
+      152
+    ],
+    "empire_syrup_slide_lip_10.webp": [
+      435,
+      672
+    ],
+    "empire_dip_station_1x4_lip.webp": [
+      1422,
+      642
+    ],
+    "empire_polish_baked_cornetto.webp": [
+      440,
+      269
+    ],
+    "empire_syrup_liquid_mask.webp": [
+      520,
+      991
+    ],
+    "empire_snack_row_1_rail.webp": [
+      950,
+      755
+    ],
+    "empire_dip_bowl_master.webp": [
+      935,
+      652
+    ],
+    "empire_syrup_slide_frame_11.webp": [
+      435,
+      672
+    ],
+    "empire_snack_shelf_flipped_cookie.webp": [
+      473,
+      382
+    ],
+    "empire_syrup_bottle_base.webp": [
+      520,
+      991
+    ],
+    "empire_lock_sauce_honey.webp": [
+      548,
+      995
+    ],
+    "empire_microwave_far_left_open.webp": [
+      320,
+      568
+    ],
+    "empire_powder_drawer_rail_left.webp": [
+      97,
+      204
+    ],
+    "empire_lock_powder_matcha.webp": [
+      652,
+      950
+    ],
+    "empire_lock_microwave_walnut_backing.webp": [
+      450,
+      520
+    ],
+    "empire_syrup_vessel_base.webp": [
+      520,
+      991
+    ],
+    "empire_dip_station_1x4.webp": [
+      1422,
+      642
+    ],
+    "empire_kitchen_raw_panino.webp": [
+      404,
+      303
+    ],
+    "empire_spread_vessel_base.webp": [
+      736,
+      963
+    ],
+    "empire_snack_shelf_horizontal_cake_pops.webp": [
+      487,
+      337
+    ],
+    "empire_snack_shelf_flipped_rice_krispie.webp": [
+      451,
+      356
+    ],
+    "empire_lock_caddy_sauce.webp": [
+      2037,
+      563
+    ],
+    "empire_caddy_sauce_4slot.webp": [
+      2037,
+      563
+    ],
+    "empire_lock_spread_aioli.webp": [
+      736,
+      963
+    ],
+    "empire_syrup_slide_frame_00.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_lip_13.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_slide_lip_02.webp": [
+      435,
+      672
+    ],
+    "empire_syrup_drawer_state_closed.webp": [
+      378,
+      501
+    ],
+    "empire_syrup_drawer_empty_closed_unlit.webp": [
+      378,
+      501
+    ],
+    "empire_lock_drawer_base.webp": [
+      1426,
+      757
+    ],
+    "empire_powder_drawer_icon_cinnamon.webp": [
+      209,
+      267
+    ],
+    "empire_syrup_slide_frame_10.webp": [
+      435,
+      672
+    ],
+    "empire_caddy_syrup_6slot_lip.webp": [
+      2088,
+      566
+    ],
+    "empire_caddy_spread_4slot_lip.webp": [
+      2037,
+      563
+    ],
+    "empire_snack_wrapped_cake_pops.webp": [
+      337,
+      487
+    ],
+    "empire_polish_guest_teen_girl.webp": [
+      174,
+      520
+    ],
+    "empire_polish_cornetto_strawberry.webp": [
+      457,
+      313
+    ],
+    "empire_syrup_drawer_empty_closed.webp": [
+      378,
+      501
+    ],
+    "empire_syrup_slide_lip_00.webp": [
+      435,
+      672
+    ],
+    "empire_polish_tea.webp": [
+      219,
+      362
+    ],
+    "empire_polish_cornetto_hazelnut.webp": [
+      452,
+      314
+    ],
+    "empire_syrup_slide_frame_08.webp": [
+      435,
+      672
+    ],
+    "empire_supply_rack_3x2.webp": [
+      950,
+      755
+    ],
+    "empire_milk_edge_rack.webp": [
+      432,
+      90
+    ],
+    "empire_syrup_drawer_front_lip_closed.webp": [
+      378,
+      501
+    ],
+    "empire_syrup_icon_raspberry.webp": [
+      96,
+      66
+    ],
+    "empire_polish_dip_station_dipped_hazelnut.webp": [
+      1422,
+      642
+    ],
+    "empire_syrup_slide_lip_12.webp": [
+      435,
+      672
+    ],
+    "empire_polish_order_thumbnail_1.webp": [
+      113,
+      43
+    ],
+    "empire_polish_order_thumbnail_2.webp": [
+      106,
+      44
+    ],
+    "empire_polish_order_thumbnail_3.webp": [
+      89,
+      43
+    ],
+    "empire_polish_order_thumbnail_4.webp": [
+      96,
+      44
+    ],
+    "empire_dip_recessed_2x2_empty.webp": [
+      510,
+      250
+    ],
+    "empire_dip_recessed_2x2_glass.webp": [
+      510,
+      250
+    ],
+    "empire_dip_recessed_2x2_filled.webp": [
+      510,
+      250
+    ],
+    "empire_dip_recessed_2x2_glass_parked.webp": [
+      510,
+      250
+    ],
+    "empire_dip_recessed_2x2_front_lip.webp": [
+      510,
+      250
+    ],
+    "empire_dip_refined_2x2_empty.webp": [
+      510,
+      250
+    ],
+    "empire_dip_refined_2x2_filled.webp": [
+      510,
+      250
+    ],
+    "empire_dip_refined_2x2_glass.webp": [
+      510,
+      250
+    ],
+    "empire_dip_refined_2x2_glass_parked.webp": [
+      510,
+      250
+    ],
+    "empire_dip_refined_2x2_front_lip.webp": [
+      510,
+      250
+    ],
+    "empire_center_shelf_cornetto_source.webp": [
+      440,
+      269
+    ],
+    "empire_center_shelf_cornetto_00.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_01.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_02.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_03.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_04.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_05.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_06.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_07.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_08.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_09.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_10.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_11.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_12.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_13.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_14.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_cornetto_15.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_source.webp": [
+      400,
+      299
+    ],
+    "empire_center_shelf_panino_00.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_01.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_02.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_03.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_04.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_05.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_06.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_07.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_08.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_09.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_10.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_11.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_12.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_13.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_14.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_panino_15.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_empty.webp": [
+      486,
+      192
+    ],
+    "empire_center_shelf_filled.webp": [
+      486,
+      192
+    ],
+    "empire_center_two_tier_divider.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_source.webp": [
+      440,
+      269
+    ],
+    "empire_center_two_tier_cornetto_00.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_01.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_02.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_03.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_04.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_05.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_06.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_07.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_08.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_09.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_10.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_11.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_12.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_13.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_14.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_cornetto_15.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_source.webp": [
+      404,
+      303
+    ],
+    "empire_center_two_tier_panino_00.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_01.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_02.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_03.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_04.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_05.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_06.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_07.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_08.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_09.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_10.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_11.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_12.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_13.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_14.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_panino_15.webp": [
+      748,
+      480
+    ],
+    "empire_center_two_tier_filled.webp": [
+      748,
+      480
+    ]
+  },
+  "ice": {
+    "rect": [
+      174,
+      644,
+      242,
+      100
+    ],
+    "sourceRect": [
+      1249.875,
+      635,
+      210.25,
+      90
+    ],
+    "infillRect": [
+      1198,
+      625,
+      314,
+      110
+    ],
+    "infillAsset": "empire_review_ice_old_infill.webp",
+    "rim": "empire_ice_brass_rim.webp",
+    "lip": "empire_ice_front_lip.webp",
+    "scoop": "empire_ice_scoop.webp",
+    "capacity": 6,
+    "reviewPlacement": "in front of espresso machine, knockbox remains to left; full stock review only",
+    "fullAsset": "empire_review_ice_full_relocated.webp"
+  },
+  "labels": {
+    "style": "two-tone flat raster silhouettes",
+    "background": "#f6e5c4",
+    "capBlend": 0.68,
+    "tooltips": "cream #fff6e4, #ac9269 border, #293a2f text; source #cup-peek CSS; mouse hover, click/keyboard focus; no pointer interception",
+    "minTooltipCssFont": 12,
+    "retina": "devicePixelRatio backing store; no microtext",
+    "fillTintFormula": "shade=0.28+0.82*luma; highlight=max(0,(luma-0.83)/0.17)*0.40; tint=clamp(colorChannel*shade*(1-highlight)+255*highlight,0,255); mix=0.99*maskAlpha; preserve base alpha",
+    "capTintFormula": "capColor*(0.35+0.85*baseLuma)+max(0,baseLuma-0.8)*180, mixed 0.68 with original painted metal/plastic RGB; bounded category upper region; spread keeps glass and wooden spoon unchanged",
+    "iconsStatus": "Painted label crops: vanilla, caramel, hazelnut, strawberry, raspberry, pistachio. Other icons provisional font glyphs, not final painted ingredient artwork.",
+    "mode": "icon-only",
+    "text": "tooltip only",
+    "source": "empire_espresso_ingredient_bar.png and existing isolated art",
+    "note": "board had detailed icons/crowns; simplified derivatives are not pixel-identical"
+  },
+  "reviewScope": "prototype only; no production changes",
+  "lockedAssetFiles": [
+    "empire_lock_caddy_powder2.webp",
+    "empire_lock_caddy_powder2_lip.webp",
+    "empire_lock_caddy_powder4.webp",
+    "empire_lock_caddy_powder4_lip.webp",
+    "empire_lock_caddy_sauce.webp",
+    "empire_lock_caddy_sauce_lip.webp",
+    "empire_lock_caddy_spread.webp",
+    "empire_lock_caddy_spread_lip.webp",
+    "empire_lock_drawer_base.webp",
+    "empire_lock_drawer_base_lip.webp",
+    "empire_lock_drawer_rail_left.webp",
+    "empire_lock_drawer_rail_right.webp",
+    "empire_lock_drawer_tray.webp",
+    "empire_lock_drawer_tray_lip.webp",
+    "empire_lock_icon_aioli.webp",
+    "empire_lock_icon_caramel.webp",
+    "empire_lock_icon_cinnamon.webp",
+    "empire_lock_icon_cocoa.webp",
+    "empire_lock_icon_hazelnut.webp",
+    "empire_lock_icon_honey.webp",
+    "empire_lock_icon_lavender.webp",
+    "empire_lock_icon_matcha.webp",
+    "empire_lock_icon_mocha.webp",
+    "empire_lock_icon_peppermint.webp",
+    "empire_lock_icon_pesto.webp",
+    "empire_lock_icon_raspberry.webp",
+    "empire_lock_icon_strawberry.webp",
+    "empire_lock_icon_tapenade.webp",
+    "empire_lock_icon_toffee_nut.webp",
+    "empire_lock_icon_tomato.webp",
+    "empire_lock_icon_vanilla.webp",
+    "empire_lock_icon_vanilla_bean.webp",
+    "empire_lock_icon_white_chocolate_mocha.webp",
+    "empire_lock_microwave_walnut_backing.webp",
+    "empire_lock_powder_cinnamon.webp",
+    "empire_lock_powder_cocoa.webp",
+    "empire_lock_powder_matcha.webp",
+    "empire_lock_powder_vanilla_bean.webp",
+    "empire_lock_sauce_caramel.webp",
+    "empire_lock_sauce_honey.webp",
+    "empire_lock_sauce_strawberry.webp",
+    "empire_lock_sauce_white_chocolate_mocha.webp",
+    "empire_lock_spread_aioli.webp",
+    "empire_lock_spread_pesto.webp",
+    "empire_lock_spread_tapenade.webp",
+    "empire_lock_spread_tomato.webp",
+    "empire_lock_syrup_caramel.webp",
+    "empire_lock_syrup_hazelnut.webp",
+    "empire_lock_syrup_lavender.webp",
+    "empire_lock_syrup_mocha.webp",
+    "empire_lock_syrup_peppermint.webp",
+    "empire_lock_syrup_raspberry.webp",
+    "empire_lock_syrup_toffee_nut.webp",
+    "empire_lock_syrup_vanilla.webp"
+  ],
+  "powderDrawer": {
+    "states": {
+      "closed": {
+        "frontRect": [
+          918,
+          439,
+          82,
+          26
+        ],
+        "handle": [
+          920,
+          456,
+          78,
+          10
+        ],
+        "slots": {
+          "slot_0": {
+            "row": "front",
+            "rect": [
+              926.21,
+              407.654,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 927.379,
+              "y": 408.654,
+              "w": 31.262,
+              "h": 46
+            },
+            "seat": [
+              943.01,
+              456.654
+            ]
+          },
+          "slot_1": {
+            "row": "front",
+            "rect": [
+              958.272,
+              407.654,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 959.441,
+              "y": 408.654,
+              "w": 31.262,
+              "h": 46
+            },
+            "seat": [
+              975.072,
+              456.654
+            ]
+          }
+        }
+      },
+      "extended": {
+        "rearRect": [
+          918,
+          435,
+          82,
+          26
+        ],
+        "frontRect": [
+          907,
+          487,
+          104,
+          32
+        ],
+        "handle": [
+          915,
+          509,
+          88,
+          10
+        ],
+        "railRects": [
+          [
+            904,
+            449,
+            17,
+            63
+          ],
+          [
+            997,
+            449,
+            17,
+            63
+          ]
+        ],
+        "slots": {
+          "slot_0": {
+            "row": "front",
+            "rect": [
+              921.92,
+              459.728,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 922.72,
+              "y": 460.728,
+              "w": 32,
+              "h": 46
+            },
+            "seat": [
+              938.72,
+              508.728
+            ]
+          },
+          "slot_1": {
+            "row": "front",
+            "rect": [
+              962.584,
+              459.728,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 963.384,
+              "y": 460.728,
+              "w": 32,
+              "h": 46
+            },
+            "seat": [
+              979.384,
+              508.728
+            ]
+          },
+          "slot_2": {
+            "row": "rear",
+            "rect": [
+              926.21,
+              403.654,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 927.379,
+              "y": 404.654,
+              "w": 31.262,
+              "h": 46
+            },
+            "seat": [
+              943.01,
+              452.654
+            ]
+          },
+          "slot_3": {
+            "row": "rear",
+            "rect": [
+              958.272,
+              403.654,
+              33.6,
+              49
+            ],
+            "hitbox": {
+              "x": 959.441,
+              "y": 404.654,
+              "w": 31.262,
+              "h": 46
+            },
+            "seat": [
+              975.072,
+              452.654
+            ]
+          }
+        },
+        "riserRect": [
+          921,
+          454,
+          76,
+          42
+        ]
+      }
+    },
+    "tray": "empire_powder_drawer_tray_warm.webp",
+    "lip": "empire_powder_drawer_front_lip_warm.webp",
+    "rails": [
+      "empire_powder_drawer_rail_right.webp",
+      "empire_powder_drawer_rail_left.webp"
+    ],
+    "bottle": {
+      "base": "empire_powder_drawer_shaker_base.webp",
+      "liquidMask": "empire_powder_drawer_fill_mask.webp",
+      "label": "empire_powder_drawer_label.webp",
+      "nativeSize": [
+        652,
+        950
+      ],
+      "iconRect": [
+        98,
+        449,
+        456,
+        294
+      ]
+    },
+    "catalog": {
+      "vanilla_bean": {
+        "powderId": "vanilla_bean",
+        "label": "Vanilla bean powder",
+        "liquidColor": "#ebdcb8",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "vanilla_bean",
+        "iconWebp": "empire_powder_drawer_icon_vanilla_bean.webp"
+      },
+      "matcha": {
+        "powderId": "matcha",
+        "label": "Matcha powder",
+        "liquidColor": "#638d25",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "matcha",
+        "iconWebp": "empire_powder_drawer_icon_matcha.webp"
+      },
+      "cinnamon": {
+        "powderId": "cinnamon",
+        "label": "Cinnamon powder",
+        "liquidColor": "#ba672f",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "cinnamon",
+        "iconWebp": "empire_powder_drawer_icon_cinnamon.webp"
+      },
+      "cocoa": {
+        "powderId": "cocoa",
+        "label": "Cocoa powder",
+        "liquidColor": "#6e3726",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "cocoa",
+        "iconWebp": "empire_powder_drawer_icon_cocoa.webp"
+      }
+    },
+    "iconRegistry": {
+      "vanilla_bean": "empire_powder_drawer_icon_vanilla_bean.webp",
+      "matcha": "empire_powder_drawer_icon_matcha.webp",
+      "cinnamon": "empire_powder_drawer_icon_cinnamon.webp",
+      "cocoa": "empire_powder_drawer_icon_cocoa.webp"
+    },
+    "slots": {
+      "slot_0": {
+        "powderId": "vanilla_bean",
+        "label": "Vanilla bean powder",
+        "liquidColor": "#ebdcb8",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "vanilla_bean",
+        "iconWebp": "empire_powder_drawer_icon_vanilla_bean.webp"
+      },
+      "slot_1": {
+        "powderId": "matcha",
+        "label": "Matcha powder",
+        "liquidColor": "#638d25",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "matcha",
+        "iconWebp": "empire_powder_drawer_icon_matcha.webp"
+      },
+      "slot_2": {
+        "powderId": "cinnamon",
+        "label": "Cinnamon powder",
+        "liquidColor": "#ba672f",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "cinnamon",
+        "iconWebp": "empire_powder_drawer_icon_cinnamon.webp"
+      },
+      "slot_3": {
+        "powderId": "cocoa",
+        "label": "Cocoa powder",
+        "liquidColor": "#6e3726",
+        "opacity": 0.96,
+        "saturation": 1,
+        "iconId": "cocoa",
+        "iconWebp": "empire_powder_drawer_icon_cocoa.webp"
+      }
+    },
+    "transitionMs": 320,
+    "bay": "upper-left powder cubby; right neighbor vacant",
+    "lowerBayPolicy": "closed clear; extended temporary overlay; disable covered targets only",
+    "gameplay": false,
+    "riser": "empire_powder_drawer_riser_warm.webp",
+    "wellSeatUV": {
+      "left": [
+        0.305,
+        0.679
+      ],
+      "right": [
+        0.696,
+        0.679
+      ]
+    }
+  },
+  "supplyRack": {
+    "restoreAsset": "empire_supply_bay_clean.webp",
+    "restoreRect": [
+      1459,
+      99,
+      196,
+      161
+    ],
+    "asset": "empire_supply_rack_3x2.webp",
+    "lip": "empire_supply_rack_3x2_lip.webp",
+    "rect": [
+      1461,
+      108,
+      190,
+      151
+    ],
+    "slots": [
+      {
+        "id": "cookie",
+        "label": "Chocolate chip cookies",
+        "sprite": "empire_snack_shelf_flipped_cookie.webp",
+        "seat": [
+          1492.021,
+          198.181
+        ],
+        "size": [
+          56.438,
+          43.0
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1465.521,
+          "y": 155.181,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_cookie.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_cookie.webp",
+        "displayTransform": {
+          "size": [
+            56.438,
+            43.0
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      },
+      {
+        "id": "brownie",
+        "label": "Brownies",
+        "sprite": "empire_snack_shelf_flipped_brownie.webp",
+        "seat": [
+          1548.318,
+          184.047
+        ],
+        "size": [
+          56.6,
+          41.393
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1521.818,
+          "y": 141.047,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_brownie.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_brownie.webp",
+        "displayTransform": {
+          "size": [
+            56.6,
+            41.393
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      },
+      {
+        "id": "madeleine",
+        "label": "Madeleines",
+        "sprite": "empire_snack_shelf_flipped_madeleine.webp",
+        "seat": [
+          1611.106,
+          168.284
+        ],
+        "size": [
+          56.6,
+          42.82
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1584.606,
+          "y": 125.284,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_madeleine.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_madeleine.webp",
+        "displayTransform": {
+          "size": [
+            56.6,
+            42.82
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      },
+      {
+        "id": "pretzel",
+        "label": "Pretzels",
+        "sprite": "empire_snack_shelf_flipped_pretzel.webp",
+        "seat": [
+          1492.021,
+          244.477
+        ],
+        "size": [
+          56.6,
+          42.216
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1465.521,
+          "y": 201.477,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_pretzel.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_pretzel.webp",
+        "displayTransform": {
+          "size": [
+            56.6,
+            42.216
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      },
+      {
+        "id": "rice_krispie",
+        "label": "Rice Krispie treat",
+        "sprite": "empire_snack_shelf_flipped_rice_krispie.webp",
+        "seat": [
+          1548.318,
+          232.867
+        ],
+        "size": [
+          56.6,
+          42.625
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1521.818,
+          "y": 189.867,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_rice_krispie.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_rice_krispie.webp",
+        "displayTransform": {
+          "size": [
+            56.6,
+            42.625
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      },
+      {
+        "id": "cake_pops",
+        "label": "Cake pops",
+        "sprite": "empire_snack_shelf_flipped_cake_pops.webp",
+        "seat": [
+          1611.106,
+          219.917
+        ],
+        "size": [
+          56.6,
+          37.368
+        ],
+        "rotationDeg": -12,
+        "hitbox": {
+          "x": 1584.606,
+          "y": 176.917,
+          "w": 53,
+          "h": 43
+        },
+        "capacity": 2,
+        "source": "a_clean_transparent_background_asset_sheet_png_l.png",
+        "artStatus": "isolated painted wrapped snack",
+        "servingSprite": "empire_snack_shelf_flipped_cake_pops.webp",
+        "shelfRotationDeg": 270,
+        "legacyServingSprite": "empire_snack_wrapped_cake_pops.webp",
+        "displayTransform": {
+          "size": [
+            56.6,
+            37.368
+          ],
+          "rotationDeg": -12,
+          "anchor": "bottom center"
+        }
+      }
+    ],
+    "stageSize": [
+      1672,
+      941
+    ],
+    "geometry": "original 3x2 footprint, horizontal shelf-only sprites; each row has own painted raised rail",
+    "gameplay": false,
+    "rowRails": [
+      "empire_snack_row_0_rail.webp",
+      "empire_snack_row_1_rail.webp"
+    ],
+    "shelfSpriteRotation": 270,
+    "servingSpriteHashes": {
+      "empire_snack_wrapped_cookie.webp": "459f44d105005e056b647369862eab7997bc6fca5d2e86e345f4c79eb656bb93",
+      "empire_snack_wrapped_brownie.webp": "068c84fd5b170db21c4b84b04cf21133598528f7343f15df0c6ccea035c1919a",
+      "empire_snack_wrapped_madeleine.webp": "77b367d905e1bfc553ab758d037e19e1836e6db57adaab1005ce53489de06820",
+      "empire_snack_wrapped_pretzel.webp": "4de8c14a9237515ab0719aa6dca6e3d77ac1f79feb39a02587473d34f65b75b5",
+      "empire_snack_wrapped_rice_krispie.webp": "e8b5c6e6fd1ae1b2edbca1473c4927db97381b79d106303b3cfeb1a17fe5ee5c",
+      "empire_snack_wrapped_cake_pops.webp": "7c6dceeeeae204d8c64d478776a047ec33650c6c7ed60db18b4a304623bef23c"
+    },
+    "widthScaleFromPrior": "up to +6%, capped 56.6 stage px; exclusive hitboxes unchanged",
+    "continuity": "shelf, carry, staging and serve all use shelf sprite with same dimensions and rotation; no original sprite fallback"
+  },
+  "kitchenTray": {
+    "active": true,
+    "gameplay": false,
+    "rect": [
+      1466,
+      391,
+      187,
+      120
+    ],
+    "states": {
+      "empty": "empire_center_two_tier_divider.webp",
+      "filled": "empire_center_two_tier_filled.webp"
+    },
+    "rows": [
+      {
+        "id": "cornetto",
+        "source": "public/counter/raw.webp",
+        "itemSprite": "empire_center_two_tier_cornetto_source.webp",
+        "states": {
+          "0": "empire_center_two_tier_cornetto_00.webp",
+          "1": "empire_center_two_tier_cornetto_01.webp",
+          "2": "empire_center_two_tier_cornetto_02.webp",
+          "3": "empire_center_two_tier_cornetto_03.webp",
+          "4": "empire_center_two_tier_cornetto_04.webp",
+          "5": "empire_center_two_tier_cornetto_05.webp",
+          "6": "empire_center_two_tier_cornetto_06.webp",
+          "7": "empire_center_two_tier_cornetto_07.webp",
+          "8": "empire_center_two_tier_cornetto_08.webp",
+          "9": "empire_center_two_tier_cornetto_09.webp",
+          "10": "empire_center_two_tier_cornetto_10.webp",
+          "11": "empire_center_two_tier_cornetto_11.webp",
+          "12": "empire_center_two_tier_cornetto_12.webp",
+          "13": "empire_center_two_tier_cornetto_13.webp",
+          "14": "empire_center_two_tier_cornetto_14.webp",
+          "15": "empire_center_two_tier_cornetto_15.webp"
+        },
+        "slots": [
+          {
+            "id": "cornetto_0",
+            "x": 1482.0,
+            "y": 474.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1501,
+              486
+            ]
+          },
+          {
+            "id": "cornetto_1",
+            "x": 1564.0,
+            "y": 484.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1583,
+              496
+            ]
+          },
+          {
+            "id": "cornetto_2",
+            "x": 1512.0,
+            "y": 490.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1531,
+              502
+            ]
+          },
+          {
+            "id": "cornetto_3",
+            "x": 1597.0,
+            "y": 498.5,
+            "w": 38,
+            "h": 11.5,
+            "seat": [
+              1616,
+              510
+            ]
+          }
+        ],
+        "rect": [
+          1466,
+          391,
+          187,
+          120
+        ],
+        "tier": "lower"
+      },
+      {
+        "id": "panino",
+        "source": "public/counter/panino.webp",
+        "itemSprite": "empire_center_two_tier_panino_source.webp",
+        "states": {
+          "0": "empire_center_two_tier_panino_00.webp",
+          "1": "empire_center_two_tier_panino_01.webp",
+          "2": "empire_center_two_tier_panino_02.webp",
+          "3": "empire_center_two_tier_panino_03.webp",
+          "4": "empire_center_two_tier_panino_04.webp",
+          "5": "empire_center_two_tier_panino_05.webp",
+          "6": "empire_center_two_tier_panino_06.webp",
+          "7": "empire_center_two_tier_panino_07.webp",
+          "8": "empire_center_two_tier_panino_08.webp",
+          "9": "empire_center_two_tier_panino_09.webp",
+          "10": "empire_center_two_tier_panino_10.webp",
+          "11": "empire_center_two_tier_panino_11.webp",
+          "12": "empire_center_two_tier_panino_12.webp",
+          "13": "empire_center_two_tier_panino_13.webp",
+          "14": "empire_center_two_tier_panino_14.webp",
+          "15": "empire_center_two_tier_panino_15.webp"
+        },
+        "slots": [
+          {
+            "id": "panino_0",
+            "x": 1483.0,
+            "y": 416.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1501,
+              428
+            ]
+          },
+          {
+            "id": "panino_1",
+            "x": 1565.0,
+            "y": 426.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1583,
+              438
+            ]
+          },
+          {
+            "id": "panino_2",
+            "x": 1513.0,
+            "y": 432.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1531,
+              444
+            ]
+          },
+          {
+            "id": "panino_3",
+            "x": 1598.0,
+            "y": 443.5,
+            "w": 36,
+            "h": 11.5,
+            "seat": [
+              1616,
+              455
+            ]
+          }
+        ],
+        "rect": [
+          1466,
+          391,
+          187,
+          120
+        ],
+        "tier": "upper"
+      }
+    ],
+    "sourceHashes": {
+      "public/counter/raw.webp": "586d5715496ee8c32828c518ec6f146c8b19dbb92743fbe2686ebebd9841bdec",
+      "public/counter/panino.webp": "12256fb895ca1708cb2dc4737fc674ad1f4ff240ae1624f7ab581a5485cadcb9"
+    },
+    "capacityPerRow": 4,
+    "layout": "two-tier panino upper / cornetto lower, 2x2 each; review only",
+    "reviewOnly": true,
+    "boundary2x": null,
+    "drawOrder": "divider, upper panino mask, lower cornetto mask; original raw sprite on lift",
+    "productionNote": "Keep original oven/press load animation and production capacities; no microwave routing for these raw items.",
+    "divider": "empire_center_two_tier_divider.webp",
+    "fourthCompartmentGuardY": 512,
+    "sourceTexture": "embedded context; translated original cabinet brass shelf",
+    "sourceTextureSHA256": "6d597e74595097bf1557868f2c0da0b5df8e99ac86f87e2d73f5843d8eef6cfa",
+    "fourthOpeningAuditPolygon": [
+      [
+        1469,
+        531
+      ],
+      [
+        1650,
+        546
+      ],
+      [
+        1650,
+        652
+      ],
+      [
+        1469,
+        625
+      ]
+    ],
+    "assetSHA256": {
+      "empire_center_two_tier_divider.webp": "da9d0aa318a511a5ef601c5b60ed71aa26fcf33ea92ac0187082e662adad4d13",
+      "empire_center_two_tier_cornetto_source.webp": "586d5715496ee8c32828c518ec6f146c8b19dbb92743fbe2686ebebd9841bdec",
+      "empire_center_two_tier_cornetto_00.webp": "3c273a594b2d70af3603da73bb212eb5577c4db61bd53f524a234a2cd4d81452",
+      "empire_center_two_tier_cornetto_01.webp": "7c2e54842625a0441006d32232bede174f76dc7c95e735582dec06a2d10580ef",
+      "empire_center_two_tier_cornetto_02.webp": "3c47f02add46273497c470f9cf5818a707560954797fda5676fbe6bd71c38f90",
+      "empire_center_two_tier_cornetto_03.webp": "2522df89614c523ebb5815324dc3a810c2f902a6196f4e697adbef53b1bf4df8",
+      "empire_center_two_tier_cornetto_04.webp": "548bbdc500e27144450ee3c710be40c2a71a5855e804acdef744f53a2d58104b",
+      "empire_center_two_tier_cornetto_05.webp": "15562d795c70a9c5b7fe0da26b05f900964a56dd150a08803b4a2e9d47bffeb3",
+      "empire_center_two_tier_cornetto_06.webp": "55c5e48c512a249d4a459e6cd2f5cd2f3701c246290d2526475594ab767f04d2",
+      "empire_center_two_tier_cornetto_07.webp": "2ef1969224e04450c07071071a359dfe66aa16f87db1f6fd5399327f6f101a58",
+      "empire_center_two_tier_cornetto_08.webp": "129e5e114fa3ad6497aafc0147ba7243c9e640a7231472b107eb152ccf4b91f9",
+      "empire_center_two_tier_cornetto_09.webp": "f548ea39e0fbe1ce115b4b024a995e0717b555ed63bc2ab2d5d648a47fa37840",
+      "empire_center_two_tier_cornetto_10.webp": "360a1fda747ffb49eba0d45de0abcfb8af15a9aad829814087798986567a9c25",
+      "empire_center_two_tier_cornetto_11.webp": "5017d6d3dee75e9e010b78d926e6b651483ece7693b4367aaef0d83e2a3eefe3",
+      "empire_center_two_tier_cornetto_12.webp": "8847962add8e02313a7d19562a4d02fb841a79e9bd150a28de7dae1619e47b73",
+      "empire_center_two_tier_cornetto_13.webp": "4053a129658ba93b49088d0226124d3bf710141c3f47f99e30edfcd0304bc14a",
+      "empire_center_two_tier_cornetto_14.webp": "f3627b31e01eb00dd34c730efcc7414302c6cf3af65732b44b78c66d9126abac",
+      "empire_center_two_tier_cornetto_15.webp": "dc02b7c99ed3cbf93726188b03ec15be2d93e2065c6d0e69d10d1cd5cdcd19e5",
+      "empire_center_two_tier_panino_source.webp": "12256fb895ca1708cb2dc4737fc674ad1f4ff240ae1624f7ab581a5485cadcb9",
+      "empire_center_two_tier_panino_00.webp": "3c273a594b2d70af3603da73bb212eb5577c4db61bd53f524a234a2cd4d81452",
+      "empire_center_two_tier_panino_01.webp": "f2e740c2aa3bab445d8ef3b1869b057401de212a10471512716059613e8eb05f",
+      "empire_center_two_tier_panino_02.webp": "bb3e861fa00c5de080dbdcd334349ec4c3948f05eaea3e280770a9ed42a8ed74",
+      "empire_center_two_tier_panino_03.webp": "78ec2c8e7a6e4067ce23d87992ef37a95df7ce53cffc6c37691375c36986c5db",
+      "empire_center_two_tier_panino_04.webp": "24b28567f89acbbf7d8eb6433b66340d176a3720e7f44311b5b787a6d8502e0f",
+      "empire_center_two_tier_panino_05.webp": "70a51ba5ed2c47f5258ba9b512bcc087ec84a35b272dcc48feafd068442f5999",
+      "empire_center_two_tier_panino_06.webp": "86971e35b9acc72d9709d114edd56104ed0c81512bf3cacddd9433953e4ab4f6",
+      "empire_center_two_tier_panino_07.webp": "5527734eba09fd1ee256baec122e62879dab4e4dc8d970fdd84b431e6d4a02ae",
+      "empire_center_two_tier_panino_08.webp": "6a07065807f29fdd2eda7fd147ad5fd8fa745a0e10d098506b4b53738e52cd6a",
+      "empire_center_two_tier_panino_09.webp": "d98838fd1888e49d14ca7fa54df4a620c5150cf147d6f7eba9473fb412c58545",
+      "empire_center_two_tier_panino_10.webp": "2cb15a8179a912cd69af517d8001532e719d90521be390d723d0362aed878d7e",
+      "empire_center_two_tier_panino_11.webp": "cf7f9293bc21618777ddc07a0c504f75b43466f6802ffe62ed59beacff515e23",
+      "empire_center_two_tier_panino_12.webp": "a7780dc83b4b861ff3a3c2f1a5fd208aa510e96eae6a198065110bd7f28fe88e",
+      "empire_center_two_tier_panino_13.webp": "512eba70d453df598d1cd733f899ccf9d44ae9bb9e09b48000093869e1885039",
+      "empire_center_two_tier_panino_14.webp": "e4ffbda1ac3ed2522b1af62e9ea007c174e01b0312735d1b81018324073d42f8",
+      "empire_center_two_tier_panino_15.webp": "a512360a2c585a4667eec19bfe4218fc47caab6ca73437cd324314a3c30a3301",
+      "empire_center_two_tier_filled.webp": "ef6e5489b76f9090bdf3c727bd5f66ec09c870ac05ccb4814cc04f53765890bd"
+    }
+  },
+  "rightFridge": {
+    "closed": "empire_right_fridge.webp",
+    "open": "empire_right_fridge_open.webp",
+    "rect": [
+      1461,
+      247,
+      196,
+      140
+    ],
+    "note": "original closed fridge already visible in unchanged context; use separate asset for game integration",
+    "gameplay": false
+  },
+  "topMicrowave": {
+    "rect": [
+      1112.2,
+      16.528,
+      89.6,
+      174.94400000000002
+    ],
+    "surround": "empire_microwave_far_left_surround.webp",
+    "assets": {
+      "open": "empire_microwave_far_left_open.webp",
+      "heating": "empire_microwave_far_left_heating.webp",
+      "done": "empire_microwave_far_left_done.webp"
+    },
+    "hitbox": {
+      "x": 1117.8,
+      "y": 27.616,
+      "w": 78.4,
+      "h": 152.768
+    },
+    "windows": {
+      "open": [
+        [
+          1126.6446,
+          117.71095
+        ],
+        [
+          1168.2818,
+          74.26194
+        ],
+        [
+          1168.2818,
+          117.02466
+        ],
+        [
+          1126.6446,
+          157.81992
+        ]
+      ],
+      "closed": [
+        [
+          1126.0354,
+          118.96143
+        ],
+        [
+          1168.956,
+          72.91048
+        ],
+        [
+          1168.956,
+          118.85055
+        ],
+        [
+          1126.0354,
+          162.63462
+        ]
+      ]
+    },
+    "itemSeat": [
+      1145.9971,
+      131.85673
+    ],
+    "itemSize": [
+      24.64,
+      16.016000000000005
+    ],
+    "durationMs": 10000,
+    "sound": "single ding at completion",
+    "transitions": {
+      "open": "load item then press to heat",
+      "heating": "timer completes once; clicks ignored",
+      "done": "press opens door; item stays until picked up"
+    },
+    "gameplay": false,
+    "source": "public/station/microwave.webp + microwave-open.webp (original painted sprites; lit cavity derived from open source)",
+    "hitPolygon": [
+      [
+        1117.8,
+        108.928
+      ],
+      [
+        1196.2,
+        27.616
+      ],
+      [
+        1196.2,
+        120.016
+      ],
+      [
+        1117.8,
+        180.384
+      ]
+    ],
+    "reviewLoadSprite": "empire_kitchen_raw_cornetto.webp",
+    "location": "far-left visible upper red cupboard; original adjacent panel restored by not drawing former overlay",
+    "productionGameplay": false,
+    "scaleFromPrior": 1.12,
+    "heightScaleFromPrior": 1.1
+  },
+  "reserveWells": {
+    "shot": {
+      "base": "empire_reserve_shot_polished_brass.webp",
+      "lip": "empire_reserve_shot_polished_brass_lip.webp",
+      "rect": [
+        477,
+        604,
+        174,
+        88
+      ],
+      "capacity": 8,
+      "seatAnchors": [
+        [
+          502,
+          631
+        ],
+        [
+          541,
+          631
+        ],
+        [
+          581,
+          631
+        ],
+        [
+          620,
+          631
+        ],
+        [
+          502,
+          664
+        ],
+        [
+          541,
+          664
+        ],
+        [
+          581,
+          664
+        ],
+        [
+          620,
+          664
+        ]
+      ],
+      "drawOrder": [
+        "base",
+        "seated items",
+        "lip"
+      ],
+      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
+      "productionGameplay": false
+    },
+    "sandwich": {
+      "base": "empire_reserve_sandwich_polished_brass.webp",
+      "lip": "empire_reserve_sandwich_polished_brass_lip.webp",
+      "rect": [
+        901,
+        631,
+        130,
+        92
+      ],
+      "capacity": 4,
+      "seatAnchors": [
+        [
+          935,
+          653
+        ],
+        [
+          989,
+          653
+        ],
+        [
+          935,
+          690
+        ],
+        [
+          989,
+          690
+        ]
+      ],
+      "drawOrder": [
+        "base",
+        "seated items",
+        "lip"
+      ],
+      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
+      "productionGameplay": false
+    },
+    "pastry": {
+      "base": "empire_reserve_pastry_polished_brass.webp",
+      "lip": "empire_reserve_pastry_polished_brass_lip.webp",
+      "rect": [
+        1031,
+        631,
+        111,
+        92
+      ],
+      "capacity": 3,
+      "seatAnchors": [
+        [
+          1085,
+          650
+        ],
+        [
+          1085,
+          676
+        ],
+        [
+          1085,
+          702
+        ]
+      ],
+      "drawOrder": [
+        "base",
+        "seated items",
+        "lip"
+      ],
+      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
+      "productionGameplay": false
+    }
+  },
+  "layoutTuner": {
+    "mode": "isolated review only",
+    "coordinateSpace": [
+      1672,
+      941
+    ],
+    "ids": [
+      "counter/shell",
+      "ice/old-infill",
+      "ice/full",
+      "snack/restore",
+      "snack/rack",
+      "snack/rail/0",
+      "snack/rail/1",
+      "microwave/surround",
+      "microwave/body",
+      "microwave/item",
+      "powder/riser",
+      "powder/rear-tray",
+      "powder/rear-lip",
+      "powder/front-tray",
+      "powder/front-lip",
+      "powder/rail/0",
+      "powder/rail/1",
+      "syrup/body",
+      "syrup/front-lip",
+      "syrup/rear-lip",
+      "snack/cookie",
+      "snack/brownie",
+      "snack/madeleine",
+      "snack/pretzel",
+      "snack/rice_krispie",
+      "snack/cake_pops",
+      "milk/0",
+      "milk/1",
+      "milk/2",
+      "milk/3",
+      "powder/slot_0",
+      "powder/slot_1",
+      "powder/slot_2",
+      "powder/slot_3",
+      "syrup/slot_0",
+      "syrup/slot_1",
+      "syrup/slot_2",
+      "syrup/slot_3",
+      "syrup/slot_4",
+      "syrup/slot_5",
+      "syrup/slot_6",
+      "syrup/slot_7",
+      "sauce/caddy",
+      "sauce/lip",
+      "sauce/slot_0",
+      "sauce/slot_1",
+      "sauce/slot_2",
+      "sauce/slot_3",
+      "spread/caddy",
+      "spread/lip",
+      "spread/slot_0",
+      "spread/slot_1",
+      "spread/slot_2",
+      "spread/slot_3",
+      "reserve/shot/base",
+      "reserve/shot/lip",
+      "reserve/sandwich/base",
+      "reserve/sandwich/lip",
+      "reserve/pastry/base",
+      "reserve/pastry/lip",
+      "milk/shadow/0",
+      "milk/shadow/1",
+      "milk/shadow/2",
+      "milk/shadow/3",
+      "juicer/orange",
+      "juicer/stream",
+      "juicer/pitcher",
+      "order/window",
+      "queue/0",
+      "queue/1",
+      "queue/2",
+      "queue/3",
+      "customer/0",
+      "customer/1",
+      "customer/2",
+      "customer/3",
+      "order/card/0",
+      "order/card/1",
+      "order/card/2",
+      "order/card/3",
+      "snack/held",
+      "snack/staged",
+      "snack/handoff",
+      "dip/station",
+      "dip/glass",
+      "dip/glass-parked",
+      "dip/front-lip",
+      "dip/pastry",
+      "kitchen/cornetto",
+      "kitchen/panino",
+      "kitchen/divider"
+    ],
+    "transformFields": [
+      "x",
+      "y",
+      "scaleX",
+      "scaleY",
+      "rotation"
+    ],
+    "statePreview": "drawer transitions, microwave, juicer, dip station empty/filled/dipped, compact order cards",
+    "protected": [
+      "context",
+      "environment plate"
+    ],
+    "pendingGameIntegration": [
+      "all original source-rendered scene objects, including mini-fridge, pitchers, appliances, customer anchors and original cupware",
+      "map review IDs to production renderer, update geometry and regression tests before enabling overrides in play"
+    ],
+    "hitboxPolicy": "preview transforms never modify live target geometry; tuner mode intercepts pointer input; close disables visual offsets"
+  },
+  "juicerReview": {
+    "orange": "empire_polish_orange_half.webp",
+    "pressSeat": [
+      1607,
+      621
+    ],
+    "orangeSize": [
+      53,
+      42
+    ],
+    "streamFrom": [
+      1591,
+      665
+    ],
+    "streamTo": [
+      1596,
+      696
+    ],
+    "pitcher": "empire_polish_juice_carafe.webp",
+    "pitcherRect": [
+      1564,
+      682,
+      67,
+      83
+    ],
+    "durationMs": 10000,
+    "hitbox": [
+      1559,
+      587,
+      92,
+      185
+    ],
+    "animation": "approach then compress orange to 64% height; visible stream pulses from nozzle; progressive liquid fill; existing 10s duration",
+    "productionGameplay": false
+  },
+  "orderReview": {
+    "window": [
+      528,
+      12,
+      578,
+      348
+    ],
+    "streetAsset": "empire_polish_door.webp",
+    "streetRect": [
+      413,
+      -8,
+      808,
+      544
+    ],
+    "actors": [
+      {
+        "asset": "empire_polish_guest_f.webp",
+        "x": 665,
+        "feet": 350,
+        "h": 183,
+        "id": "queue/0"
+      },
+      {
+        "asset": "empire_polish_guest_teen_girl.webp",
+        "x": 706,
+        "feet": 349,
+        "h": 182,
+        "id": "queue/1"
+      },
+      {
+        "asset": "empire_polish_guest_kid_girl.webp",
+        "x": 815,
+        "feet": 342,
+        "h": 167,
+        "id": "queue/2"
+      },
+      {
+        "asset": "empire_polish_guest_teen_boy.webp",
+        "x": 962,
+        "feet": 349,
+        "h": 182,
+        "id": "queue/3"
+      },
+      {
+        "asset": "empire_polish_guest_e.webp",
+        "x": 605,
+        "feet": 475,
+        "h": 302,
+        "id": "customer/0"
+      },
+      {
+        "asset": "empire_polish_guest_a.webp",
+        "x": 747,
+        "feet": 475,
+        "h": 306,
+        "id": "customer/1"
+      },
+      {
+        "asset": "empire_polish_guest_kid_boy.webp",
+        "x": 889,
+        "feet": 442,
+        "h": 257,
+        "id": "customer/2"
+      },
+      {
+        "asset": "empire_polish_guest_b.webp",
+        "x": 1031,
+        "feet": 477,
+        "h": 307,
+        "id": "customer/3"
+      }
+    ],
+    "cards": [
+      {
+        "n": 1,
+        "drink": "Espresso",
+        "food": "Cornetto",
+        "icons": [
+          "empire_polish_demi.webp",
+          "empire_polish_baked_cornetto.webp"
+        ],
+        "thumbnail": "empire_polish_order_thumbnail_1.webp"
+      },
+      {
+        "n": 2,
+        "drink": "Citrus iced tea",
+        "food": "Pesto panino",
+        "icons": [
+          "empire_polish_tea.webp",
+          "empire_polish_panino.webp"
+        ],
+        "thumbnail": "empire_polish_order_thumbnail_2.webp"
+      },
+      {
+        "n": 3,
+        "drink": "Spremuta d’arancia",
+        "food": "Cookie",
+        "icons": [
+          "empire_polish_clear.webp",
+          "empire_snack_shelf_flipped_cookie.webp"
+        ],
+        "thumbnail": "empire_polish_order_thumbnail_3.webp"
+      },
+      {
+        "n": 4,
+        "drink": "Iced oat latte",
+        "food": "Hazelnut cornetto",
+        "tip": "Caramel",
+        "icons": [
+          "empire_polish_clear.webp",
+          "empire_polish_cornetto_hazelnut.webp"
+        ],
+        "thumbnail": "empire_polish_order_thumbnail_4.webp"
+      }
+    ],
+    "cardRect": [
+      537,
+      14,
+      137,
+      148
+    ],
+    "spacing": 142,
+    "headClearanceMin": 5,
+    "style": "compact equal-height order cards; optional tip separate horizontal bottom badge; no portrait overlap",
+    "previewOnly": true,
+    "typography": "wrap long drink titles to two lines; matching original thumbnail pair; compact badge only on optional request; 148 stage px card height"
+  },
+  "liveContinuation": {
+    "base": "06e43b5",
+    "sourceReviewSHA256": "8ea9c773efec7916f029f40278294f98f5a42f277ca31ae5baa7fddd4a53e190",
+    "runtimeRegistry": "full-registration.json",
+    "assetSHA256": {
+      "empire_lock_caddy_sauce.webp": "9e505a0ee32f882a2b456fb4a21110e6a1e4a37ae85dd5a6408f5d9a5aca2e23",
+      "empire_lock_caddy_sauce_lip.webp": "ad6e644ae8f324a5f2eda7b1a3f099590f169d3ef30cbf0659ddc08307b77b07",
+      "empire_lock_caddy_spread.webp": "9e505a0ee32f882a2b456fb4a21110e6a1e4a37ae85dd5a6408f5d9a5aca2e23",
+      "empire_lock_caddy_spread_lip.webp": "ad6e644ae8f324a5f2eda7b1a3f099590f169d3ef30cbf0659ddc08307b77b07",
+      "empire_lock_sauce_caramel.webp": "0020329721d91a4c524a5ea2564ab6e699d3c51dc95f09b7ecd814bf120d73d9",
+      "empire_lock_sauce_honey.webp": "b50042d2c267a2706ed266d04687ed9c0c064f9b1927cbcba013328303eafac6",
+      "empire_lock_sauce_strawberry.webp": "1e2b6b22c07148c3cd4e7efca918e28216c96f3c52aced9e126739a2b206d294",
+      "empire_lock_sauce_white_chocolate_mocha.webp": "37c6fc0b31b22a50909cfe73363501c0f14598fc3ec79ebba9de1c7d32ba7d63",
+      "empire_lock_spread_aioli.webp": "20c635ff49ddcfdeedf30dc389974dfa5ee5b2f801123627e45faf03f2f15942",
+      "empire_lock_spread_pesto.webp": "71e724737ca6149f116c5a6ce9dc6df63aa68a0764f5f691a608ba22bcfb89f2",
+      "empire_milk_almond.webp": "b2bfac04b6744f405a0c87cedbcbadd07e9546254a38cdb225504c5f09fb56e7",
+      "empire_milk_coconut.webp": "689776230ae34cd4ec132ede3ebb93bc1f8aa1d662580c176f35f28518954bbc",
+      "empire_milk_oat.webp": "afc12bcef1a3089b0fa13079431ea3b586e4d1dfa916ebe6baa21abf8c4a8667",
+      "empire_milk_regular.webp": "9633d2f1b0643313d0c3fbcb7eca38fbefd1abd9992ec09bfaab2413dfb0de01",
+      "empire_powder_drawer_fill_mask.webp": "4e85272926057492588aeb945bebf805d8064c96c6a07120e66157879c15199a",
+      "empire_powder_drawer_front_lip_warm.webp": "5a8f88dcfa72b4425378f063feba0933d31dd5155a20acfc4a2fef2248dfb1bf",
+      "empire_powder_drawer_icon_cinnamon.webp": "05f97d0968f52b87d93c2b02afa453bb298e33e90f4a1ebfaed6c4f189bea33e",
+      "empire_powder_drawer_icon_cocoa.webp": "67d28ad488d52d79b65e4da7bfefa6626e63e5b9307a49afa4772ee986faadbc",
+      "empire_powder_drawer_icon_matcha.webp": "bd0e45eab9dbc52be4978c21ba0fcba3545087cf650c37d99a2dbb50c6795aa4",
+      "empire_powder_drawer_icon_vanilla_bean.webp": "fe912743b19fc4d197eab7e571143e3776e4e789fe9edba530b586401d52e277",
+      "empire_powder_drawer_label.webp": "ebb6c4f3555dc48aee3823923624a1d8911447390542ed08b87e4fecf0ff7c63",
+      "empire_powder_drawer_rail_left.webp": "5f2f8c6124c554f4a3ba08d690f92833c3812213a422b4440f38d02a1ea6c211",
+      "empire_powder_drawer_rail_right.webp": "b11f327e64e6cae7b96286f2daa365767de69102c4c6fab92e4c05e0058e5037",
+      "empire_powder_drawer_riser_warm.webp": "4877e319580c6066d2fe5dd07f7b12f0e5f9b330fdbde37541ef528cfa8e70de",
+      "empire_powder_drawer_shaker_base.webp": "9791be99402b530602b1041d5073f91498293afb187efe0c856bd8d6d9681e02",
+      "empire_powder_drawer_tray_warm.webp": "d716291057bf69627a4976effae4ac7e622dd073b70964197a4080cbbcd1f22f",
+      "empire_reserve_pastry_polished_brass.webp": "2f5204376cf950b260e81d67f66b0c0546e3f40f93b288d4005a146e76e90030",
+      "empire_reserve_pastry_polished_brass_lip.webp": "2380da0512eb7d7a7e32aa8d1a113ddf3e8cfd854dd92a8e3e51e1f5bc93d94e",
+      "empire_reserve_sandwich_polished_brass.webp": "9f6f6f5f1d7b127872ba34e89fc21637bb289ec64b4780785032d6065539a16e",
+      "empire_reserve_sandwich_polished_brass_lip.webp": "f700090e24244276d8423bd13567ed127faa54642cd0c6ba298227e00f847eef",
+      "empire_reserve_shot_polished_brass.webp": "ba68f62f4ed369369f871f984368aa6dc133108229924ee0d0ae545ae3ff4ff6",
+      "empire_reserve_shot_polished_brass_lip.webp": "a733affd3595f30c39e904cba4b992894a88047e65e805aa13186cf7dba23b2e",
+      "empire_right_fridge.webp": "e1b039060a62a0d6fb82b30772be56d7355ed5cc70b83e0eb2da58bd38989e65",
+      "empire_snack_row_0_rail.webp": "541dc781f5ab6dd8ac8bf61e5263c94d276891eee492c0cc9eced943d87ee644",
+      "empire_snack_row_1_rail.webp": "6d7b57e39d2da9e485f67842fc17a290b28435eff3379f090095bca22bf4c0e1",
+      "empire_snack_shelf_flipped_brownie.webp": "0c7cafe7e8c513798313f61377cc91bb0e7cfd43a7850c0f1c69f76e7bced15c",
+      "empire_snack_shelf_flipped_cake_pops.webp": "516f5452c3b31638abaaf662abd70d0b8963d9e17f7833779301b38c368f7256",
+      "empire_snack_shelf_flipped_cookie.webp": "e623c276a29460f60653829ea27661b0550b8fe7ccd7289aeb3051c2f4ff64d0",
+      "empire_snack_shelf_flipped_madeleine.webp": "8a1f86c5e4e85286ab3a9ee4223fe373145c01263676b2adbaf37d0545c732d1",
+      "empire_snack_shelf_flipped_pretzel.webp": "7d2a3ed46f3117babfa9d61ad5a14bbb6a3786a3f8d8ddcaae0b95b756d52a0e",
+      "empire_snack_shelf_flipped_rice_krispie.webp": "c4d71309be68acec37a7948a004b5b359b5f7d411d069b0d4b5b7cd020f33037",
+      "empire_supply_bay_clean.webp": "449d0534eac1ad562ab1cd50a3d3a0487f57f5d7dfd1a31538e0cea446f3067a",
+      "empire_supply_rack_3x2.webp": "9cb6da190c11e90968a4ecc892a515735a5adab8813f39a83f26ab638dd5249c",
+      "empire_syrup_bottle_base.webp": "ab5a9d7314543bc6d111145ecb636c3fef715797d79a4648b14673bcfa685421",
+      "empire_syrup_drawer_empty_closed_unlit.webp": "050db8d95e87d21953f7c38e580b5416ec847f6f3b27e656579c5cd9dc0b509c",
+      "empire_syrup_drawer_empty_extended.webp": "370896d41862cdb263b9216fa77206e3d4818c55186a0c73837494877e8a396d",
+      "empire_syrup_drawer_front_lip.webp": "1c04eeec7a33238ec634269dd31b8f911cdd7edbaa267182e3b53f06fdd7f651",
+      "empire_syrup_drawer_front_lip_closed.webp": "517107dba9c7b409f00b5653e510610d90e532c98694319521a7504b3f6ce592",
+      "empire_syrup_drawer_rear_lip.webp": "50034d7d19e7fd9f8d5e6d0a05fabc855f9ffae635be211330b788526eaf6364",
+      "empire_syrup_icon_blueberry.webp": "80f07deff77017f3dd85145d3f53b57dd3c308328dec35bd94b9975fb746311d",
+      "empire_syrup_icon_caramel.webp": "71be55f3ce24e0297065a9678d19381558889a7a9b91db38e691a9a693c329b3",
+      "empire_syrup_icon_hazelnut.webp": "af6508d92242f2e40b28876fd36c4099740b3b44d3bb6f85bd6eeef88b126d05",
+      "empire_syrup_icon_orange.webp": "a1f99aab0f92dc1b51ede810754fb1daa29eb0ffc5ca161c7eba78f80f0dc7b3",
+      "empire_syrup_icon_pistachio.webp": "b6b24aa90caedb3a48cbbb2901af0441e51e7b019ee22744766db33a7da5c835",
+      "empire_syrup_icon_raspberry.webp": "4d548ae0dff4f998b6625cb91b5d37930647d66d4b86a2dadbb1834bccfa74a0",
+      "empire_syrup_icon_strawberry.webp": "57031590a9cda339c1ad4bbd73e83f07cc30e3fbbe092a632ccecfd5a5bab10b",
+      "empire_syrup_icon_vanilla.webp": "b9f36ba1d6b95f3a2103133ed67ae0f893c9bb767d11cd77fb55b9e3f0846d56",
+      "empire_syrup_label_clean.webp": "3ad90cf8a03376c8be918f6527a39d3d9fece374de33f44ec7f2b8011f9745be",
+      "empire_syrup_liquid_mask.webp": "a2dce6c789be9db872875f24c39ea4f500a25da4c735464e42cc1a789a4c4846",
+      "empire_syrup_slide_frame_00.webp": "f226a2722082f55e155374d867df8e07167aa15b8cc6f18a9e001b8a1124c569",
+      "empire_syrup_slide_frame_01.webp": "6c74ebd5c99c7c00ed42362b45282b604b2a8b1b6a999cd46d97e06571ee0095",
+      "empire_syrup_slide_frame_02.webp": "79d0904e0a2c0c252aebfe2dbdbe00a46f21496fa6d95c8d167e68be591ea3b2",
+      "empire_syrup_slide_frame_03.webp": "58477eef45fc0ec655c6d411b0cecdd2d2390a5af6f5bd9dcd970e154138c345",
+      "empire_syrup_slide_frame_04.webp": "e471f64e78df485de4d44bb8e5cd3ab19667d108b928f1d8f4de65d7fb89ff09",
+      "empire_syrup_slide_frame_05.webp": "f8edc41cee309f066a29046c0d6c06ae8ce34f286d316e518bbbaefba6fb22da",
+      "empire_syrup_slide_frame_06.webp": "f6a6656537c9a9e071f18422976a83a5311433c89956666006fc7b97c01aeb13",
+      "empire_syrup_slide_frame_07.webp": "06bd33380911d45aa5cd403dfe9d93baebd79f4d5e08bf0ac2907b45b4196cba",
+      "empire_syrup_slide_frame_08.webp": "ea71b40fa9f6827aa80b14fe4fbae2bfadffe1657de2aee186f383b0edea6e18",
+      "empire_syrup_slide_frame_09.webp": "86121f229420dc7c2c57b58959c50857e2c4d6fba2347f6ebb88c2b0964c27d5",
+      "empire_syrup_slide_frame_10.webp": "3fe0c424728dbd7199c8e73af1071d321a72af8a3a6940e3dfb1cac6e0fa82bb",
+      "empire_syrup_slide_frame_11.webp": "23f4e34404064ab8262e105e884e3c59bf616c0aee7e4d16059c82a42107ef28",
+      "empire_syrup_slide_frame_12.webp": "8e332f75b192794e2b122eec1da2a92f87aadeb49fdb0867aec7b2f0b360f8d9",
+      "empire_syrup_slide_frame_13.webp": "0974f496795cf9d8ea639e804e9d2598c44fc2b6cd0f0889eaad7dc7428e3c2e",
+      "empire_syrup_slide_frame_14.webp": "e098436bb2e6fe93d12014ad16ac850f4c94b6265711dfa474c3393f59aa0311",
+      "empire_syrup_slide_frame_15.webp": "bcf21546deb965cf0b713327a9c4f0f1a85b65d52940072ef3d205047780eb9e",
+      "empire_syrup_slide_frame_16.webp": "370896d41862cdb263b9216fa77206e3d4818c55186a0c73837494877e8a396d",
+      "empire_syrup_slide_lip_00.webp": "5d5371679ec80e32b89076ff774c5d1c88359821a60081d5be38785087fdc451",
+      "empire_syrup_slide_lip_01.webp": "adbdb870f92d866730a3c078ec8909c8e00a523c10643245241d15bdfa60151b",
+      "empire_syrup_slide_lip_02.webp": "9e76f0df75d751438bbf790b47e969a30a0a62a2454dfef8e5623ef3d440e7c3",
+      "empire_syrup_slide_lip_03.webp": "714d49e30dd19f1621f836e4a68a7cfdc8bc712ff51ebb8875eef579f1e0bbe5",
+      "empire_syrup_slide_lip_04.webp": "3ccd8c08584b2f4f006167a7adb2ba557ce63ae1c93eec9c108456082c315d8d",
+      "empire_syrup_slide_lip_05.webp": "7fab537c0d9c519f5cda7badc5c94b92f511002c02faa0acc1758f2cf30e4ce2",
+      "empire_syrup_slide_lip_06.webp": "8ff51603d10b9f67a00a57738b2e185ff26c0a9e7a626f9f7d0422bb74c71e8e",
+      "empire_syrup_slide_lip_07.webp": "2b4d421a43aa9733b55635490fb9a7ce17cf7e6825f639c1320d7731a8d2ccda",
+      "empire_syrup_slide_lip_08.webp": "d194eb0488c07760ab373801006a1d9337f419d8d136790d2142ce067f1787fd",
+      "empire_syrup_slide_lip_09.webp": "f73b3f94986be716aee85ab5a61dad18c5c1ddf79ce75f0d1944b97a73109a91",
+      "empire_syrup_slide_lip_10.webp": "2623ac6b47c44c9fcfcade0b3b7da650256ac3befcadac8ef53bab6bdeda0f3f",
+      "empire_syrup_slide_lip_11.webp": "5acaef48283413bbca400c1a7fc899c2b87d0f8d4671ad0ef9b6a4b6455e07b1",
+      "empire_syrup_slide_lip_12.webp": "c5ce38d73d5f561838fff299b8faed7aa2d2c9a51e91e276fc88f1cd60af056a",
+      "empire_syrup_slide_lip_13.webp": "285ab08ceb4f5f5096c6b04066e2c10b14ea599981f7c8b002d6d6278fd57029",
+      "empire_syrup_slide_lip_14.webp": "c78c5cca568cdb50361c768ad63a30d58781ca7e0e5a4ce85fa722da3c4592e5",
+      "empire_syrup_slide_lip_15.webp": "7748de52937b35891ef10e9c3e1379f6145f6ce9e4ccba96ab5946d2434903bd",
+      "empire_syrup_slide_lip_16.webp": "1c04eeec7a33238ec634269dd31b8f911cdd7edbaa267182e3b53f06fdd7f651"
+    },
+    "status": "local integration candidate; full regression pending",
+    "center": "existing live registration retained",
+    "drawers": "320 ms projected frames, motion disables targets, close after accepted pour returns",
+    "legacy": "cherry separate; chips side rail; new catalog no new orders",
+    "milk": "three extra one-carton cold milk stocks, whole reserve unchanged"
+  }
+}
