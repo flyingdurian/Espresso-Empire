@@ -3,7 +3,7 @@ type Point={x:number;y:number}
 export const iceInfillRect={x:1198,y:625,w:314,h:110}
 export const iceOriginalRim={x:1210,y:635,w:290,h:90}
 export const iceWidthScale=.725
-export const iceRim={x:174,y:644,w:242,h:100}
+export const iceRim={x:iceOriginalRim.x+(iceOriginalRim.w-iceOriginalRim.w*iceWidthScale)/2,y:644,w:iceOriginalRim.w*iceWidthScale,h:100}
 const seatX=(x:number)=>iceRim.x+(x-iceOriginalRim.x)*iceRim.w/iceOriginalRim.w
 const seatY=(y:number)=>iceRim.y+(y-iceOriginalRim.y)*iceRim.h/iceOriginalRim.h
 export const iceScoopHome={x:seatX(1407),y:seatY(709),angle:0,h:47}

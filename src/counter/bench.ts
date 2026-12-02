@@ -1,13 +1,14 @@
 import {servicePass,reserveHead,foodBay,bayFirst,passFoodCount} from './service-pass.ts'
 import {nextRandom} from '../sim/random.ts'
 import type {Tuning} from '../content/model.ts'
+import {freshDrawers,drawerFor,drawerMoving,drawerBusy,moveDrawer,isAltMilk,isDisplaySnack,type DrawerName,type ModularExtraAdd,type ExtraSnack} from './modular-full.ts'
 import {nextSupplySeat,supplyKind,isDipFlavor,dippedFood,type DipFlavor} from './modular-live.ts'
 
 export type End='Door'|'Window'
 export type Cup='demi'|'mug'|'glass'|'bowl'|'tall'|'paper'|'clear'
 export type LidMaterial='paper'|'clear'
 export type Size='Small'|'Medium'|'Large'
-export type Snack='brownie'|'madeleine'|'cookie'|'chips'
+export type Snack='brownie'|'madeleine'|'cookie'|'chips'|ExtraSnack
 export type Food=Snack|'baked'|'grilled'|'pesto'|`dip_${DipFlavor}`
 export type Mode='Dine in'|'To go'
 export type Shot='short'|'standard'
@@ -15,9 +16,9 @@ export type Texture='airy'|'silky'
 export const toppingKeys=['strawberryDrizzle','caramelDrizzle','cinnamonDust','cocoaDust'] as const
 export type Topping=typeof toppingKeys[number]
 export const isTopping=(a:string):a is Topping=>(toppingKeys as readonly string[]).includes(a)
-export type Add=Topping|'milk'|'water'|'cold'|'foam'|'ice'|'coldmilk'|'tea'|'cocoa'|'matcha'|'caramel'|'vanilla'|'cherry'|'orange'
+export type Add=ModularExtraAdd|Topping|'milk'|'water'|'cold'|'foam'|'ice'|'coldmilk'|'tea'|'cocoa'|'matcha'|'caramel'|'vanilla'|'cherry'|'orange'
 export type Station='knock'|'handleTravel'|'handleLock'|'grinder'|'steamer'|'oven'|Shot|'transfer'|'finish'|'load'|'service'|'turn'|'entrance'|'departure'|'press'|'tea'|'blend'|'lid'|'compact'|'wash'|'dishReturn'|'microwave'|'purge'|'foodFlight'|'refillMilk'|'fridgeDoor'|'citrus'|'water'|'syrup'|'coldmilk'|'pesto'|'refillIce'
-export function ingredientStation(add:Add):Station{return add==='water'?'water':add==='coldmilk'?'coldmilk':['caramel','cocoa','vanilla','matcha','cherry'].includes(add)?'syrup':'finish'}
+export function ingredientStation(add:Add):Station{return add==='water'?'water':add==='coldmilk'?'coldmilk':(['caramel','cocoa','vanilla','matcha','cherry'].includes(add)||drawerFor(add)==='syrup')?'syrup':'finish'}
 export type Recipe={name:string;cup:Cup;travelCup:Cup;shot:Shot|null;add:Add[];price:number}
 export type Order={end:End;spot:number;look:string;name:string;mode:Mode;size:Size;drink:string|null;food:Food|null;after:number;patience:number;archetype?:'Regular'|'Student'|'Remote worker'|'Tourist'|'Critic';tipMultiplier?:number;toppings?:Topping[]}
 export type Config={startView?:End|'Kitchen';seed:number;tickMs:number;stations:Record<Station,number>;capacity:{milkTank:number;carton:number;milkCartons:number;finishPortions:number;bin:number;heads:number;pitchers:number;ice:number;hopper:number;startBeans:number;basketDoses:number;beanBags:number;startGround:number;grindBatch:number;milkBatch:number;oven:number;press:number;saucers:number;towel:number;citrus:number;tea:number;blend:number;largePortions:number;ceramic:number;takeaway:number;lids?:number;reserve:number;wash:number};
@@ -39,10 +40,11 @@ export type WasteTarget={kind:'drink'|'food'|'shot';slot:number;head?:number;lan
 export type Basket='mounted'|'released'|'held'|'knocking'|'clean'|'emptyHeld'|'grinding'|'dosed'|'dosedHeld'|'atTamp'|'tamping'|'tamped'|'attached'|'locking'
 export type Group={dirty:boolean;flush:Cycle|null;pulls:number;pots:(Shot|null)[];extraction:(Cycle&{shot:Shot;lane:number})|null}
 type DirectedPour={action:'add';slot:number;add:Add;pitcher?:number}|{action:'pour';slot:number;head:number;lane:number}
-export type Input={action:'dip';slot:number;flavor:DipFlavor}|{action:'dipTake'|'microwavePress'}|{action:'restockAll'}|{action:'snack';food:Snack}|{action:'attach';head:number}|{action:'moveOrange';from:number;to:number}|{action:'bankShots'}|{action:'parkShot';head:number;lane:number;pocket:number}|{action:'bankHot';station:HotBay;slot?:number;dragged?:boolean}|{action:'serviceGroup';head:number}|{action:'grinderLever'}|{action:'dropPour';pour:DirectedPour}|{action:'purge';head?:number}|{action:'steam';texture?:Texture}|{action:'refillMilk'}|{action:'beans';bag?:number}|{action:'releaseKnock'|'pick'|'knock'|'dose'|'placeTamp'|'moveToTamp'|'tamp'|'lock'}|{action:'release';head?:number}|{action:'refillIce'|'heat'}|{action:'returnCup';slot:number;cup:Cup;size:Size}|{action:'returnBrownie';slot:number}|{action:'trash';target:WasteTarget}|{action:'restock';cup:Cup;size:Size}|{action:'lid';material?:LidMaterial}|{action:'restockLid';material:LidMaterial}|{action:'drawer'|'washLoad'|'washRun'}|{action:'pull';shot:Shot;head?:number;lane?:number}|{action:'cup';cup:Cup;size?:Size;slot?:number}|{action:'add';add:Add;slot?:number;pitcher?:number}|{action:'select'|'food';slot:number}|{action:'guest';guest:number}|{action:'serve';guest:number;kind:'cup'|'food';slot:number}|{action:'pour';slot?:number;head?:number;lane?:number}|{action:'to';view:End|'Kitchen'}|{action:'load'|'sandwich'|'pesto';slot?:number;dragged?:boolean;sourceSeat?:number}|{action:HotBay;slot?:number;towelSlot?:number;dragged?:boolean}|{action:'grind'|'discard'|'compact'|'brownie'|'tea'|'blend'|'citrus'}
+export type Input={action:'modularDrawer';drawer:DrawerName}|{action:'dip';slot:number;flavor:DipFlavor}|{action:'dipTake'|'microwavePress'}|{action:'restockAll'}|{action:'snack';food:Snack}|{action:'attach';head:number}|{action:'moveOrange';from:number;to:number}|{action:'bankShots'}|{action:'parkShot';head:number;lane:number;pocket:number}|{action:'bankHot';station:HotBay;slot?:number;dragged?:boolean}|{action:'serviceGroup';head:number}|{action:'grinderLever'}|{action:'dropPour';pour:DirectedPour}|{action:'purge';head?:number}|{action:'steam';texture?:Texture}|{action:'refillMilk'}|{action:'beans';bag?:number}|{action:'releaseKnock'|'pick'|'knock'|'dose'|'placeTamp'|'moveToTamp'|'tamp'|'lock'}|{action:'release';head?:number}|{action:'refillIce'|'heat'}|{action:'returnCup';slot:number;cup:Cup;size:Size}|{action:'returnBrownie';slot:number}|{action:'trash';target:WasteTarget}|{action:'restock';cup:Cup;size:Size}|{action:'lid';material?:LidMaterial}|{action:'restockLid';material:LidMaterial}|{action:'drawer'|'washLoad'|'washRun'}|{action:'pull';shot:Shot;head?:number;lane?:number}|{action:'cup';cup:Cup;size?:Size;slot?:number}|{action:'add';add:Add;slot?:number;pitcher?:number}|{action:'select'|'food';slot:number}|{action:'guest';guest:number}|{action:'serve';guest:number;kind:'cup'|'food';slot:number}|{action:'pour';slot?:number;head?:number;lane?:number}|{action:'to';view:End|'Kitchen'}|{action:'load'|'sandwich'|'pesto';slot?:number;dragged?:boolean;sourceSeat?:number}|{action:HotBay;slot?:number;towelSlot?:number;dragged?:boolean}|{action:'grind'|'discard'|'compact'|'brownie'|'tea'|'blend'|'citrus'}
 export class Bench{
  data:Config;tuning:Tuning;tick=0;age=0;started=false;end:End='Door';kitchen=false;turn:(Cycle&{to:End|'Kitchen'})|null=null;seed:number
  groups:Group[];serviceHead=0;ice:number;iceRefill:Cycle|null=null;microwave:Cycle|null=null;microReady=false;microLoaded=false;microDoorOpen=true
+ modularDrawers=freshDrawers();altMilk={oatMilk:0,almondMilk:0,coconutMilk:0}
  dipJob:{flavor:DipFlavor;start:number;end:number;item:Serving}|null=null
  get pulls(){return this.groups[this.serviceHead].pulls} set pulls(n:number){this.groups[this.serviceHead].pulls=n}
  assistedService=false
@@ -117,6 +119,7 @@ export class Bench{
  }
  readonly pours:Pour[]=[]
  private readonly pending=new Map<number,{uid:number;command:DirectedPour}>()
+ drawerQueued(name:DrawerName){return [...this.pending.values()].some(({command})=>command.action==='add'&&drawerFor(command.add)===name)}
  get pour(){return this.pours[0]??null}
  pouringAt(slot:number){return this.pours.find(job=>job.slot===slot)}
  pouringFrom(action:Pour['action'],head?:number,lane?:number){
@@ -160,7 +163,7 @@ export class Bench{
  smiles=0;combo=0;lastPay:number|null=null;waste=0;wastePieces:string[]=[];get binLoad(){return this.wastePieces.length}compacting:Cycle|null=null;binChanged=-1000;nextUid=1;events:string[]=[]
  constructor(data:Config,tuning:Tuning){
   this.data=data;this.lidStock={paper:this.lidCapacity,clear:this.lidCapacity};this.lidReserve={paper:data.capacity.reserve,clear:data.capacity.reserve};this.tuning=tuning;this.seed=data.seed;this.beans=data.capacity.startBeans;this.ground=data.capacity.startGround
-  this.milkTank=data.capacity.milkTank;this.milkReserve=data.capacity.carton*data.capacity.milkCartons
+  this.milkTank=data.capacity.milkTank;this.milkReserve=data.capacity.carton*data.capacity.milkCartons;this.altMilk={oatMilk:data.capacity.carton,almondMilk:data.capacity.carton,coconutMilk:data.capacity.carton}
   this.groups=Array.from({length:data.capacity.heads},()=>({dirty:false,flush:null,pulls:data.capacity.basketDoses,pots:Array(data.capacity.pitchers).fill(null),extraction:null}));this.ice=data.capacity.ice;this.bags=data.capacity.beanBags
   this.ovenSlots=Array.from({length:data.capacity.oven},()=>emptyHotSlot(0))
   this.pressSlots=Array.from({length:data.capacity.press},()=>emptyHotSlot(0))
@@ -197,7 +200,7 @@ export class Bench{
   const add=cmd.add,cap=this.data.capacity,need=cup.size==='Large'?cap.largePortions:1
   if(active){if(isTopping(add))return false;if(cup.add.includes(add)||active.action===add||cup.add.length+(active.action!=='transfer'?1:0)>=cap.finishPortions)return false}
   else if(!this.canAdd(cmd.slot,add))return false
-  const stock=({milk:this.milk,foam:this.textures.airy,coldmilk:this.milkReserve,ice:this.ice,cold:this.blendStock,tea:this.teaStock,orange:this.orangeStock} as Partial<Record<Add,number>>)[add]
+  const stock=({milk:this.milk,foam:this.textures.airy,coldmilk:this.milkReserve,...this.altMilk,ice:this.ice,cold:this.blendStock,tea:this.teaStock,orange:this.orangeStock} as Partial<Record<Add,number>>)[add]
   if(stock!==undefined&&stock<need)return false
   if(add==='ice'&&this.iceRefill)return false
   if(add==='orange'&&this.orangeSource(need,cmd.pitcher)<0)return false
@@ -379,6 +382,7 @@ export class Bench{
    this.pending.delete(job.slot)
    if(next&&next.uid===cup.uid)this.command(next.command)
   }
+  for(const n of ['syrup','powder'] as const)if(this.modularDrawers[n].closeAfter&&!drawerBusy(this,n))moveDrawer(this,n,0)
   while(this.deliveries[0]&&this.tick>=this.deliveries[0].end)this.deliveries.shift()
   this.advanceGuests()
  }
@@ -388,7 +392,7 @@ export class Bench{
   const cap=this.data.capacity
   if(c.action==='to'){
    if(c.view===this.view)return 'Already here'
-   this.pending.clear();this.drawer=false;this.turn={...this.cycle('turn'),to:c.view};return this.log('Turn to '+c.view)
+   this.pending.clear();this.drawer=false;moveDrawer(this,'syrup',0);moveDrawer(this,'powder',0);this.turn={...this.cycle('turn'),to:c.view};return this.log('Turn to '+c.view)
   }
   const rear=['washLoad','washRun']
   const common=['oven','load','sandwich','press','pesto','brownie','snack','tea','blend','returnBrownie','food','compact','discard','trash','drawer','restock']
@@ -414,7 +418,7 @@ export class Bench{
     if(cmd.action==='add'){
      if(isTopping(cmd.add))return 'Finish the base drink before adding a topping'
      const need=cup.size==='Large'?cap.largePortions:1
-     const stock=({milk:this.milk,foam:this.textures.airy,coldmilk:this.milkReserve,ice:this.ice,cold:this.blendStock,tea:this.teaStock,orange:this.orangeStock} as Partial<Record<Add,number>>)[cmd.add]
+     const stock=({milk:this.milk,foam:this.textures.airy,coldmilk:this.milkReserve,...this.altMilk,ice:this.ice,cold:this.blendStock,tea:this.teaStock,orange:this.orangeStock} as Partial<Record<Add,number>>)[cmd.add]
      if(cmd.add==='orange'&&this.orangeSource(need,cmd.pitcher)<0)return 'Choose a juice pitcher with enough portions'
      if(stock!==undefined&&stock<need)return 'Prepare more '+this.data.finishes[cmd.add].toLowerCase()+' first'
      if(cup.add.length+(active.action!=='transfer'?1:0)>=cap.finishPortions)return 'This cup has no room for another ingredient'
@@ -547,7 +551,7 @@ export class Bench{
    case 'oven':
    case 'press':return this.operateHot(c.action,c.slot,c.towelSlot,c.dragged)
    case 'brownie':if(!this.collect('brownie'))return 'Both towel spaces are occupied';break
-   case 'snack':if(!(['brownie','madeleine','cookie','chips'] as const).includes(c.food)||!this.collect(c.food))return 'Both towel spaces are occupied';break
+   case 'snack':if(!(c.food==='chips'||isDisplaySnack(c.food))||!this.collect(c.food))return 'Both towel spaces are occupied';break
    case 'pesto':{
     const i=c.slot??this.pressSlots.findIndex(slot=>slot.state==='loaded'&&!slot.pesto&&!slot.pestoJob)
     const slot=this.pressSlots[i]
@@ -574,7 +578,11 @@ export class Bench{
     if(this.iceRefill)return 'Ice refill already running'
     if(this.ice===cap.ice)return 'Ice well is full'
     this.iceRefill=this.cycle('refillIce');this.started=true;return this.log('Refilling ice well')
-   case 'dip':{
+   case 'modularDrawer':{
+     if(this.kitchen||!['syrup','powder'].includes(c.drawer)||drawerMoving(this,c.drawer)||drawerBusy(this,c.drawer))return 'Wait for the drawer or pour to finish'
+     moveDrawer(this,c.drawer,1-this.modularDrawers[c.drawer].target);return this.log('Slide '+c.drawer+' drawer')
+    }
+    case 'dip':{
      if(!this.canDip(c.slot,c.flavor))return 'Choose an available baked cornetto and an empty dip station'
      const item=this.takeFood(c.slot)!,start=this.tick+this.ticks(.36)
      this.dipJob={flavor:c.flavor,start,end:start+this.ticks(.85),item};this.started=true;return this.log('Dipping cornetto')
@@ -651,12 +659,13 @@ export class Bench{
      if(this.textures[texture]<portions)return 'Steam more '+texture+' milk first'
      this.textures[texture]-=portions
     }
+    if(isAltMilk(c.add)){if(this.altMilk[c.add]<portions)return 'Refill or use another milk carton';this.altMilk[c.add]-=portions}
     if(c.add==='coldmilk'){if(this.milkReserve<portions)return 'No cold milk left in the fridge';this.milkReserve-=portions;const door=this.cycle('coldmilk');if(!this.fridgeDoor||this.fridgeDoor.end<door.end)this.fridgeDoor=door}
     const pitcher=c.add==='orange'?this.orangeSource(portions,c.pitcher):undefined
     if(pitcher!==undefined){if(pitcher<0)return 'Move a filled juice pitcher into the reserve';this.orangeReserve[pitcher]=this.orangeReserve[pitcher]!-portions}
     if(c.add==='tea'){if(this.teaStock<portions)return 'Collect a fresh tea carafe';this.teaStock-=portions}
     if(c.add==='cold'){if(this.blendStock<portions)return 'Collect a fresh blender batch';this.blendStock-=portions}
-    this.source='cup';this.selected=slot;this.pours.push({...(c.add==='water'?this.travelPour('water'):this.cycle(ingredientStation(c.add))),action:c.add,slot,lane:pitcher});break
+    this.source='cup';this.selected=slot;this.pours.push({...(c.add==='water'?this.travelPour('water'):this.cycle(ingredientStation(c.add))),action:c.add,slot,lane:pitcher});const drawer=drawerFor(c.add);if(drawer&&this.modularDrawers[drawer].target)this.modularDrawers[drawer].closeAfter=true;break
    }
    case 'discard':{
     const kind=this.source==='food'&&this.foodAt(this.foodIndex)?'food':this.cups[this.selected]?'drink':'shot'

@@ -38,7 +38,7 @@ export const syrupKeys=['caramel','cocoa','vanilla','matcha','cherry'] as const
 export type Syrup=typeof syrupKeys[number]
 export function isSyrup(k:string):k is Syrup{return (syrupKeys as readonly string[]).includes(k)}
 export const citrusPress={x:1605,y:775,w:97,h:185,carafe:{x:1600,y:761,h:76}}
-export const finishSources={coldmilk:{x:1169,y:726,h:116.875},caramel:{x:579.96,y:450.29,h:55},cocoa:{x:621.32,y:450.29,h:55},vanilla:{x:662.68,y:450.29,h:55},matcha:{x:704.04,y:450.29,h:55},cherry:{x:938.5,y:453.94,h:49}} as const
+export const finishSources={coldmilk:{x:1169,y:726,h:116.875},caramel:{x:579.96,y:450.29,h:55},cocoa:{x:621.32,y:450.29,h:55},vanilla:{x:662.68,y:450.29,h:55},matcha:{x:704.04,y:450.29,h:55},cherry:{x:1050,y:454,h:55}} as const
 
 // Dedicated finishing row above the shot rack, outside saucer and espresso targets.
 export const toppingSources={strawberryDrizzle:{x:532,y:600,w:30,h:46},caramelDrizzle:{x:565,y:600,w:30,h:46},cinnamonDust:{x:598,y:600,w:30,h:39},cocoaDust:{x:631,y:600,w:30,h:39}} as const
