@@ -9,7 +9,7 @@ const data=<T>(name:string)=>JSON.parse(readFileSync(new URL('../public/data/'+n
 const game=()=>new Bench(data<Config>('counter'),data<Tuning>('tuning'))
 const step=(g:Bench,n:number)=>{for(let i=0;i<n;i++)g.step()}
 test('requested base action durations and timer progress use the same simulation cycles',()=>{
- const g=game(),expected:Partial<Record<Station,number>>={tea:10,blend:10,short:10,standard:10,water:6,grinder:4,compact:20,pesto:1.5,steamer:10,microwave:10,oven:20,press:15,refillMilk:6,syrup:1.5,coldmilk:.85,refillIce:10,citrus:10,wash:15}
+ const g=game(),expected:Partial<Record<Station,number>>={tea:10,blend:10,short:10,standard:10,water:6,grinder:4,compact:20,pesto:1,steamer:10,microwave:10,oven:20,press:15,refillMilk:6,syrup:1.5,coldmilk:.85,refillIce:10,citrus:10,wash:15}
  for(const [station,seconds] of Object.entries(expected)){
   assert.equal(g.data.stations[station as Station],seconds)
   const job=g.cycle(station as Station),duration=g.ticks(seconds)
@@ -22,11 +22,11 @@ test('requested base action durations and timer progress use the same simulation
 })
 test('pesto clock blocks only its own plate and does not restart or finish early',()=>{
  const g=game();g.command({action:'sandwich',slot:0});g.command({action:'sandwich',slot:1});g.command({action:'pesto',slot:0})
- const job=g.pressSlots[0].pestoJob!;assert.ok(job);assert.equal(job.end-job.start,g.ticks(1.5));assert.ok(!actionTimers(g).some(x=>x.id==='pesto/0'))
+ const job=g.pressSlots[0].pestoJob!;assert.ok(job);assert.equal(job.end-job.start,g.ticks(1));assert.ok(!actionTimers(g).some(x=>x.id==='pesto/0'))
  g.command({action:'pesto',slot:0});assert.equal(g.pressSlots[0].pestoJob,job)
  g.command({action:'press',slot:0});assert.equal(g.pressSlots[0].state,'loaded')
  g.command({action:'press'});assert.equal(g.pressSlots[1].state,'cooking')
- step(g,g.ticks(1.5)-1);assert.equal(g.pressSlots[0].pesto,false);step(g,1);assert.equal(g.pressSlots[0].pesto,true);assert.equal(g.pressSlots[0].pestoJob,undefined)
+ step(g,g.ticks(1)-1);assert.equal(g.pressSlots[0].pesto,false);step(g,1);assert.equal(g.pressSlots[0].pesto,true);assert.equal(g.pressSlots[0].pestoJob,undefined)
  assert.ok(!actionTimers(g).some(x=>x.id==='pesto/0'))
 })
 test('water has separate approach and return, and neither cold milk nor syrup shows a badge',()=>{

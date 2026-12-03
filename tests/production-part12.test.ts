@@ -30,8 +30,8 @@ test('all nine syrup variants remain upright with actual right-hand nozzle and b
  for(const a of [...drawerAdds('syrup'),'cherry'] as const){if(a==='water')throw Error('Water cannot be a syrup');const rim={x:713,y:590},aspect=520/991,start=travelingPumpPose(a,0,rim,aspect),mid=travelingPumpPose(a,.45,rim,aspect),end=travelingPumpPose(a,1,rim,aspect);near(mid.nozzle.x,rim.x);assert.ok(mid.x<rim.x&&mid.nozzle.y<mid.y&&mid.y<rim.y&&mid.plunger>0);assert.equal(mid.angle,0);near(start.x,end.x);near(start.y,end.y);assert.equal(pourCue(a),'syrup-dispense')}
  for(const a of [...drawerAdds('powder'),'cinnamonDust','cocoaDust'] as const)assert.equal(pourCue(a),'sprinkle')
 })
-test('both spread jobs are 1.5 seconds and hidden; no credit or grill starts early',()=>{
- const g=game();for(const [i,spread] of ['pesto','aioli'].entries()){g.command({action:'sandwich',slot:i});g.command({action:'pesto',slot:i,spread:spread as 'pesto'|'aioli'});assert.equal(g.pressSlots[i].pestoJob!.end-g.tick,g.ticks(1.5))}
+test('both spread jobs are 1 second and hidden; no credit or grill starts early',()=>{
+ const g=game();for(const [i,spread] of ['pesto','aioli'].entries()){g.command({action:'sandwich',slot:i});g.command({action:'pesto',slot:i,spread:spread as 'pesto'|'aioli'});assert.equal(g.pressSlots[i].pestoJob!.end-g.tick,g.ticks(1))}
  assert.ok(!actionTimers(g).some(j=>j.id.startsWith('pesto/')));const end=g.pressSlots[0].pestoJob!.end;advance(g,end-1);assert.equal(g.pressSlots[0].pesto,false);assert.ok(!g.pressSlots[1].aioli);advance(g,end);assert.equal(g.pressSlots[0].pesto,true);assert.equal(g.pressSlots[1].aioli,true)
 })
 test('dip and syrup effects emit once from committed cycle; microwave loop ends with one ding',()=>{

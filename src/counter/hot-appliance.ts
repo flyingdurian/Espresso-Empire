@@ -127,7 +127,7 @@ export function makeHotAppliance(paint:Painter){
     }
     ctx.restore()
     if(slot.cook)heat(p.x,p.y,laneWidth*.4,h*.018,.48)
-    if(slot.pesto||slot.aioli){
+    if((slot.pesto||slot.aioli)&&!slot.cook){
      const badgeH=Math.max(13,Math.min(23,h*.075)),badgeW=badgeH*2.55
      ctx.save();ctx.translate(p.x,y+h*.833);ctx.fillStyle='#253824';ctx.strokeStyle='#c4cd87';ctx.lineWidth=1
      ctx.beginPath();ctx.roundRect(-badgeW/2,-badgeH/2,badgeW,badgeH,3);ctx.fill();ctx.stroke()

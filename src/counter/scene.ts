@@ -1,9 +1,10 @@
 import {drawLiquidJet,drawSprinkles,drawPumpSpray,shotFillProgress} from './liquid-vfx.ts'
 import {snackFlying,snackPose} from './snack-motion.ts'
 import {drawActionTimers} from './action-timers.ts'
+import {lockFace,marbleCapGeometry,marbleTopNativeFraction} from './counter-polish.ts'
 import {modularArt,supplyOrigin,dippedFood,dipOutputSeat} from './modular-live.ts'
 import {makeModularLive} from './modular-live-art.ts'
-import {fullArt,drawerFor,newAdds,modularHome,snackArt,isAltMilk} from './modular-full.ts'
+import {fullArt,drawerFor,newAdds,modularHome,drawerItemRect,snackArt,isAltMilk} from './modular-full.ts'
 import {loadFullArt,makeFullArt} from './modular-full-art.ts'
 import {reserveShell,reserveRecess,reservePocket,reserveLip,drawShotRack,drawShotRackLip,shotTrayAssets,shotTrayPath} from './reserve-depth.ts'
 import {guestWalk,drawGait,leavingCounter,gaitAtlases} from './guest-walk.ts'
@@ -81,10 +82,16 @@ export async function workstation(canvas:HTMLCanvasElement){
  }
  function lockImage(key:string,x:number,y:number){
   // Foreshorten toward the viewer and rotate around the group socket, never the tip.
-  ctx.save();ctx.translate(x,y)
-  ctx.rotate(.17)
-  ctx.scale(1.02,.68)
-  image(key,-78,-14,156,96)
+  ctx.save();ctx.translate(x,y-lockFace.rise)
+  ctx.rotate(lockFace.angle)
+  ctx.scale(lockFace.scaleX,lockFace.scaleY)
+  const im=textures.get(key)!,cut=Math.round(im.height*lockFace.handleSplit),upper=lockFace.h*cut/im.height,lower=lockFace.h-upper
+  const u=clamp(Number(key.slice(5))/8)
+  // Keep the socket and basket rigid. Project only the handle toward the viewer
+  // as the bayonet turns; the seam at the neck stays exactly registered.
+  ctx.drawImage(im,0,0,im.width,cut,lockFace.x,lockFace.y,lockFace.w,upper)
+  ctx.translate(0,lockFace.y+upper);ctx.transform(1,0,lockFace.handleShear*u,1-(1-lockFace.handleProjection)*u,0,0)
+  ctx.drawImage(im,0,cut,im.width,im.height-cut,lockFace.x,0,lockFace.w,lower)
   ctx.restore()
  }
  function prop(k:string,x:number,y:number,h:number,angle=0,alpha=1){
@@ -121,7 +128,7 @@ export async function workstation(canvas:HTMLCanvasElement){
  const handHistory=new WeakMap<Bench['guests'][number],{current:Delivery;previous:Delivery|null}>()
  const palms=new Map<number,{x:number;y:number;height:number}>()
  function guests(g:Bench,end:End,t:number){
-  palms.clear();ctx.save();ctx.beginPath();const [wx,wy,ww,wh]=[528,12,578,348];ctx.rect(wx-2,wy-2,ww+4,wh+4);ctx.clip()
+  palms.clear();ctx.save();ctx.beginPath();const [wx,wy,ww,wh]=[528,12,578,marbleCapGeometry(modularArt.shell.rect[1],modularArt.shell.rect[3]).front-12];ctx.rect(wx-2,wy-2,ww+4,wh+4);ctx.clip()
   image(end.toLowerCase(),413,-8,808,544)
   const cast=g.guests.flatMap((v,i)=>{
    const o=g.data.orders[i]
@@ -362,16 +369,13 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
  }
  function front(g:Bench,end:End,t:number,selectedHead:number){
-  guests(g,end,t);ctx.save();try{ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);ctx.rect(528,12,578,348);ctx.clip('evenodd');fixed('plate')}finally{ctx.restore()};{const a=modularArt.shell;image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])}image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
+  const a=modularArt.shell,[sx,sy,sw,sh]=a.rect,cap=marbleCapGeometry(sy,sh)
+  guests(g,end,t);ctx.save();try{ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);ctx.rect(528,12,578,cap.front-12);ctx.clip('evenodd');fixed('plate')}finally{ctx.restore()}
+  // Only the cap's top plane is compressed; everything below its front seam is pixel-registered as before.
+  {const im=textures.get(a.asset)!,cut=im.height*marbleTopNativeFraction;ctx.drawImage(im,0,0,im.width,cut,sx,cap.top,sw,cap.visibleDepth);ctx.save();try{ctx.beginPath();ctx.rect(sx,cap.front,sw,sh-cap.depth);ctx.clip();image(a.asset,sx,sy,sw,sh)}finally{ctx.restore()}}image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
   layer('milk-tank',milkTankArt.x,milkTankArt.y,milkTankArt.w,milkTankArt.h,()=>drawMilkTank(ctx,milkArt,milkTankFraction(g,t)))
   const fill=clamp((g.beans+g.grinding*(1-progress(t,g.grind)))/g.data.capacity.hopper)*(g.hopperFill?progress(t,g.hopperFill):1)
   if(fill>0){const r=rects['bean-fill'];if(r){ctx.save();ctx.beginPath();ctx.rect(r.x,r.y+r.h*(1-fill),r.w,r.h*fill+1);ctx.clip();fixed('bean-fill');ctx.restore()}}
-  if(g.grind){
-   const fraction=progress(t,g.grind)
-   ctx.save();ctx.lineCap='round';ctx.lineWidth=3.4;ctx.strokeStyle='#382619'
-   ctx.beginPath();ctx.arc(255,330,11.5,0,Math.PI*2);ctx.stroke()
-   ctx.strokeStyle='#f1c26e';ctx.beginPath();ctx.arc(255,330,11.5,-Math.PI/2,-Math.PI/2+2*Math.PI*fraction);ctx.stroke();ctx.restore()
-  }
   beanBags.forEach((bag,i)=>layer(bag.key,bag.x-40,bag.y-bag.h,80,bag.h,()=>{
    if(!g.bagCounts[i]||lifting?.kind==='beans'&&lifting.bag===i)return
    ctx.save();ctx.fillStyle='rgba(52,29,12,.35)';ctx.beginPath();ctx.ellipse(bag.x,162,28,3,0,0,Math.PI*2);ctx.fill();ctx.restore()
@@ -526,7 +530,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    // Stop the exterior stream at the opening of an opaque vessel; the contents are hidden.
    const landed=shape.glass?liquidTop(geo,fill):rim
    if(a!=='water'&&a!=='transfer'&&(drawerFor(a)==='syrup'||a==='cherry')){
-    const im=textures.get(a)!,pose=travelingPumpPose(a,p,{x:cx,y:rim},im.width/im.height,modularHome(a,g,t)),w=pose.h*im.width/im.height,cut=Math.round(im.height*.22),headH=pose.h*cut/im.height
+    const im=textures.get(a)!,slot=drawerItemRect(g,a,t),aspect=slot?slot[2]/slot[3]:im.width/im.height,pose=travelingPumpPose(a,p,{x:cx,y:rim},aspect,modularHome(a,g,t)),w=pose.h*aspect,cut=Math.round(im.height*.22),headH=pose.h*cut/im.height
     drink(visual,x,stageCupY,h,c,amount)
     ctx.drawImage(im,0,cut,im.width,im.height-cut,pose.x-w/2,pose.y-pose.h+headH,w,pose.h-headH)
     ctx.drawImage(im,0,0,im.width,cut,pose.x-w/2,pose.y-pose.h+pose.plunger,w,headH)
@@ -628,7 +632,7 @@ export async function workstation(canvas:HTMLCanvasElement){
 
  }
  function carried(item:Carry,g:Bench){
-  let key='filter-tamped',h=43,contents:Drink|null=null,angle=0
+  let key='filter-tamped',h=43,contents:Drink|null=null,angle=0,exactWidth:number|undefined
   switch(item.kind){
    case 'supply':{key=item.station==='oven'?'raw':'panino';h=g.kitchen?(item.station==='oven'?38:42):17;break}
    case 'pesto':key=g.kitchen?'pesto':item.spread==='aioli'?fullArt.items['spread/aioli'].sprite:fullArt.items['spread/pesto'].sprite;h=g.kitchen?80:48;break
@@ -646,7 +650,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    case 'tamper':key='new-tamper';h=49;break
    case 'add':{
     const a=item.add
-    const registered=modularHome(a,g);if(registered){key=a;h=registered.h;break}
+    const registered=modularHome(a,g);if(registered){key=a;h=registered.h;exactWidth=drawerItemRect(g,a)?.[2];break}
     if(isSyrup(a)){
      // The dose selection is a proxy; the upright bottle travels on commit.
      const ghost=document.createElement('canvas');ghost.width=56;ghost.height=72
@@ -669,18 +673,28 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
   const im=textures.get(key)!
   if(item.kind==='holder')h=activeCupGeometry({cup:holders[item.index].cup,size:holders[item.index].size,lid:false},0,0,h,im.width/im.height).h
-  const w=h*im.width/im.height,pad=angle?Math.ceil(w*.17):2
-  const logicalWidth=Math.ceil(w+pad*2),logicalHeight=Math.ceil(h+pad*2)
-  const ghost=document.createElement('canvas');ghost.width=logicalWidth*2;ghost.height=logicalHeight*2
+  const w=exactWidth??h*im.width/im.height,pad=angle?Math.ceil(w*.17):2
+  const logicalWidth=w+pad*2,logicalHeight=h+pad*2
+  const ghost=document.createElement('canvas');ghost.width=Math.ceil(logicalWidth*2);ghost.height=Math.ceil(logicalHeight*2)
   const original=ctx;ctx=ghost.getContext('2d')!
   try{
-   ctx.scale(2,2);if(contents)drink(contents,logicalWidth/2,h+pad,h);else if(item.kind==='add'&&(item.add==='milk'||item.add==='foam')){
+   ctx.scale(ghost.width/logicalWidth,ghost.height/logicalHeight);if(contents)drink(contents,logicalWidth/2,h+pad,h);else if(item.kind==='add'&&(item.add==='milk'||item.add==='foam')){
     const texture=item.add==='milk'?'silky':'airy'
     steamedPitcher(texture,logicalWidth/2,h+pad,h,0,g.textures[texture]/g.data.capacity.milkBatch,0,g.tick)
    }else if(item.kind==='pot')shotGlass(ctx,image,logicalWidth/2,h+pad,h,angle,doseVolume(g.pitcherBank(item.head)?.[item.lane]??null),g.pitcherBank(item.head)?.[item.lane]??null)
+   else if(exactWidth!==undefined)image(key,pad,pad,w,h)
    else prop(key,logicalWidth/2,h+pad,h,angle)
   }finally{ctx=original}
   return {canvas:ghost,logicalWidth,logicalHeight}
+ }
+ function itemSprite(key:string,w?:number,h?:number,angle=0){
+  const im=textures.get(key);if(!im)return null
+  const height=h??64,width=w??height*im.width/im.height
+  const pad=angle?Math.ceil(Math.max(width,height)*.22):2
+  const logicalWidth=width+pad*2,logicalHeight=height+pad*2
+  const canvas=document.createElement('canvas');canvas.width=Math.ceil(logicalWidth*2);canvas.height=Math.ceil(logicalHeight*2)
+  const pen=canvas.getContext('2d')!;pen.scale(canvas.width/logicalWidth,canvas.height/logicalHeight);pen.translate(logicalWidth/2,logicalHeight-pad);pen.rotate(angle);pen.drawImage(im,-width/2,-height,width,height)
+  return {canvas,logicalWidth,logicalHeight,pad,width,height}
  }
  function shotIcon(shot:'short'|'standard'){
   const art=document.createElement('canvas')
@@ -689,5 +703,5 @@ export async function workstation(canvas:HTMLCanvasElement){
   shotGlass(pen,(_key,x,y,w,h)=>pen.drawImage(glass,x,y,w,h),64,98,96,0,doseVolume(shot),shot)
   return art
  }
- return {shotIcon,draw,overhead,carried,releaseIngredient,beginIce,moveIce,setIcePortions,stopIce,releaseIce,setDipHover:modular.setDipHover}
+ return {itemSprite,shotIcon,draw,overhead,carried,releaseIngredient,beginIce,moveIce,setIcePortions,stopIce,releaseIce,setDipHover:modular.setDipHover}
 }

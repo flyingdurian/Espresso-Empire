@@ -39,6 +39,8 @@ export function drawerTargets(g:Bench,name:DrawerName){if(drawerMoving(g,name))r
 export function drawerHandle(g:Bench,name:DrawerName){return rig(name).states[g.modularDrawers[name].target?'extended':'closed'].handle}
 export const milkAdds=['coldmilk',...altMilkKeys] as const
 export function milkStock(g:Bench,a:typeof milkAdds[number]){return a==='coldmilk'?g.milkReserve:g.altMilk[a]}
+/** Exact rack-painted geometry, shared by drag and ingredient callouts. */
+export function drawerItemRect(g:Bench,a:string,t=g.tick){const name=drawerFor(a);if(!name)return undefined;const i=drawerIndex(name,a);if(i<0||drawerSlotAdd(g,name,i)!==a)return undefined;return slotRect(name,i,drawerAmount(g,name,t))}
 export function modularHome(a:string,g?:Bench,t?:number){const name=drawerFor(a);if(name){const i=drawerIndex(name,a),c=rig(name).states.closed.slots['slot_'+i],p=g?drawerAmount(g,name,t):c?0:1;const [x,y,w,h]=slotRect(name,i,p);return {x:x+w/2,y:y+h,h}}
  const i=milkAdds.indexOf(a as typeof milkAdds[number]);if(i>=0){const [x,y]=registry.milk.seats[i];return {x,y,h:registry.milk.h}}return undefined}
 export function modularTool(a:string){const home=modularHome(a);if(!home)return undefined;const name=drawerFor(a),i=name?drawerIndex(name,a):0;const color=a==='cherry'?'#9d243b':name?rig(name).catalog[registry.keys[name][i]].liquidColor:'#f3ead8';return {home,key:a,h:home.h,lip:name==='syrup'?[-.43,-.89]:[-.34,-.94],tilt:name==='syrup'?0:-.91,color}}

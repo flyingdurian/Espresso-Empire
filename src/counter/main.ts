@@ -1,9 +1,11 @@
+import {itemCallouts,type ItemTip,type ScreenRect} from './item-callout.ts'
+import {updateEquipmentKeys} from './action-timers.ts'
 import {snackCue} from './action-sound.ts'
 import {milkTankTouch} from './milk-station.ts'
 import {activeCupId,activeCupPath} from './active-cup.ts'
 import {supplySeats,supplyMask,nextSupplySeat,dipOutputSeat,dipFlavors,dipTouch,inDip,microwaveTouch,microLabel,dipFoodPath} from './modular-live.ts'
-import {fullArt,drawerNames,drawerTargets,drawerHandle,drawerMoving,drawerBusy,drawerUIKey,drawerFor,newAdds,milkAdds,milkStock,snackPath,snackKeys} from './modular-full.ts'
-import {servicePass,reserveHead,chooseShotPocket,juiceTouch} from './service-pass.ts'
+import {fullArt,drawerNames,drawerTargets,drawerHandle,drawerMoving,drawerBusy,drawerUIKey,drawerFor,drawerItemRect,modularHome,newAdds,milkAdds,milkStock,snackPath,snackKeys,snackArt} from './modular-full.ts'
+import {servicePass,reserveHead,chooseShotPocket,juiceTouch,shotVisualSeat} from './service-pass.ts'
 import {lidSeats,lidTouch,holderTouch} from './cup-rack.ts'
 import {machineControl} from './machine-control.ts'
 import './style.css'
@@ -83,6 +85,7 @@ async function open(){
    art.draw(preview,0,group,visible,null,null,{map:tuner.map,selected:tuner.selected,state:tuner.state});return
   }
   art.draw(game,frac,group,visible,drag?.active?drag.carry:null,travel.frame(game.turn?.to))
+  updateEquipmentKeys(el('targets'),game,game.tick+frac)
   const target=document.getElementById('loose-handle')
   if(target){
    const pose=filterPose(game,game.tick+frac)
@@ -142,10 +145,11 @@ async function open(){
  function pick(source:PourSource,name:string){
   if(source.kind!=='add'||source.add!=='ice')art.stopIce()
   picked=source
+  selectItemCallout(source)
   el('world').classList.add('choosing-cup')
   say(name+(source.kind==='pot'&&source.head!==reserveHead?' · tap a cup or a reserve pocket':' · tap a cup to pour'))
  }
- function clearPick(keepIce=false){if(!keepIce)art.stopIce();picked=null;el('world').classList.remove('choosing-cup')}
+ function clearPick(keepIce=false){if(!keepIce)art.stopIce();picked=null;callouts.reset();el('world').classList.remove('choosing-cup')}
  function shot(h:number,lane:number,to?:number){
   if(h!==reserveHead)head=h
   if(to===undefined){pick({kind:'pot',head:h,lane},g.pitcherBank(h)?.[lane]==='short'?'Short shot':'Standard shot');return}
@@ -221,6 +225,63 @@ async function open(){
   return false
  }
  const app=el('app')
+ // All previews use already decoded live sprites; no stock icon substitutions.
+ const logicalBounds=(x:number,y:number,w:number,h:number):ScreenRect=>{const r=world.getBoundingClientRect();return {x:r.left+x*r.width/stage.w,y:r.top+y*r.height/stage.h,w:w*r.width/stage.w,h:h*r.height/stage.h}}
+ function itemTip(n:HTMLElement):ItemTip|null{
+  if(paused||g.turn||drag?.active||tuningLayers)return null
+  const c=n.dataset.itemCarry?JSON.parse(n.dataset.itemCarry) as Carry:n.dataset.carry?JSON.parse(n.dataset.carry) as Carry:null
+  const label=n.dataset.itemLabel??n.getAttribute('aria-label')??''
+  const fromSprite=(key:string,name:string,detail:string,box?:number[],angle=0):ItemTip|null=>{
+   const sprite=art.itemSprite(key,box?.[2],box?.[3],angle);if(!sprite)return null
+   return {name,detail,sprite,thumbnail:box?art.itemSprite(key)??undefined:undefined,bounds:box?logicalBounds(box[0]-sprite.pad,box[1]-sprite.pad,sprite.logicalWidth,sprite.logicalHeight):undefined}
+  }
+  const carriedTip=(item:Carry,name:string,detail:string,seat?:{x:number;y:number}):ItemTip=>{
+   const sprite=art.carried(item,g),w=sprite.logicalWidth,h=sprite.logicalHeight
+   return {name,detail,sprite,bounds:seat?logicalBounds(seat.x-w/2,seat.y-h+2,w,h):undefined}
+  }
+  if(n.dataset.snack){const a=snackArt(n.dataset.snack);if(a){const [x,y]=a.seat,[w,h]=a.size;return fromSprite(a.sprite,cfg.foods[a.id as import('./bench.ts').Snack].name,'Tap to take · tap again or drag back to return',[x-w/2,y-h,w,h],a.rotationDeg*Math.PI/180)}}
+  if(n.dataset.shotKind){const shot=n.dataset.shotKind as 'short'|'standard';return {name:shot==='short'?'Short espresso':'Standard espresso',detail:'Extract one shot into a free glass',sprite:{canvas:art.shotIcon(shot),logicalWidth:128,logicalHeight:100}}}
+  if(n.dataset.itemSprite)return fromSprite(n.dataset.itemSprite,label,n.dataset.itemInfo??'Select to use')
+  if(!c)return null
+  if(c.kind==='add'){
+   const a=c.add,display=cfg.finishes[a]??label,rect=drawerItemRect(g,a)
+   if(rect)return fromSprite(a,display,drawerFor(a)==='syrup'?'Syrup · tap or drag to a cup':'Powder · tap or drag to a cup',rect)
+   const home=modularHome(a,g)
+   if(home&&milkAdds.includes(a as typeof milkAdds[number]))return carriedTip(c,display,milkStock(g,a as typeof milkAdds[number])+' portions · add to a cup',home)
+   if(a==='milk'||a==='foam'){const mode=a==='milk'?'silky':'airy',p=milkSpoutsForTip(mode);return carriedTip(c,a==='milk'?'Silky milk':'Airy foam',g.textures[mode]+' portions · add to a cup',n.classList.contains('milk-label')||n.classList.contains('milk-key')?undefined:p)}
+   if((toppingKeys as readonly string[]).includes(a)){const k=a as import('./bench.ts').Topping,p=toppingSources[k];return carriedTip(c,display,'Finish the drink · tap or drag to cup',p)}
+   if(a==='tea'||a==='cold'||a==='orange'||a==='ice')return carriedTip(c,display,'Select to add to a cup')
+   if(a==='water')return fromSprite('hot-spigot','Hot water','Dispense into a staged cup')
+   return null
+  }
+  if(c.kind==='pesto'){
+   const spread=c.spread??'pesto',r=fullArt.rows.spread,i=spread==='aioli'?1:0,seat=r.anchors[i]
+   if(g.kitchen)return fromSprite('pesto','Pesto','Apply to a loaded panino')
+   return carriedTip(c,spread==='aioli'?'Aioli':'Pesto','Apply to a loaded panino',{x:seat[0],y:seat[1]})
+  }
+  if(c.kind==='pot'){
+   const shot=g.pitcherBank(c.head)?.[c.lane]??null,seat=c.head===reserveHead?shotVisualSeat(c.lane):brewPoint(c.head,c.lane)
+   return carriedTip(c,shot==='short'?'Short espresso':shot==='standard'?'Standard espresso':'Shot glass',shot?'Tap or drag to pour'+(c.head===reserveHead?'':' · or stage in reserve'):'Empty shot glass',seat)
+  }
+  if(c.kind==='handle')return carriedTip(c,'Portafilter',label||'Service the group head')
+  if(c.kind==='beans')return carriedTip(c,'Coffee beans',g.bagCounts[c.bag]+' portions · refill grinder',beanBags[c.bag])
+  if(c.kind==='food'){const f=g.foodAt(c.slot);if(f)return carriedTip(c,cfg.foods[f.food]?.name??label,'Select to serve or return')}
+  if(c.kind==='supply')return carriedTip(c,c.station==='oven'?'Raw cornetto':'Raw panino','Tap or drag to load equipment')
+  if(c.kind==='bakedSlot')return carriedTip(c,c.station==='oven'?'Baked cornetto':'Grilled panino','Collect to serving space')
+  if(c.kind==='holder')return carriedTip(c,label,'Stage a cup')
+  if(c.kind==='juicePitcher')return carriedTip(c,label,'Move pitcher between dock and reserve')
+  if(c.kind==='tamper')return carriedTip(c,'Tamper','Prepare portafilter')
+  return null
+ }
+ const milkSpoutsForTip=(mode:'silky'|'airy')=>({x:milkTouch(mode).pitcher.x,y:milkTouch(mode).pitcher.y+22})
+ const callouts=itemCallouts(surface,itemTip)
+ const itemTarget=(e:Event)=>{const n=(e.target as HTMLElement).closest<HTMLElement>('#targets [data-item-carry],#targets [data-carry],#targets [data-snack],#targets [data-shot-kind],#targets [data-item-sprite]');return n?.dataset.to?.startsWith('saucer/')?null:n}
+ function selectItemCallout(source:PourSource){const n=Array.from(el('targets').querySelectorAll<HTMLElement>('[data-carry]')).find(n=>{const c=JSON.parse(n.dataset.carry!) as Carry;return c.kind==='add'&&source.kind==='add'&&c.add===source.add&&c.pitcher===source.pitcher||c.kind==='pot'&&source.kind==='pot'&&c.head===source.head&&c.lane===source.lane});if(n)callouts.select(n)}
+ app.addEventListener('pointerover',e=>{const n=itemTarget(e);if(n&&e.pointerType==='mouse'&&!drag)callouts.show(n)})
+ app.addEventListener('pointerout',e=>{const n=itemTarget(e);if(n&&e.pointerType==='mouse'&&!n.contains(e.relatedTarget as Node|null))callouts.hide()})
+ app.addEventListener('focusin',e=>{const n=itemTarget(e);if(n?.matches(':focus-visible'))callouts.show(n)})
+ app.addEventListener('focusout',e=>{if(itemTarget(e))callouts.hide()})
+ app.addEventListener('pointerdown',e=>{const n=itemTarget(e);if(n&&e.pointerType!=='mouse'&&!drag&&e.isPrimary)callouts.show(n,true)})
  const peek=el('cup-peek')
  let peekSlot=-1,peekUid=-1,peekKey='',held=false,holdTimer=0
  function cancelHold(){window.clearTimeout(holdTimer);holdTimer=0}
@@ -259,7 +320,7 @@ async function open(){
  })
  app.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return
   if(!drag.active&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
-  if(held)return;hidePeek()
+  if(held)return;hidePeek();callouts.reset()
   const b=world.getBoundingClientRect(),canDipHover=drag.carry.kind==='food'&&g.canDip(drag.carry.slot,dipFlavors[0]);dipHover=canDipHover&&inDip((e.clientX-b.left)*stage.w/b.width,(e.clientY-b.top)*stage.h/b.height);art.setDipHover(dipHover)
   const ice=drag.carry.kind==='add'&&drag.carry.add==='ice'
   if(ice){const box=world.getBoundingClientRect();art.moveIce((e.clientX-box.left)*stage.w/box.width,(e.clientY-box.top)*stage.h/box.height)}
@@ -280,11 +341,11 @@ async function open(){
    }else say('Returned to its place')
    if(d.carry.kind==='add'&&d.carry.add==='ice')art.stopIce()
   }})
- function abortGesture(){art.stopIce();held=false;hidePeek();endDrag()}
+ function abortGesture(){art.stopIce();held=false;hidePeek();callouts.reset();endDrag()}
  // A layout change must not reinterpret an in-flight release against moved targets.
  let cancelledLayoutPointer:number|null=null,cancelledNavPointer:number|null=null
  function cancelViewportGestures(){
-  reviewNav.cancel()
+  reviewNav.cancel();callouts.reset()
   if(drag){cancelledLayoutPointer=drag.id;skip=drag.source;abortGesture()}else hidePeek()
   if(navDrag){cancelledNavPointer=navDrag.id;cancelNav()}
   travel.cancelForLayout()
@@ -447,7 +508,7 @@ async function open(){
   const bin=g.kitchen?rear.bin:{x:475,y:849,w:142,h:174}
   const wasteBin=hit('Waste compactor',bin.x,bin.y,bin.w,bin.h,()=>act({action:'compact'}),undefined,'bin')
   wasteBin.title='Waste compactor · '+g.binLoad+' / '+cfg.capacity.bin
-  if(g.binLoad)wasteBin.append(tag('span',g.compacting?'Cycling':(g.binLoad===cfg.capacity.bin?'Compact · ':'')+g.binLoad+'/'+cfg.capacity.bin,'compactor-readout'))
+  if(g.binLoad&&!g.compacting)wasteBin.append(tag('span',(g.binLoad===cfg.capacity.bin?'Compact · ':'')+g.binLoad+'/'+cfg.capacity.bin,'compactor-readout'))
   if(g.kitchen){
    const rearHit=(name:string,box:typeof rear.tea,fn:()=>void,carry?:Carry,dest?:string)=>hit(name,box.x,box.y,box.w,box.h,fn,carry,dest)
    rearHit('Brew or collect tea',rear.tea,()=>act({action:'tea'}))
@@ -490,7 +551,8 @@ async function open(){
    for(const type of ['short','standard'] as const){
     const b=shotKeyTouch(h,type),compact=shotKeyTouch(h,type,true)
     const n=espressoKey('Group '+(h+1)+' '+type+' shot',type==='standard'?'Standard':'Short Shot',b.x,b.y,b.w,b.h,()=>pullAt(h,type),'shot-key '+type)
-    n.style.setProperty('--group-x',compact.x/stage.w*100+'%')
+    n.dataset.equipmentClock='pull/'+h+'/'+type;n.dataset.shotKind=type
+   n.style.setProperty('--group-x',compact.x/stage.w*100+'%')
     n.style.setProperty('--shot-top',(compact.y-compact.h/2)/stage.h*100+'%')
     n.style.setProperty('--shot-width',compact.w/stage.w*100+'%')
     n.style.setProperty('--shot-height',compact.h/stage.h*100+'%')
@@ -502,6 +564,7 @@ async function open(){
    const grip=hit('Group '+(h+1)+' portafilter',gripBox.x,gripBox.y,gripBox.w,gripBox.h,()=>{
     head=h;choose('Portafilter');act({action:'serviceGroup',head:h})
    },spent&&g.basket==='mounted'?{kind:'handle',head:h}:undefined,'head/'+h)
+   grip.dataset.itemSprite='filter-tamped';grip.dataset.itemInfo=spent?'Spent puck · tap to service':'Portafilter · group '+(h+1)
    if(spent||lockHere){
     grip.classList.add('service-needed')
     grip.title=spent?'Spent puck · tap to service':'Attached · tap to lock'
@@ -512,7 +575,7 @@ async function open(){
     const label=kind==='short'?'Short':kind==='standard'?'Standard':'Empty'
     const carry=pot?{kind:'pot' as const,head:h,lane}:undefined
     const pour=()=>{if(pot)shot(h,lane);else focusHead(h)}
-    hit('Group '+(h+1)+' shot glass '+labelLane(lane),pt.x,pt.y-22,47,48,pour,carry)
+    const glass=hit('Group '+(h+1)+' shot glass '+labelLane(lane),pt.x,pt.y-22,47,48,pour,carry);if(!carry){glass.dataset.itemSprite='shot-glass';glass.dataset.itemInfo='Empty shot glass · pull a shot to fill'}
     // Six legacy group/pitcher keys retired; the physical pitchers remain the controls.
    }
   }
@@ -527,6 +590,7 @@ async function open(){
    const pt=milkTouch(texture),kind=texture==='airy'?'foam':'milk',word=texture==='airy'?'Airy':'Silky'
    const working=!!g.steamJobs[texture]
    const make=keycap('Steam '+texture+' milk',word,pt.steam.x,pt.steam.y,pt.steam.w,pt.steam.h,()=>{choose('Drinks');act({action:'steam',texture})},'milk-key '+texture)
+   make.dataset.equipmentClock='steam/'+texture;make.dataset.itemCarry=JSON.stringify({kind:'add',add:kind});make.dataset.itemLabel=word+' milk'
    make.disabled=working||!!g.pouringFrom(kind)||!g.milkTank||g.textures[texture]>=cfg.capacity.milkBatch
 
    const pourMilk=keycap('Pour '+texture+' pitcher',word+' · '+(working?'Steaming':g.textures[texture]),pt.pour.x,pt.pour.y,pt.pour.w,pt.pour.h,()=>applyIngredient(kind),'milk-label '+texture,{kind:'add',add:kind})
@@ -537,7 +601,7 @@ async function open(){
    pourMilk.disabled=working||!!g.pouringFrom(kind)||!g.textures[texture]
    const detachable=!working&&!g.pouringFrom(kind)&&g.textures[texture]>0
    const pitcher=hit(word+' milk pitcher',pt.pitcher.x,pt.pitcher.y,pt.pitcher.w,pt.pitcher.h,()=>applyIngredient(kind),detachable?{kind:'add',add:kind}:undefined)
-   pitcher.disabled=!detachable
+   pitcher.dataset.itemCarry=JSON.stringify({kind:'add',add:kind});pitcher.disabled=!detachable
   }
   const tank=hit('Refill milk tank',milkTankTouch.x,milkTankTouch.y,milkTankTouch.w,milkTankTouch.h,()=>{choose('Drinks');act({action:'refillMilk'})})
   tank.disabled=!!g.milkRefill||g.milkTank>=cfg.capacity.milkTank||!g.milkReserve
@@ -672,6 +736,12 @@ async function open(){
   music.score.set(!sound||document.hidden?'silent':paused||endShown?'menu':g.started?'service':'prep')
   music.state(sound&&!paused&&!document.hidden&&(!g.done||!!g.delivery||!endShown));music.machines(g)
   hotspots()
+  // Remove browser-native title popups only for items with a custom presentation.
+  for(const n of el('targets').querySelectorAll<HTMLElement>('[data-item-carry],[data-carry],[data-snack],[data-shot-kind],[data-item-sprite]')){
+   if(n.title&&!n.dataset.to?.startsWith('saucer/')){n.dataset.itemLabel=n.dataset.itemLabel??n.title;n.removeAttribute('title')}
+  }
+  if(g.turn||paused||drag?.active)callouts.reset()
+  else callouts.refresh()
   for(const label of el('targets').querySelectorAll<HTMLElement>('[data-clock]')){
    const [station,index]=label.dataset.clock!.split('/')
    const job=(station==='oven'?g.ovenSlots:g.pressSlots)[Number(index)]?.cook

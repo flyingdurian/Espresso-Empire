@@ -287,3 +287,27 @@ dialog{max-height:92vh;max-height:min(92dvh,calc(100dvh - env(safe-area-inset-to
 
 /* Integrated reservoir readout sits on its lower metal bezel, not over the liquid. */
 .tank-level-count{font-size:.58cqw;padding:0 .28em;border:0;background:#493429;color:#fff1c8;line-height:1.1}
+
+/* Production item presentation. Hitboxes remain transparent and keep their existing ownership. */
+#targets .hot:hover,#targets .hot:focus-visible,#targets .hot[data-on=true],#targets .hot.drop-over{outline:none!important;background-color:transparent!important;box-shadow:none!important}
+#targets .hot.item-luminous,#targets .hot:focus-visible,#targets .hot.drop-over{background:radial-gradient(ellipse at center,#ffe5a249 0%,#ffcf7032 36%,#ffbd5300 74%)!important;filter:drop-shadow(0 0 4px #ffdc79a0)}
+#world.choosing-cup [data-to^="saucer/"][data-carry]{box-shadow:none;background:radial-gradient(ellipse at 50% 75%,#ffda6444,#ffda6400 69%)}
+#ghost canvas{filter:drop-shadow(0 0 2px #ffdc7e) drop-shadow(0 0 5px #f7ae40b3) drop-shadow(0 3px 2px #27150a70)}
+.ingredient-silhouette{position:fixed;inset:auto;z-index:19;pointer-events:none;max-width:none;max-height:none}
+.ingredient-callout{position:fixed;display:flex;align-items:center;gap:9px;width:max-content;max-width:228px;padding:8px 11px;color:#462b1d;background:linear-gradient(160deg,#fff8e8,#f4dfb6);border:2px solid #a77435;border-radius:11px;box-shadow:0 0 0 1px #f7dba5 inset,0 4px 12px #24150a77;z-index:20;pointer-events:none;color-scheme:light;font-family:Georgia,serif;line-height:1.1}
+.ingredient-callout-art{flex:0 0 42px;height:48px;display:grid;place-items:center;min-width:0}
+.ingredient-callout-art canvas{position:static;width:auto;height:auto;max-width:42px;max-height:48px;object-fit:contain;filter:drop-shadow(0 2px 2px #59361e35)}
+.ingredient-callout strong{display:block;font-weight:700;font-size:clamp(12px,1.25vw,16px);overflow-wrap:anywhere}
+.ingredient-callout small{display:block;font:500 10px/1.25 system-ui,sans-serif;color:#745333;margin-top:4px;max-width:155px}
+.ingredient-callout::after{content:'';position:absolute;width:12px;height:12px;background:#f8e8c8;border:solid #a77435;border-width:0 0 2px 2px;transform:rotate(45deg);z-index:-1}
+.ingredient-callout[data-pointer=left]::after{left:-8px;top:calc(var(--pointer-offset) - 6px)}
+.ingredient-callout[data-pointer=right]::after{right:-8px;top:calc(var(--pointer-offset) - 6px);transform:rotate(225deg)}
+.ingredient-callout[data-pointer=top]::after{top:-8px;left:calc(var(--pointer-offset) - 6px);transform:rotate(135deg)}
+.ingredient-callout[data-pointer=bottom]::after{bottom:-8px;left:calc(var(--pointer-offset) - 6px);transform:rotate(-45deg)}
+/* Timer becomes the active physical key face; its target and aria-label are unchanged. */
+.machine-key.tactile[data-countdown]:not([data-countdown=""]){opacity:1!important}
+.machine-key.tactile[data-countdown]:not([data-countdown=""]) .control-face{border-radius:5px;background:#18211d;color:#d8f6a7;border:1px solid #9d8a6e;box-shadow:inset 0 0 2px #050906}
+.machine-key.tactile[data-countdown]:not([data-countdown=""]) .control-face>*{visibility:hidden}
+.machine-key.tactile[data-countdown]:not([data-countdown=""])::after{content:attr(data-countdown);position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(8px,1.48cqw,24px)/1 monospace;color:#d8f6a7;text-shadow:0 0 3px #9cd865;pointer-events:none}
+
+#targets .machine-key.item-luminous .control-face,#targets .machine-key:focus-visible .control-face{box-shadow:0 0 7px #ffcf69,inset 0 0 3px #ffdd95}

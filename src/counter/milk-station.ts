@@ -119,13 +119,13 @@ export function drawSteamLane(ctx:CanvasRenderingContext2D,art:MilkArt,texture:T
  ctx.drawImage(art.wand,-art.wand.width*.74,-art.wand.height*.03)
  ctx.restore()
  if(!present||cycle.rolling<=0)return
- const count=airy?5:4
+ const count=airy?8:6
  for(let k=0;k<count;k++){
   const life=(time*(airy?.032:.024)+k/count)%1
-  const plumeH=(18+life*(airy?48:34))*(.58+.42*cycle.rolling)
-  const width=plumeH*(airy?.42:.32)
-  ctx.save();ctx.globalAlpha=cycle.rolling*Math.sin(life*Math.PI)*(airy?.88:.58)
-  ctx.translate(x-5+Math.sin(life*3.8+k)*life*(airy?9:6),y-36-life*(airy?39:27))
+  const plumeH=(20+life*(airy?58:45))*(.58+.42*cycle.rolling)
+  const width=plumeH*(airy?.51:.38)
+  ctx.save();ctx.globalAlpha=cycle.rolling*Math.sin(life*Math.PI)*(airy?.96:.80)
+  ctx.translate(x-5+Math.sin(life*3.8+k)*life*(airy?11:8),y-36-life*(airy?38:31))
   ctx.rotate(Math.sin(time*.035+k)*.14)
   ctx.drawImage(art.vapor,-width/2,-plumeH,width,plumeH)
   if(airy&&life>.2){ctx.strokeStyle='rgba(255,247,228,.34)';ctx.lineWidth=.45;ctx.beginPath();ctx.arc(0,-plumeH*.22,.8+life*2.2,0,Math.PI*2);ctx.stroke()}
