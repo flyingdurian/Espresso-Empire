@@ -1,3 +1,4 @@
+import {snackFlying,snackPose} from './snack-motion.ts'
 import {drawActionTimers} from './action-timers.ts'
 import {modularArt,supplyOrigin,dippedFood,dipOutputSeat} from './modular-live.ts'
 import {makeModularLive} from './modular-live-art.ts'
@@ -505,6 +506,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    const food=g.foodAt(slot),seat=frontFoodSeat(slot,g.towel.length)
    if(!food||outputs.some(j=>j.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
    if(slot<g.towel.length)image('old-plate',seat.x-32,seat.y-12,64,17)
+   if(snackFlying(g,slot))return
    {const a=snackArt(food.food);prop(food.food==='aioli'?'grilled-aioli':food.food==='pesto'?'grilled-pesto':food.food,seat.x,seat.y,a?a.size[1]:seat.h,a?a.rotationDeg*Math.PI/180:0)}
   }
   for(const section of ['panini','pastries'] as const){
@@ -594,6 +596,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    const end=frontFoodSeat(job.towelSlot,g.towel.length)
    prop(job.food==='aioli'?'grilled-aioli':job.food==='pesto'?'grilled-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(Math.PI*p)*41,mix(start.h,end.h,p),Math.sin(Math.PI*p)*-.13)
   }
+  for(const job of g.snackFlights){if(job.kitchen||t>=job.end||!job.returning&&lifting?.kind==='food'&&lifting.slot===job.slot)continue;const pose=snackPose(job,t,g.towel.length);if(pose)prop(job.food,pose.x,pose.y,pose.h,pose.angle)}
   for(const d of g.deliveries){
    const palm=palms.get(d.guest);if(!palm||t>=d.end)continue
    const p=progress(t,d),seat=d.dipFlavor?dipOutputSeat(d.dipFlavor):frontFoodSeat(d.slot,g.towel.length),fromX=d.drink?cupsX[d.slot]:seat.x

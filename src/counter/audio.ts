@@ -2,16 +2,17 @@ import {GuestVoices} from './guest-performance.ts'
 import cast from '../../public/data/guest-performance.json' with {type:'json'}
 import {CafeScore} from './score.ts'
 import type {Bench} from './bench.ts'
+import {drawerNames,type DrawerName} from './modular-full.ts'
+import {machineSounds,machineSoundActive,drawerSound,type Motor} from './action-sound.ts'
 
 const files=[
  'ceramic','drawer','wash','bin','finish','beans','shot-end','milk-ready','hot-water','ice-scrape',
  'ice-clink','handle-release','puck-knock','puck-drop','dose-fill','tamp','group-lock','press-latch',
  'oven-ready','oven-door','tea-ready','pour-liquid','compactor','doorbell',
- 'rack-load','board-set','spread','press-ready','heat-warning'
+ 'rack-load','board-set','spread','press-ready','heat-warning',
+ 'syrup-slide-open','syrup-slide-close','powder-slide-open','powder-slide-close'
 ] as const
 type Cue=typeof files[number]
-const motors={'grind-loop':'grind','pump-loop':'extraction','froth-loop':'steam','press-loop':'press','oven-loop':'bake','blend-loop':'blend','tea-loop':'brew'} as const
-type Motor=keyof typeof motors
 
 export class CafeAudio{
  private ctx?:AudioContext
@@ -23,6 +24,7 @@ export class CafeAudio{
  private enabled=true
  private observed?:Bench
  private microRunning=false
+ private drawerTargets:Record<DrawerName,number>={syrup:0,powder:0}
  private guestVoices=new GuestVoices()
  private voiceClips=new Map<string,AudioBuffer>()
  private steaming={silky:false,airy:false}
@@ -51,7 +53,7 @@ export class CafeAudio{
      return r.arrayBuffer()
     }).then(bytes=>ctx.decodeAudioData(bytes)).then(clip=>this.voiceClips.set(id,clip)).catch(()=>{})
    }
-   for(const id of [...files,...Object.keys(motors)])void load(id).catch(()=>{})
+   for(const id of [...files,...machineSounds])void load(id).catch(()=>{})
   }
   if(this.ctx.state==='suspended')void this.ctx.resume().catch(()=>{})
  }
@@ -60,7 +62,7 @@ export class CafeAudio{
   if(enabled===this.enabled)return
   this.enabled=enabled
   if(!enabled){
-   this.guestVoices.silence()
+   this.guestVoices.silence();this.pending.clear()
    for(const name of this.loops.keys())this.stop(name)
   }
  }
@@ -68,11 +70,12 @@ export class CafeAudio{
  machines(g:Bench){
   const ctx=this.ctx;if(!ctx)return
   if(this.observed!==g){
-   this.microRunning=false;this.spentGroups.clear();this.observed=g;this.hotStates.clear();this.lastState.clear();this.strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
+   this.drawerTargets={syrup:0,powder:0};this.microRunning=false;this.spentGroups.clear();this.observed=g;this.hotStates.clear();this.lastState.clear();this.strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
    this.heardPours=new WeakSet();this.heardSnaps=new WeakSet();this.steaming={silky:false,airy:false}
   }
-  for(const [key,station] of Object.entries(motors)){
-   const name=key as Motor,active=station==='extraction'?g.groups.some(h=>h.extraction||h.flush):station==='blend'?!!(g.blend||g.citrus):!!g[station],loop=this.loops.get(name)
+  for(const drawer of drawerNames){const target=g.modularDrawers[drawer].target,previous=this.drawerTargets[drawer];const cue=drawerSound(drawer,previous,target);this.drawerTargets[drawer]=target;if(cue)this.cue(cue,.68)}
+  for(const name of machineSounds){
+   const active=machineSoundActive(g,name),loop=this.loops.get(name)
    if(this.lastState.get(name)&&!active){
     if(name==='pump-loop')this.cue('shot-end')
     if(name==='tea-loop')this.cue('tea-ready')
@@ -83,7 +86,7 @@ export class CafeAudio{
    if(active&&this.enabled&&!loop&&buffer){
     const source=ctx.createBufferSource(),gain=ctx.createGain();source.buffer=buffer;source.loop=true
     source.connect(gain);gain.connect(ctx.destination)
-    gain.gain.value=0;gain.gain.setTargetAtTime(name==='froth-loop'?.26:.30,ctx.currentTime,.055);source.start()
+    gain.gain.value=0;gain.gain.setTargetAtTime(name==='steam-airy-loop'?.22:name==='steam-silky-loop'?.25:name==='tea-loop'?.23:.30,ctx.currentTime,.055);source.start()
     this.loops.set(name,{source,gain})
    }
   }

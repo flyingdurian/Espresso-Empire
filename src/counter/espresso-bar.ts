@@ -5,7 +5,7 @@ import { phase } from './drink-motion.ts'
 type ImagePainter=(key:string,x:number,y:number,w:number,h:number)=>void
 export const espressoParts=['brass-group','manometer','hot-spigot','shot-glass']
 export const glassHeight=39
-const glassAspect=162/127
+export const glassAspect=208/224
 export function doseVolume(shot:Shot|null){return shot ? .97 : 0}
 
 /** The transparent beaker, coffee body and crema share a transform everywhere it is handled. */
@@ -14,18 +14,20 @@ export function shotGlass(ctx:CanvasRenderingContext2D,image:ImagePainter,x:numb
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.translate(-w/2,-h);ctx.scale(w,h)
  image('shot-glass',0,0,1,1)
  const short=shot==='short'
- const left=.108,right=.711,bottom=.925,cx=(left+right)/2,rx=(right-left)/2
+ const left=.16,right=.84,bottom=.91,cx=.5,rx=(right-left)/2
  if(amount>.004){
   const top=bottom-.75*Math.min(1,amount)
+  const rimLeft=.065,rimRight=.935
+  const fillRx=rx+(rimRight-rimLeft-2*rx)/2*Math.max(0,(bottom-top)/(bottom-.13))
   ctx.save()
-  ctx.beginPath();ctx.moveTo(left-.03,.13);ctx.lineTo(left,bottom)
+  ctx.beginPath();ctx.moveTo(rimLeft,.13);ctx.lineTo(left,bottom)
   ctx.bezierCurveTo(left+.06,bottom+.062,right-.06,bottom+.062,right,bottom)
-  ctx.lineTo(right+.008,.13);ctx.closePath();ctx.clip()
+  ctx.lineTo(rimRight,.13);ctx.closePath();ctx.clip()
   const roast=ctx.createLinearGradient(0,top,0,bottom+.075)
   roast.addColorStop(0,short?'#b46c35':'#4a2216');roast.addColorStop(.20,short?'#985126':'#29140e');roast.addColorStop(.8,short?'#753819':'#180d09');roast.addColorStop(1,short?'#a35929':'#462317')
-  ctx.fillStyle=roast;ctx.fillRect(left-.035,top,right-left+.05,1-top)
-  ctx.beginPath();ctx.ellipse(cx,top,rx+.015,.038,0,0,Math.PI*2);ctx.fillStyle=short?'#dfaa69':'#a1653e';ctx.fill()
-  ctx.beginPath();ctx.ellipse(cx+.021,top-.005,rx*.71,.021,0,0,Math.PI*2);ctx.fillStyle=short?'#c5864e':'#794328';ctx.fill()
+  ctx.fillStyle=roast;ctx.fillRect(rimLeft,top,rimRight-rimLeft,1-top)
+  ctx.beginPath();ctx.ellipse(cx,top,fillRx,.038,0,0,Math.PI*2);ctx.fillStyle=short?'#dfaa69':'#a1653e';ctx.fill()
+  ctx.beginPath();ctx.ellipse(cx+.021,top-.005,fillRx*.71,.021,0,0,Math.PI*2);ctx.fillStyle=short?'#c5864e':'#794328';ctx.fill()
   ctx.restore()
  }
  if(amount>.004){ctx.globalAlpha*=.22;image('shot-glass',0,0,1,1)}

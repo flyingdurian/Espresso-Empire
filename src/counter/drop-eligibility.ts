@@ -1,6 +1,7 @@
 import {stockKey,takeCup,type Bench} from './bench.ts'
 import {holders,type Carry} from './station-layout.ts'
 import {bayFirst,foodBay,reserveHead} from './service-pass.ts'
+import {snackKeys} from './modular-full.ts'
 import {dipFlavors} from './modular-live.ts'
 
 /** Read-only preflight. Bench.command remains authoritative, including queued pours.
@@ -9,6 +10,7 @@ export function canDrop(g:Bench,item:Carry,dest:string):boolean{
  if(g.done||g.turn)return false
  const [type,index,...extra]=dest.split('/')
  if(extra.length)return false
+ if(type==='snackRack')return item.kind==='food'&&!g.kitchen&&index!==undefined&&/^\d+$/.test(index)&&g.canReturnSnack(item.slot,snackKeys[Number(index)])
  if(type==='dipWell')return item.kind==='food'&&index!==undefined&&/^\d+$/.test(index)&&g.canDip(item.slot,dipFlavors[Number(index)])
  if(type==='foodWell')return item.kind==='bakedSlot'&&index===item.station&&canBank(g,item)
  const i=index===undefined?undefined:Number(index)

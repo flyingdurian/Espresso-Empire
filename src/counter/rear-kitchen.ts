@@ -1,3 +1,4 @@
+import {snackFlying,snackPose} from './snack-motion.ts'
 import {drawWastePress} from './waste.ts'
 import type {Bench, HotBay} from './bench.ts'
 import type {Carry} from './station-layout.ts'
@@ -96,7 +97,7 @@ export function drawRearKitchen(g:Bench,t:number,lifting:Carry|null,paint:Paint)
   image('towel',1218,545,315,82)
   const outputs=g.foodOutputs.filter(f=>f.towelSlot<g.towel.length)
   g.towel.forEach((food,slot)=>{
-    if(!food||outputs.some(f=>f.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
+    if(!food||snackFlying(g,slot)||outputs.some(f=>f.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
     const pos=rearFood[slot]
     prop(food.food==='aioli'?'grilled-aioli':food.food==='pesto'?'grilled-pesto':food.food,pos.x,pos.y,towelHeight)
   })
@@ -117,6 +118,8 @@ export function drawRearKitchen(g:Bench,t:number,lifting:Carry|null,paint:Paint)
     prop(f.food==='aioli'?'grilled-aioli':f.food==='pesto'?'grilled-pesto':f.food,mix(start.x,end.x,ease),mix(start.y,end.y,ease)-Math.sin(p*Math.PI)*85,
       mix(start.h,towelHeight,ease),-.10*Math.sin(p*Math.PI))
   }
+
+  for(const job of g.snackFlights){if(!job.kitchen||t>=job.end||!job.returning&&lifting?.kind==='food'&&lifting.slot===job.slot)continue;const pose=snackPose(job,t,g.towel.length);if(pose)prop(job.food,pose.x,pose.y,pose.h,pose.angle)}
 
   // These cut-in recesses support the movable wash rack and the lined waste bin.
   image('return-bay',26,708,379,229)

@@ -31,6 +31,7 @@ type Guest={received:Delivery|null;gotDrink:boolean;gotFood:boolean;state:'queue
 type Cycle={start:number;end:number;approachStart?:number;returnEnd?:number}
 export type HotBay='oven'|'press'
 export type HotSlot={state:'empty'|'loaded'|'cooking'|'ready'|'burnt';since:number;cook:Cycle|null;deadline:number|null;pesto:boolean;aioli?:boolean;spreadKind?:Spread;pestoAt?:number;pestoJob?:Cycle}
+export type SnackFlight=Cycle&{food:Snack;slot:number;item:Serving;returning:boolean;kitchen:boolean;fromProgress?:number}
 type KitchenOutput=Cycle&{station:HotBay;slot:number;towelSlot:number;food:Food;item:Serving}
 const emptyHotSlot=(tick:number):HotSlot=>({state:'empty',since:tick,cook:null,deadline:null,pesto:false})
 type Pour=Cycle&{slot:number;action:'transfer'|Add;head?:number;lane?:number}
@@ -41,7 +42,7 @@ export type WasteTarget={kind:'drink'|'food'|'shot';slot:number;head?:number;lan
 export type Basket='mounted'|'released'|'held'|'knocking'|'clean'|'emptyHeld'|'grinding'|'dosed'|'dosedHeld'|'atTamp'|'tamping'|'tamped'|'attached'|'locking'
 export type Group={dirty:boolean;flush:Cycle|null;pulls:number;pots:(Shot|null)[];extraction:(Cycle&{shot:Shot;lane:number})|null}
 type DirectedPour={action:'add';slot:number;add:Add;pitcher?:number}|{action:'pour';slot:number;head:number;lane:number}
-export type Input={action:'syrupFront';add:'cherry'|'orangeSyrup'}|{action:'modularDrawer';drawer:DrawerName}|{action:'dip';slot:number;flavor:DipFlavor}|{action:'dipTake'|'microwavePress'}|{action:'restockAll'}|{action:'snack';food:Snack}|{action:'attach';head:number}|{action:'moveOrange';from:number;to:number}|{action:'bankShots'}|{action:'parkShot';head:number;lane:number;pocket:number}|{action:'bankHot';station:HotBay;slot?:number;dragged?:boolean}|{action:'serviceGroup';head:number}|{action:'grinderLever'}|{action:'dropPour';pour:DirectedPour}|{action:'purge';head?:number}|{action:'steam';texture?:Texture}|{action:'refillMilk'}|{action:'beans';bag?:number}|{action:'releaseKnock'|'pick'|'knock'|'dose'|'placeTamp'|'moveToTamp'|'tamp'|'lock'}|{action:'release';head?:number}|{action:'refillIce'|'heat'}|{action:'returnCup';slot:number;cup:Cup;size:Size}|{action:'returnBrownie';slot:number}|{action:'trash';target:WasteTarget}|{action:'restock';cup:Cup;size:Size}|{action:'lid';material?:LidMaterial}|{action:'restockLid';material:LidMaterial}|{action:'drawer'|'washLoad'|'washRun'}|{action:'pull';shot:Shot;head?:number;lane?:number}|{action:'cup';cup:Cup;size?:Size;slot?:number}|{action:'add';add:Add;slot?:number;pitcher?:number}|{action:'select'|'food';slot:number}|{action:'guest';guest:number}|{action:'serve';guest:number;kind:'cup'|'food';slot:number}|{action:'pour';slot?:number;head?:number;lane?:number}|{action:'to';view:End|'Kitchen'}|{action:'load'|'sandwich'|'pesto';slot?:number;dragged?:boolean;sourceSeat?:number;spread?:Spread}|{action:HotBay;slot?:number;towelSlot?:number;dragged?:boolean}|{action:'grind'|'discard'|'compact'|'brownie'|'tea'|'blend'|'citrus'}
+export type Input={action:'syrupFront';add:'cherry'|'orangeSyrup'}|{action:'modularDrawer';drawer:DrawerName}|{action:'dip';slot:number;flavor:DipFlavor}|{action:'dipTake'|'microwavePress'}|{action:'restockAll'}|{action:'snack';food:Snack}|{action:'attach';head:number}|{action:'moveOrange';from:number;to:number}|{action:'bankShots'}|{action:'parkShot';head:number;lane:number;pocket:number}|{action:'bankHot';station:HotBay;slot?:number;dragged?:boolean}|{action:'serviceGroup';head:number}|{action:'grinderLever'}|{action:'dropPour';pour:DirectedPour}|{action:'purge';head?:number}|{action:'steam';texture?:Texture}|{action:'refillMilk'}|{action:'beans';bag?:number}|{action:'releaseKnock'|'pick'|'knock'|'dose'|'placeTamp'|'moveToTamp'|'tamp'|'lock'}|{action:'release';head?:number}|{action:'refillIce'|'heat'}|{action:'returnCup';slot:number;cup:Cup;size:Size}|{action:'returnBrownie';slot:number}|{action:'returnSnack';slot:number;food:Snack;dragged?:boolean}|{action:'trash';target:WasteTarget}|{action:'restock';cup:Cup;size:Size}|{action:'lid';material?:LidMaterial}|{action:'restockLid';material:LidMaterial}|{action:'drawer'|'washLoad'|'washRun'}|{action:'pull';shot:Shot;head?:number;lane?:number}|{action:'cup';cup:Cup;size?:Size;slot?:number}|{action:'add';add:Add;slot?:number;pitcher?:number}|{action:'select'|'food';slot:number}|{action:'guest';guest:number}|{action:'serve';guest:number;kind:'cup'|'food';slot:number}|{action:'pour';slot?:number;head?:number;lane?:number}|{action:'to';view:End|'Kitchen'}|{action:'load'|'sandwich'|'pesto';slot?:number;dragged?:boolean;sourceSeat?:number;spread?:Spread}|{action:HotBay;slot?:number;towelSlot?:number;dragged?:boolean}|{action:'grind'|'discard'|'compact'|'brownie'|'tea'|'blend'|'citrus'}
 export class Bench{
  data:Config;tuning:Tuning;tick=0;age=0;started=false;end:End='Door';kitchen=false;turn:(Cycle&{to:End|'Kitchen'})|null=null;seed:number
  groups:Group[];serviceHead=0;ice:number;iceRefill:Cycle|null=null;microwave:Cycle|null=null;microReady=false;microLoaded=false;microDoorOpen=true
@@ -60,6 +61,20 @@ export class Bench{
  hopperFill:Cycle|null=null;ovenDoor:Cycle|null=null;loading:Cycle|null=null
  readonly ovenSlots:HotSlot[];readonly pressSlots:HotSlot[]
  private outputFlights:KitchenOutput[]=[]
+ private snackMotions:SnackFlight[]=[]
+ get snackFlights(){return this.snackMotions.filter(j=>j.end>this.tick&&(j.returning||this.towel[j.slot]===j.item))}
+ canReturnSnack(slot:number,food:unknown){return !this.done&&!this.turn&&Number.isInteger(slot)&&slot>=0&&slot<this.towel.length&&typeof food==='string'&&(isDisplaySnack(food)||food==='chips')&&this.towel[slot]?.food===food&&(!this.kitchen||food==='brownie')}
+ private takeSnack(food:Snack){if(!(food==='chips'||isDisplaySnack(food))||!this.collect(food))return false;this.snackMotions.push({...this.cycle('foodFlight'),food,slot:this.foodIndex,item:this.towel[this.foodIndex]!,returning:false,kitchen:this.kitchen});return true}
+ private returnSnack(slot:number,food:Snack,dragged=false){
+  if(!this.canReturnSnack(slot,food))return 'Return the snack to its matching rack slot'
+  const item=this.towel[slot]!,incoming=this.snackFlights.find(j=>j.item===item&&!j.returning&&j.kitchen===this.kitchen)
+  const fromProgress=incoming?Math.max(0,Math.min(1,(this.tick-incoming.start)/(incoming.end-incoming.start))):1
+  this.snackMotions=this.snackFlights.filter(j=>j.item!==item);this.towel[slot]=null
+  // A tap reverses the same arc; an item already dragged to the rack seats immediately.
+  if(!dragged&&fromProgress>0)this.snackMotions.push({start:this.tick,end:this.tick+Math.max(1,Math.ceil(this.ticks(this.data.stations.foodFlight)*fromProgress)),food,slot,item,returning:true,kitchen:this.kitchen,fromProgress})
+  if(this.source==='food'&&this.foodIndex===slot)this.source='cup'
+  return this.log(this.data.foods[food].name+' returned')
+ }
  get foodOutputs(){return this.outputFlights.filter(job=>this.foodAt(job.towelSlot)===job.item)}
  get raw(){return this.ovenSlots.filter(slot=>slot.state==='loaded'||slot.state==='cooking').length}
  get warm(){return this.ovenSlots.filter(slot=>slot.state==='ready').length}
@@ -365,6 +380,7 @@ export class Bench{
   if(this.ovenDoor&&this.tick>=this.ovenDoor.end)this.ovenDoor=null
   if(this.loading&&this.tick>=this.loading.end)this.loading=null
   this.outputFlights=this.foodOutputs.filter(job=>job.end>this.tick)
+  this.snackMotions=this.snackFlights
   this.advanceHot(this.ovenSlots,this.data.ovenGrace,'oven')
   this.advanceHot(this.pressSlots,this.data.pressGrace,'press')
   if(this.citrus&&this.tick>=this.citrus.end){this.citrus=null;this.orangeDock=this.data.capacity.citrus}
@@ -399,7 +415,7 @@ export class Bench{
    this.pending.clear();this.drawer=false;moveDrawer(this,'syrup',0);moveDrawer(this,'powder',0);this.turn={...this.cycle('turn'),to:c.view};return this.log('Turn to '+c.view)
   }
   const rear=['washLoad','washRun']
-  const common=['oven','load','sandwich','press','pesto','brownie','snack','tea','blend','returnBrownie','food','compact','discard','trash','drawer','restock']
+  const common=['oven','load','sandwich','press','pesto','brownie','snack','tea','blend','returnBrownie','returnSnack','food','compact','discard','trash','drawer','restock']
   if(!common.includes(c.action)&&rear.includes(c.action)!==this.kitchen)return this.kitchen?'Return to the counter':'Use the Kitchen'
   switch(c.action){
    case 'moveOrange':return this.moveOrange(c.from,c.to)
@@ -476,8 +492,9 @@ export class Bench{
    case 'returnCup':return this.returnCup(c.slot,c.cup,c.size)
    case 'returnBrownie':{
     const f=this.towel[c.slot];if(!f||f.food!=='brownie')return 'Only a brownie goes back into this bin'
-    this.towel[c.slot]=null;return this.log('Brownie returned')
+    return this.returnSnack(c.slot,'brownie')
    }
+   case 'returnSnack':return this.returnSnack(c.slot,c.food,c.dragged)
    case 'beans':{
     if(this.hopperFill||this.grind||this.beans)return 'Use the beans already in the hopper'
     if(!this.bags)return 'Bean cupboard empty'
@@ -554,8 +571,8 @@ export class Bench{
    case 'sandwich':return this.loadHot('press',c.slot,c.dragged,c.sourceSeat)
    case 'oven':
    case 'press':return this.operateHot(c.action,c.slot,c.towelSlot,c.dragged)
-   case 'brownie':if(!this.collect('brownie'))return 'Both towel spaces are occupied';break
-   case 'snack':if(!(c.food==='chips'||isDisplaySnack(c.food))||!this.collect(c.food))return 'Both towel spaces are occupied';break
+   case 'brownie':if(!this.takeSnack('brownie'))return 'Both towel spaces are occupied';break
+   case 'snack':if(!this.takeSnack(c.food))return 'Both towel spaces are occupied';break
    case 'pesto':{
     const i=c.slot??this.pressSlots.findIndex(slot=>slot.state==='loaded'&&!slot.pesto&&!slot.aioli&&!slot.pestoJob)
     const slot=this.pressSlots[i]

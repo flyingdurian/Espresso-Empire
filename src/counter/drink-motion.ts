@@ -15,7 +15,7 @@ const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 
 export function tool(action:Exclude<PourAction,'water'>,head:number,lane:number){
  const registered=modularTool(action);if(registered)return registered
- if(action==='transfer')return {home:brewPoint(head,lane),key:'shot-glass',h:39*(head===reserveHead?shotReserveScale:1),lip:[-.47,-.90],tilt:-.83,color:'#814222'}
+ if(action==='transfer')return {home:brewPoint(head,lane),key:'shot-glass',h:39*(head===reserveHead?shotReserveScale:1),lip:[-.44,-.92],tilt:-.83,color:'#814222'}
  if(action==='ice')return {home:iceScoopHome,key:'empire_ice_scoop',h:iceScoopHome.h,lip:[-.27,-.12],tilt:-.65,color:''}
  if(action==='orange')return {home:juiceSeat(lane),key:'orange-carafe',h:juiceSeat(lane).h,lip:[-.43,-.88],tilt:-.94,color:'#ec9a32'}
  if(action==='tea'||action==='cold')return {home:frontGalley.carafes[action],key:action==='tea'?'tea-carafe':'blend-carafe',h:frontGalley.carafes[action].h,lip:[-.43,-.88],tilt:-.94,color:action==='tea'?'#ac591c':'#c7a382'}
