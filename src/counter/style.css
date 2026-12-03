@@ -248,3 +248,42 @@ dialog{max-height:92vh;max-height:min(92dvh,calc(100dvh - env(safe-area-inset-to
 #world .ticket small{font-size:.84em}
 #world .ticket .modular-tip{background:#f0e4bd;border-radius:3px;padding:1px 2px;white-space:nowrap}
 #world .ticket i{height:3px;margin-top:2px}
+
+/* Annotated live HUD: preserve safe-area, viewport-fit and recipe-rail geometry. */
+#app{position:relative;grid-template-rows:minmax(0,1fr) auto}
+#app>header{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left);height:0;min-height:0;display:block;padding:0;border:0;background:none;z-index:8;pointer-events:none}
+#app>header .wordmark{display:none}
+#app>header .head-actions{position:absolute;right:6px;top:5px;gap:3px;pointer-events:auto;padding:2px;border-radius:8px;background:#32201bd9}
+#app>header .head-actions button{min-height:28px;padding:2px 6px;font-size:clamp(10px,1vw,13px);border-radius:6px}
+#app>header #area-switch{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:block;width:clamp(115px,15vw,185px);padding:2px 9px;border:1px solid #b89967;background:#33241ed9;pointer-events:auto;touch-action:none}
+#app>header #area-switch::before{display:none}
+#review-navigation{display:grid;gap:0;line-height:1;color:#fff2d1}#review-slider{width:100%;height:15px;margin:0;accent-color:#edcf96;touch-action:none}.review-stops{display:flex;justify-content:space-between;font:650 9px system-ui;pointer-events:none}
+#app[data-rail=open]>header #area-switch{left:39%}
+#surface{touch-action:none}
+#world .ticket{max-width:8.2%;min-width:0;width:8.2%;padding:2px 3px 3px;font-size:clamp(7px,1.03cqw,13px);line-height:1.05;z-index:3}
+#world .ticket::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff6e4;pointer-events:none}
+#world .ticket .ticket-icons img{height:clamp(11px,2.05cqw,29px);max-width:45%}
+#world .ticket strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#world .ticket .order-number{font-size:9px;min-width:12px;height:12px;line-height:10px;top:-3px;left:-3px}
+#world .ticket .modular-tip{font-size:.76em}
+@media(max-width:650px){#app>header .head-actions{right:3px}#app>header .head-actions button{padding:2px 4px;font-size:9px;min-height:25px}#app>header #area-switch{left:39%;width:108px}#app[data-rail=open]>header #area-switch{left:34%}}
+@media(orientation:portrait){#app>header #area-switch,#app[data-rail=open]>header #area-switch{left:24%}}
+
+/* HUD floats above the full stage, never taking canvas height. */
+#app{grid-template-rows:minmax(0,1fr)}
+#app>footer{position:absolute;inset:auto 0 0;min-height:20px;height:auto;padding:2px 12px;background:#33241ed9;pointer-events:none;z-index:8;font-size:11px}
+#world .ticket{transform:translate(-50%,-100%)}
+#world .ticket.eligible.drop-over{transform:translate(-50%,-100%) scale(1.04)}
+
+/* In compact landscape, keep the navigation out of the order-card lane. */
+@media(max-height:550px) and (orientation:landscape){#app>header #area-switch,#app[data-rail=open]>header #area-switch{left:17%;width:clamp(104px,15vw,145px)}}
+#world .ticket strong{-webkit-line-clamp:4}
+
+/* Refined cast: leave the full card lane clear; the existing slider and buttons retain ownership. */
+@media(orientation:landscape){#app>header #area-switch,#app[data-rail=open]>header #area-switch{left:17%}}
+#world .ticket{font-size:clamp(6.5px,.91cqw,12px);width:8%;max-width:8%}
+#world .ticket .ticket-icons img{height:clamp(10px,1.8cqw,26px)}
+#world .snack-target{min-width:0;min-height:0;z-index:1}
+
+/* Integrated reservoir readout sits on its lower metal bezel, not over the liquid. */
+.tank-level-count{font-size:.58cqw;padding:0 .28em;border:0;background:#493429;color:#fff1c8;line-height:1.1}

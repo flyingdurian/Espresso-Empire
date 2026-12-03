@@ -37,7 +37,7 @@ test('water has separate approach and return, and neither cold milk nor syrup sh
  g.command({action:'add',add:'coldmilk',slot:0});assert.ok(g.pouringAt(0));assert.ok(!actionTimers(g).some(x=>x.id==='pour/0'))
 })
 test('ice opening shrinks symmetrically without moving its center or changing capacity',()=>{
- assert.equal(iceWidthScale,.725);assert.equal(iceRim.w,iceOriginalRim.w*.725);assert.equal(iceRim.x+iceRim.w/2,iceOriginalRim.x+iceOriginalRim.w/2);assert.equal(game().data.capacity.ice,6)
+ assert.equal(iceWidthScale,.725*.78);assert.equal(iceRim.w,iceOriginalRim.w*.725*.78);assert.equal(iceRim.h,78);assert.equal(iceRim.x+iceRim.w/2,iceOriginalRim.x+iceOriginalRim.w/2);assert.equal(game().data.capacity.ice,6)
 })
 test('only successful lid application creates a snap cycle for the actual vessel',()=>{
  const g=game();g.command({action:'cup',cup:'paper',size:'Small',slot:0})

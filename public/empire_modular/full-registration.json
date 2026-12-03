@@ -111,6 +111,16 @@
           "iconId": "pistachio",
           "iconWebp": "empire_syrup_icon_pistachio.webp",
           "iconVector": "empire_syrup_icon_pistachio.svg"
+        },
+        "amarena": {
+          "syrupId": "amarena",
+          "label": "Amarena cherry",
+          "liquidColor": "#9d243b",
+          "opacity": 0.98,
+          "saturation": 1.0,
+          "iconId": "amarena",
+          "iconWebp": "empire_syrup_icon_amarena.webp",
+          "iconVector": null
         }
       },
       "slots": {
@@ -479,7 +489,8 @@
         "vanilla": "empire_syrup_icon_vanilla.webp",
         "caramel": "empire_syrup_icon_caramel.webp",
         "hazelnut": "empire_syrup_icon_hazelnut.webp",
-        "pistachio": "empire_syrup_icon_pistachio.webp"
+        "pistachio": "empire_syrup_icon_pistachio.webp",
+        "amarena": "empire_syrup_icon_amarena.webp"
       },
       "interaction": "exact visible target ownership; empty slots have no syrup target; lift suppresses source slot; return restores it; rear hidden closed; single primary pointer; tooltip noninteractive",
       "transitionMs": 320,
@@ -892,9 +903,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1465.521,
+          "x": 1467.021,
           "y": 155.181,
-          "w": 53,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -926,9 +937,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1521.818,
+          "x": 1523.318,
           "y": 141.047,
-          "w": 53,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -960,9 +971,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1584.606,
-          "y": 125.284,
-          "w": 53,
+          "x": 1586.106,
+          "y": 125.28399999999999,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -994,9 +1005,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1465.521,
+          "x": 1467.021,
           "y": 201.477,
-          "w": 53,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -1028,9 +1039,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1521.818,
+          "x": 1523.318,
           "y": 189.867,
-          "w": 53,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -1062,9 +1073,9 @@
         ],
         "rotationDeg": -12,
         "hitbox": {
-          "x": 1584.606,
+          "x": 1586.106,
           "y": 176.917,
-          "w": 53,
+          "w": 50,
           "h": 43
         },
         "capacity": 2,
@@ -1087,8 +1098,8 @@
       1672,
       941
     ],
-    "geometry": "original 3x2 footprint, horizontal shelf-only sprites; each row has own painted raised rail",
-    "gameplay": false,
+    "geometry": "Six exclusive painted snack targets; row rails render in canvas only; legacy fridge target does not overlap.",
+    "gameplay": true,
     "rowRails": [
       "empire_snack_row_0_rail.webp",
       "empire_snack_row_1_rail.webp"
@@ -1221,7 +1232,7 @@
         "seated items",
         "lip"
       ],
-      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
+      "artSource": "Registered eight-pocket clean brass enclosure with recessed individual round cups and a continuous chamfered rim; unchanged capacity and seats.",
       "productionGameplay": false
     },
     "sandwich": {
@@ -1311,42 +1322,6 @@
       "lip": "empire_lock_caddy_sauce_lip.webp",
       "rect": [
         548,
-        425,
-        188,
-        41
-      ],
-      "anchors": [
-        [
-          579.96,
-          450.29
-        ],
-        [
-          621.32,
-          450.29
-        ],
-        [
-          662.68,
-          450.29
-        ],
-        [
-          704.04,
-          450.29
-        ]
-      ],
-      "itemH": 55,
-      "category": "sauce",
-      "ids": [
-        "caramel",
-        "strawberry",
-        "white_chocolate_mocha",
-        "honey"
-      ]
-    },
-    "spread": {
-      "asset": "empire_lock_caddy_spread.webp",
-      "lip": "empire_lock_caddy_spread_lip.webp",
-      "rect": [
-        548,
         494,
         188,
         41
@@ -1369,13 +1344,39 @@
           519.29
         ]
       ],
-      "itemH": 53,
+      "itemH": 55,
+      "category": "sauce",
+      "ids": [
+        "caramel",
+        "strawberry",
+        "white_chocolate_mocha",
+        "honey"
+      ]
+    },
+    "spread": {
+      "asset": "empire_lock_caddy_powder2.webp",
+      "lip": "empire_lock_caddy_powder2_lip.webp",
+      "rect": [
+        1009,
+        506,
+        83,
+        29
+      ],
+      "anchors": [
+        [
+          1030,
+          526
+        ],
+        [
+          1071,
+          526
+        ]
+      ],
+      "itemH": 48,
       "category": "spread",
       "ids": [
         "pesto",
-        "aioli",
-        null,
-        null
+        "aioli"
       ]
     }
   },
@@ -1562,6 +1563,9 @@
     "empire_syrup_slide_lip_13.webp": "285ab08ceb4f5f5096c6b04066e2c10b14ea599981f7c8b002d6d6278fd57029",
     "empire_syrup_slide_lip_14.webp": "c78c5cca568cdb50361c768ad63a30d58781ca7e0e5a4ce85fa722da3c4592e5",
     "empire_syrup_slide_lip_15.webp": "7748de52937b35891ef10e9c3e1379f6145f6ce9e4ccba96ab5946d2434903bd",
-    "empire_syrup_slide_lip_16.webp": "1c04eeec7a33238ec634269dd31b8f911cdd7edbaa267182e3b53f06fdd7f651"
+    "empire_syrup_slide_lip_16.webp": "1c04eeec7a33238ec634269dd31b8f911cdd7edbaa267182e3b53f06fdd7f651",
+    "empire_syrup_icon_amarena.webp": "ac5e3fbc07533075dd5c776ab1fc5f28a641cb125de4cd072f1ee75b11677a6d",
+    "empire_lock_caddy_powder2.webp": "20b4b16a000e27ff760bebe426bd60b11f292b33bada70ebdd954616d3f4a631",
+    "empire_lock_caddy_powder2_lip.webp": "b9b16962c3ab82f03c01ea1295fcd897e96bcb0303564cc0cd5ea3c76265622a"
   }
 }

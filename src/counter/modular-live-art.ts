@@ -1,6 +1,8 @@
 import type {Bench} from './bench.ts'
 import type {Carry} from './station-layout.ts'
-import {modularArt,supplyRow,supplyMask,dippedFood,type DipFlavor} from './modular-live.ts'
+import {modularArt,pantryRow,supplyMask,dippedFood,dipPose,dipPastryLength,dipPolygon,type DipFlavor} from './modular-live.ts'
+
+import {frontFoodSeat} from './service-pass.ts'
 
 type Paint=(key:string,x:number,y:number,w:number,h:number)=>void
 type Prop=(key:string,x:number,y:number,h:number,angle?:number,alpha?:number)=>void
@@ -13,13 +15,13 @@ export function makeModularLive(ctx:()=>CanvasRenderingContext2D,image:Paint,pro
  let hover=false
  const covers=new WeakMap<Bench,{from:number;target:number;at:number}>()
  function center(g:Bench,held:Carry|null,preview:Preview){
-  const c=modularArt.center,b=rect(c.rect),pen=ctx()
+  const c=modularArt.pantry,b=rect(c.rect),pen=ctx()
   // Guard is outside tuner transforms: no part of this layer may touch bay four.
   pen.save();pen.beginPath();pen.rect(...b);pen.clip()
   try{
    layer('kitchen/divider',...b,()=>image(c.states.empty,...b))
    for(const kind of ['panino','raw'] as const){
-    const row=supplyRow(kind),id='kitchen/'+row.id
+    const row=pantryRow(kind),id='kitchen/'+row.id
     let mask=supplyMask(g,kind,held)
     if(preview?.selected===id||preview?.selected==='kitchen/divider')mask=preview.state==='empty'?0:preview.state==='working'?3:preview.state==='full'?15:mask
     const key=(row.states as Record<string,string>)[String(mask)]
@@ -27,7 +29,7 @@ export function makeModularLive(ctx:()=>CanvasRenderingContext2D,image:Paint,pro
    }
   }finally{pen.restore()}
  }
- function dip(g:Bench,t:number,preview:Preview){
+ function dip(g:Bench,t:number,preview:Preview,held:Carry|null=null){
   const d=modularArt.dip,b=rect(d.rect),[x,y,w,h]=b,[nw,nh]=d.nativeSize,sx=w/nw,sy=h/nh,pen=ctx()
   const empty=preview?.selected==='dip/station'&&preview.state==='empty'
   const target=empty?0:Number(hover||!!g.dipJob||preview?.selected==='dip/station'&&preview.state==='working')
@@ -40,13 +42,25 @@ export function makeModularLive(ctx:()=>CanvasRenderingContext2D,image:Paint,pro
   if(current<1){pen.save();try{path(pen,d.coverClipNative.map(([u,v])=>[x+u*sx,y+v*sy]));pen.clip();pen.globalAlpha=Math.min(1,(1-current)*5);layer('dip/glass',...b,()=>image(d.cover,x+d.slideVectorNative[0]*sx*current,y+d.slideVectorNative[1]*sy*current,w,h))}finally{pen.restore()}}
   if(current>.78){pen.save();try{pen.globalAlpha=Math.min(1,(current-.78)/.22);layer('dip/glass-parked',...b,()=>image(d.coverParked,...b))}finally{pen.restore()}}
   const job=g.dipJob
-  if(job&&!empty&&t>=job.start){const i=d.flavors.findIndex(f=>f.id===job.flavor),[u,v]=d.wellCenters[i],p=Math.max(0,Math.min(1,(t-job.start)/Math.max(1,job.end-job.start))),cx=x+u*sx,cy=y+v*sy-20+22*(t>=job.end?.30:Math.sin(Math.PI*p))
-   // The original baked item is held by the station until the single result is collected.
-   const key=p<.5?'baked':dippedFood(job.flavor)
-   layer('dip/pastry',cx-33,cy-42,66,42,()=>prop(key,cx,cy,42,-.39))
-   layer('dip/front-lip',...b,()=>image(d.lip,...b))
+  if(job&&!empty&&t>=job.start&&!(g.dipReady&&held?.kind==='food'&&held.slot===g.dipPickupSlot)){
+   const i=d.flavors.findIndex(f=>f.id===job.flavor),p=Math.max(0,Math.min(1,(t-job.start)/Math.max(1,job.end-job.start)))
+   const pose=dipPose(job.flavor,p,frontFoodSeat(job.sourceSlot??0,g.towel.length)),key=pose.dipped?dippedFood(job.flavor):'baked'
+   pen.save();try{
+    if(pose.clip){pen.beginPath();pen.rect(0,0,1672,pose.surface);pen.clip()}
+    layer('dip/pastry',pose.x-dipPastryLength/2,pose.y-pose.foodH/2,dipPastryLength,pose.foodH,()=>{pen.save();pen.translate(pose.x,pose.y);pen.rotate(pose.angle);image(key,-dipPastryLength/2,-pose.foodH/2,dipPastryLength,pose.foodH);pen.restore()})
+   }finally{pen.restore()}
+   if(pose.clip)layer('dip/front-lip',...b,()=>image(d.lip,...b))
+   if(pose.splash>.005){
+    const c=d.flavors[i].color,amount=pose.splash
+    pen.save();pen.globalAlpha=amount*.82;pen.fillStyle=c;pen.strokeStyle=c;pen.lineWidth=1.3
+    // Ripples stay on the selected well; small droplets rise just above its surface.
+    pen.save();path(pen,dipPolygon(i));pen.clip();pen.beginPath();pen.ellipse(pose.x,pose.surface,7+12*amount,2+2*amount,0,0,Math.PI*2);pen.stroke();pen.restore()
+    for(let n=0;n<5;n++){const u=n-2;pen.beginPath();pen.ellipse(pose.x+u*(4+5*amount),pose.surface-2-(9-Math.abs(u)*1.6)*amount,1.2+.3*(n%2),2.1,.25*u,0,Math.PI*2);pen.fill()}
+    pen.restore()
+   }
   }
  }
+
  function micro(g:Bench,t:number){
   const m=modularArt.microwave,b=rect(m.rect),pen=ctx()
   const state=g.microwave?'heating':g.microReady&&!g.microDoorOpen?'done':'open'

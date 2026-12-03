@@ -73,8 +73,8 @@ export function makeHotAppliance(paint:Painter){
    ctx.shadowColor='#26180bbd';ctx.shadowBlur=1;ctx.shadowOffsetY=1
    if(slot.state==='burnt')paint.prop(oven?'charred-cornetto':'charred-panino',p.x,p.y,p.h)
    else{
-    if(done<1)paint.prop(!oven&&slot.pesto?'panino-pesto':incoming,p.x,p.y,p.h,0,1-done)
-    if(done>0)paint.prop(oven?'baked':slot.pesto?'grilled-pesto':'grilled',p.x,p.y,p.h,0,done)
+    if(done<1)paint.prop(!oven&&slot.aioli?'panino-aioli':!oven&&slot.pesto?'panino-pesto':incoming,p.x,p.y,p.h,0,1-done)
+    if(done>0)paint.prop(oven?'baked':slot.aioli?'grilled-aioli':slot.pesto?'grilled-pesto':'grilled',p.x,p.y,p.h,0,done)
    }
    ctx.restore()
    if(slot.state!=='cooking'&&slot.state!=='ready'&&slot.state!=='burnt')return
@@ -127,18 +127,18 @@ export function makeHotAppliance(paint:Painter){
     }
     ctx.restore()
     if(slot.cook)heat(p.x,p.y,laneWidth*.4,h*.018,.48)
-    if(slot.pesto||slot.pestoJob){
+    if(slot.pesto||slot.aioli||slot.pestoJob){
      // The garnish remains legible even behind the closed iron.
      const badgeH=Math.max(13,Math.min(23,h*.075)),badgeW=badgeH*2.55
      ctx.save();ctx.translate(p.x,y+h*.833)
      ctx.fillStyle='#253824';ctx.strokeStyle='#c4cd87';ctx.lineWidth=1
      ctx.beginPath();ctx.roundRect(-badgeW/2,-badgeH/2,badgeW,badgeH,3);ctx.fill();ctx.stroke()
      ctx.fillStyle='#f4ecc7';ctx.textAlign='center';ctx.textBaseline='middle'
-     ctx.font='600 '+Math.round(badgeH*.72)+'px system-ui';ctx.fillText(slot.pestoJob?'Spread':'Pesto',0,0)
+     ctx.font='600 '+Math.round(badgeH*.72)+'px system-ui';ctx.fillText(slot.pestoJob?'Spread':slot.aioli?'Aioli':'Pesto',0,0)
      ctx.restore()
      const age=(t-(slot.pestoAt??-1000))*g.data.tickMs/1000*.72/g.data.stations.pesto
      if(age>=0&&age<.72){
-      const front=g.view!=='Kitchen',origin=front?frontGalley.pesto:rear.pesto
+      const front=g.view!=='Kitchen',origin=front?(slot.spreadKind==='aioli'?frontGalley.aioli:frontGalley.pesto):rear.pesto
       const move=smooth(age/.29)*(1-smooth((age-.52)/.20))
       const swipe=Math.sin(Math.PI*2*clamp((age-.29)/.23))
       const xx=origin.x+(p.x-origin.x)*move+swipe*p.h*.31
@@ -146,7 +146,7 @@ export function makeHotAppliance(paint:Painter){
       const jar=paint.textures.get('pesto')!
       ctx.save();ctx.translate(xx,yy);ctx.rotate(swipe*.18)
       // Isolate the wooden handle from the existing illustrated jar.
-      ctx.strokeStyle='#69853b';ctx.lineWidth=p.h*.17;ctx.lineCap='round';ctx.beginPath()
+      ctx.strokeStyle=slot.spreadKind==='aioli'?'#e8d4a3':'#69853b';ctx.lineWidth=p.h*.17;ctx.lineCap='round';ctx.beginPath()
       ctx.moveTo(-p.h*.06,0);ctx.lineTo(p.h*.09,-p.h*.05);ctx.stroke()
       ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(p.h*.14,0);ctx.lineTo(p.h*.67,-p.h*.69);ctx.lineTo(p.h*.61,-p.h*.77);ctx.lineTo(p.h*.52,-p.h*.75);ctx.closePath();ctx.clip()
       ctx.drawImage(jar,jar.width*.60,0,jar.width*.40,jar.height*.37,0,-p.h*.77,p.h*.67,p.h*.78)

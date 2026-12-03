@@ -11,7 +11,7 @@ export type LayerRect={x:number;y:number;w:number;h:number}
 export const identity:LayerTransform={x:0,y:0,scaleX:1,scaleY:1,rotation:0}
 export const layerIds=[
  'espresso','grinder','steam','fridge','microwave','bean-fill','brew-plinth','tea-brewer','blender','china-rack','takeaway-rack','syrup-shelf','syrup-rack','supply-boxes',
- ...beanBags.map(b=>b.key),...syrupKeys.map(k=>'syrup/'+k),...['strawberryDrizzle','caramelDrizzle','cinnamonDust','cocoaDust'].map(k=>'topping/'+k),'milk/silky','milk/airy','citrus','mini-rack','cold-milk','ice','front/oven','front/press','rear/oven','rear/press',
+ ...beanBags.map(b=>b.key),...syrupKeys.map(k=>'syrup/'+k),...['strawberryDrizzle','caramelDrizzle','cinnamonDust','cocoaDust','whiteChocolateDrizzle','honeyDrizzle'].map(k=>'topping/'+k),'milk/silky','milk/airy','milk-tank','citrus','mini-rack','cold-milk','ice','front/oven','front/press','rear/oven','rear/press',
  ...Array.from({length:3},(_,i)=>'filter/'+i),'loose-filter',...stackSpecs.map(s=>s.id),'shot-reserve','panini-reserve','pastry-reserve','juice-reserve','kitchen/divider','kitchen/panino','kitchen/cornetto','dip/station','dip/glass','dip/glass-parked','dip/front-lip','dip/pastry'
 ] as const
 const known=new Set<string>(layerIds)
@@ -20,7 +20,7 @@ export function previewStates(layer:string):PreviewState[]{
  if(layer.startsWith('kitchen/')||layer==='dip/station')return ['current','empty','full','working']
  if(layer.startsWith('syrup/'))return ['current','working']
  if(layer==='fridge'||layer==='microwave')return ['current','empty','ready']
- if(stackSpec(layer)||beanBags.some(b=>b.key===layer)||['ice','cold-milk','mini-rack','supply-boxes','shot-reserve','panini-reserve','pastry-reserve','juice-reserve'].includes(layer))return ['current','empty','full','working']
+ if(stackSpec(layer)||beanBags.some(b=>b.key===layer)||['ice','cold-milk','milk-tank','mini-rack','supply-boxes','shot-reserve','panini-reserve','pastry-reserve','juice-reserve'].includes(layer))return ['current','empty','full','working']
  if(layer.startsWith('milk/')||layer.endsWith('/oven')||layer.endsWith('/press')||['citrus','tea-brewer','blender','loose-filter'].includes(layer))return ['current','empty','full','working','ready']
  return ['current']
 }
@@ -57,6 +57,7 @@ export function previewBench(game:Bench,layer:string,state:PreviewState):Bench{
  const filled=state==='full'||state==='ready',working=state==='working'
  const cycle=(seconds:number)=>({start:g.tick-Math.round(g.ticks(seconds)*.5),end:g.tick+Math.ceil(g.ticks(seconds)*.5)})
  if(layer==='ice')g.ice=state==='empty'?0:working?Math.floor(g.data.capacity.ice/2):g.data.capacity.ice
+ if(layer==='milk-tank'){g.milkTank=state==='empty'?0:working?Math.floor(g.data.capacity.milkTank/2):g.data.capacity.milkTank;g.milkRefill=null;g.steamJobs.silky=null;g.steamJobs.airy=null}
  if(layer==='cold-milk')g.milkReserve=state==='empty'?0:working?g.data.capacity.carton:g.data.capacity.carton*g.data.capacity.milkCartons
  if(layer==='fridge')g.fridgeDoor=state==='ready'?cycle(g.data.stations.fridgeDoor):null
  if(layer==='microwave'){g.microReady=state==='ready';g.microDoorOpen=!g.microReady;g.microLoaded=g.microReady}
@@ -69,7 +70,7 @@ export function previewBench(game:Bench,layer:string,state:PreviewState):Bench{
  const bag=beanBags.findIndex(b=>b.key===layer);if(bag>=0)g.bagCounts[bag]=state==='empty'?0:2
  if(layer.endsWith('/oven')||layer.endsWith('/press')){
   const oven=layer.endsWith('/oven');g.foodFlights=[]
-  for(const slot of oven?g.ovenSlots:g.pressSlots){slot.state=state==='empty'?'empty':working?'cooking':state==='ready'?'ready':'loaded';slot.cook=working?cycle(g.data.stations[oven?'oven':'press']):null;slot.deadline=null;slot.pesto=false}
+  for(const slot of oven?g.ovenSlots:g.pressSlots){slot.state=state==='empty'?'empty':working?'cooking':state==='ready'?'ready':'loaded';slot.cook=working?cycle(g.data.stations[oven?'oven':'press']):null;slot.deadline=null;slot.pesto=false;slot.aioli=false;slot.spreadKind=undefined;slot.pestoJob=undefined}
  }
  if(layer==='loose-filter'){g.basket=state==='empty'?'clean':working?'dosed':'attached';g.assistedService=false;g.basketCycle=null}
  if(layer==='juice-reserve'){g.orangeDock=null;g.orangeReserve.splice(0,4,0,null,null,state==='empty'?null:state==='working'?1:g.data.capacity.citrus)}

@@ -5,13 +5,13 @@ export type Slide={to:Area;fraction:number}
 const areas:Area[]=['Door','Window','Kitchen']
 
 /** A drag belongs to either the item or the counter for the lifetime of its pointer. */
-export function counterTravel(surface:HTMLElement, current:()=>Area, blocked:()=>boolean, go:(to:Area)=>void){
+export function counterTravel(surface:HTMLElement, current:()=>Area, blocked:()=>boolean, go:(to:Area)=>void,acceptPointer:(e:PointerEvent)=>boolean=()=>true){
  let hand:{id:number;x:number;y:number;start:number;active:boolean}|null=null
  let slide:Slide|null=null,settling:{start:number;from:number;to:Area}|null=null
  let committed:Slide|null=null,suppressUntil=0
  function clear(){hand=null;slide=null;settling=null;committed=null;surface.classList.remove('travelling')}
  surface.addEventListener('pointerdown',e=>{
-  if(hand||!e.isPrimary||e.button!==0||blocked()||!neutralTravelOrigin(e.target as Element|null))return
+  if(!acceptPointer(e)||hand||!e.isPrimary||e.button!==0||blocked()||!neutralTravelOrigin(e.target as Element|null))return
   clear();hand={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,active:false}
  })
  surface.addEventListener('pointermove',e=>{

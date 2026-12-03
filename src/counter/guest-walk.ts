@@ -14,13 +14,22 @@ export const leavingCounter=(state:Guest['state'])=>state==='leaving'||state==='
 
 /** Ground-plane blocking. Advancing from the queue starts exactly where the guest was standing.
  * The outbound path crosses the near aisle and carries the actor entirely behind the side jamb. */
-export function guestWalk(o:{spot:number;look:string;frontLine?:boolean;queueDepth?:number}, guest:Pick<Guest,'state'|'fromLine'>, age:number, entrance:number,departure:number,stride:number){
+type AgeGroup='adult'|'teen'|'child'
+// Fixed physical archetypes, independent of order index, personality, or visit number.
+export const castProfiles:Readonly<Record<string,{age:AgeGroup;height:number}>>={a:{age:'teen',height:226},b:{age:'adult',height:282},c:{age:'adult',height:270},d:{age:'adult',height:284},e:{age:'adult',height:288},f:{age:'adult',height:280}}
+const frontGround=446,vanishing={x:817,y:230}
+export function frontLineBody(age?:AgeGroup,look?:string){const profile=castProfiles[look??''];const group=age??profile?.age??'adult';const h=profile&&profile.age===group?profile.height:group==='child'?164:group==='teen'?226:282;return {y:frontGround,h}}
+// All world marks share the same vanishing point and uniform depth scale.
+export function perspectiveMark(x:number,h:number,scale:number):Mark{return {x:vanishing.x+(x-vanishing.x)*scale,y:vanishing.y+(frontGround-vanishing.y)*scale,h:h*scale}}
+export function orderCardAnchor(age?:AgeGroup,look?:string){const b=frontLineBody(age,look);return b.y-b.h-13}
+export function guestWalk(o:{spot:number;look:string;frontLine?:boolean;queueDepth?:number;ageGroup?:'adult'|'teen'|'child'}, guest:Pick<Guest,'state'|'fromLine'>, age:number, entrance:number,departure:number,stride:number){
  const left=o.frontLine?o.spot<2:o.spot===0,frontFacing=o.look==='e'||o.look==='f'
- const counter:Mark=o.frontLine?{x:lineX[o.spot]??lineX[0],y:441,h:285}:{x:serveX[o.spot],y:643,h:413}
+ const body=frontLineBody(o.ageGroup,o.look)
+ const counter:Mark=o.frontLine?{x:lineX[o.spot]??lineX[0],...body}:{x:serveX[o.spot],y:643,h:413}
  const depth=Math.min(3,o.queueDepth??0)
- const line:Mark=o.frontLine?{x:counter.x+(left?24:-24),y:345-depth*16,h:190-depth*24}:{x:left?810:923,y:504,h:246}
- const doorway:Mark=o.frontLine?{x:counter.x+(left?-45:45),y:300,h:125}:{x:frontFacing?counter.x+(left?-29:29):left?469:1165,y:445,h:168}
- const out:Mark=o.frontLine?{x:left?414:1232,y:420,h:255}:{x:left?414:1232,y:614,h:358}
+ const line:Mark=o.frontLine?perspectiveMark(counter.x+(left?24:-24),body.h,Math.max(.32,.68-depth*.09)):{x:left?810:923,y:504,h:246}
+ const doorway:Mark=o.frontLine?perspectiveMark(counter.x+(left?-45:45),body.h,.29):{x:frontFacing?counter.x+(left?-29:29):left?469:1165,y:445,h:168}
+ const out:Mark=o.frontLine?{x:left?414:1232,y:frontGround,h:body.h}:{x:left?414:1232,y:614,h:358}
  const departing=leavingCounter(guest.state),inLine=guest.state==='line'||guest.state==='joining'
  const start=departing?counter:walkState(guest.state)?guest.fromLine?line:doorway:inLine?line:counter
  const end=departing?out:inLine?line:counter

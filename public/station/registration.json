@@ -64,7 +64,7 @@
       "y": 251,
       "w": 115,
       "h": 145,
-      "file": "lattiera-ivory.webp"
+      "file": "milk-steamer-dual-body.webp"
     },
     "steam-tray": {
       "file": "steam-tray.webp",
@@ -241,5 +241,42 @@
       "h": 113,
       "file": "fridge-door-3.webp"
     }
+  },
+  "milkTank": {
+    "frame": "milk-tank-frame.webp",
+    "liquid": "milk-tank-liquid.webp",
+    "glass": "milk-tank-glass.webp",
+    "rect": [
+      1136,
+      215,
+      104,
+      39
+    ],
+    "view": [
+      1146,
+      224,
+      84,
+      20
+    ],
+    "inlet": [
+      1188,
+      217
+    ]
+  },
+  "shotTray": {
+    "base": "/empire_reserve/shot-tray-forward.webp",
+    "foregroundRows": [
+      "/empire_reserve/shot-tray-forward-lip-0.webp",
+      "/empire_reserve/shot-tray-forward-lip-1.webp"
+    ],
+    "rect": [
+      480,
+      606,
+      167,
+      85
+    ],
+    "capacity": 8,
+    "columns": 4,
+    "seatedGlassScale": 0.76
   }
 }

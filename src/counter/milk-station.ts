@@ -1,4 +1,4 @@
-import type {Texture} from './bench.ts'
+import type {Bench,Texture} from './bench.ts'
 import {phase} from './drink-motion.ts'
 
 /** The station's loader and renderer share this asset list, including the effect used only while steaming. */
@@ -7,16 +7,20 @@ export const milkStationFiles={
  wand:'/station/steam-wand.webp',
  silky:'/surfaces/pure-silky.webp',
  airy:'/surfaces/pure-airy.webp',
- vapor:'/counter/vapor.webp'
+ vapor:'/counter/vapor.webp',
+ tankFrame:'/station/milk-tank-frame.webp',
+ tankLiquid:'/station/milk-tank-liquid.webp',
+ tankGlass:'/station/milk-tank-glass.webp'
 } as const
 type MilkArt=Record<keyof typeof milkStationFiles,HTMLImageElement>
 
 export async function loadMilkArt(decode:(path:string)=>Promise<HTMLImageElement>):Promise<MilkArt>{
- const [pitcher,wand,silky,airy,vapor]=await Promise.all([
+ const [pitcher,wand,silky,airy,vapor,tankFrame,tankLiquid,tankGlass]=await Promise.all([
   decode(milkStationFiles.pitcher),decode(milkStationFiles.wand),decode(milkStationFiles.silky),
-  decode(milkStationFiles.airy),decode(milkStationFiles.vapor)
+  decode(milkStationFiles.airy),decode(milkStationFiles.vapor),
+  decode(milkStationFiles.tankFrame),decode(milkStationFiles.tankLiquid),decode(milkStationFiles.tankGlass)
  ])
- return {pitcher,wand,silky,airy,vapor}
+ return {pitcher,wand,silky,airy,vapor,tankFrame,tankLiquid,tankGlass}
 }
 
 const ease=(v:number)=>v*v*(3-2*v)
@@ -28,6 +32,32 @@ export function milkCycle(texture:Texture,p:number){
  const rolling=ramp(p,.22,.35)*(1-ramp(p,.80,.91))
  const aerated=ramp(p,.35,.84)
  return {charge,seated,rolling,aerated,tilt:seated*(texture==='silky'?-.11:.075)}
+}
+
+/** Shared logical registration: tank sits entirely above the two existing key lanes. */
+export const milkTankArt={x:1136,y:215,w:104,h:39,view:{x:1146,y:224,w:84,h:20},inlet:{x:1188,y:217}} as const
+export const milkTankTouch={x:1188,y:230,w:100,h:28} as const
+const cycleProgress=(t:number,job:{start:number;end:number})=>Math.max(0,Math.min(1,(t-job.start)/Math.max(1,job.end-job.start)))
+/** Inventory is still debited and credited only by Bench. Interpolate reserved milk
+ * during charging and incoming milk during refill, including simultaneous lanes. */
+export function milkTankFraction(g:Pick<Bench,'milkTank'|'milkRefill'|'steamJobs'|'data'>,t:number){
+ let visible=g.milkTank
+ for(const texture of ['silky','airy'] as const){
+  const job=g.steamJobs[texture];if(job)visible+=job.amount*(1-milkCycle(texture,cycleProgress(t,job)).charge)
+ }
+ if(g.milkRefill)visible+=g.milkRefill.amount*cycleProgress(t,g.milkRefill)
+ return Math.max(0,Math.min(1,visible/g.data.capacity.milkTank))
+}
+export function drawMilkTank(ctx:CanvasRenderingContext2D,art:MilkArt,fraction:number){
+ const {x,y,w,h,view}=milkTankArt,f=Math.max(0,Math.min(1,fraction)),top=view.y+view.h*(1-f)
+ ctx.drawImage(art.tankFrame,x,y,w,h)
+ if(f>0){
+  ctx.save();ctx.beginPath();ctx.roundRect(view.x,view.y,view.w,view.h,2);ctx.clip()
+  ctx.beginPath();ctx.rect(view.x,top,view.w,view.h*f);ctx.clip()
+  ctx.drawImage(art.tankLiquid,view.x,view.y,view.w,view.h)
+  ctx.strokeStyle='#fff5db';ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(view.x+view.w/2,top+.35,view.w*.5,.75,0,0,Math.PI*2);ctx.stroke();ctx.restore()
+ }
+ ctx.drawImage(art.tankGlass,x,y,w,h)
 }
 
 /** Draw the same metallic pitcher and milk surface on its grate, in hand, and at the cup. */

@@ -1,18 +1,18 @@
 import {drawActionTimers} from './action-timers.ts'
-import {modularArt,supplyOrigin,dippedFood} from './modular-live.ts'
+import {modularArt,supplyOrigin,dippedFood,dipOutputSeat} from './modular-live.ts'
 import {makeModularLive} from './modular-live-art.ts'
 import {fullArt,drawerFor,newAdds,modularHome,snackArt,isAltMilk} from './modular-full.ts'
 import {loadFullArt,makeFullArt} from './modular-full-art.ts'
-import {reserveShell,reserveRecess,reservePocket,reserveLip} from './reserve-depth.ts'
+import {reserveShell,reserveRecess,reservePocket,reserveLip,drawShotRack,drawShotRackLip,shotTrayAssets,shotTrayPath} from './reserve-depth.ts'
 import {guestWalk,drawGait,leavingCounter,gaitAtlases} from './guest-walk.ts'
-import {servicePass,reserveHead,frontFoodSeat,pocketSeat,shotReserveArc,juiceRack,juiceSeat} from './service-pass.ts'
+import {servicePass,reserveHead,shotReserveScale,frontFoodSeat,pocketSeat,shotReserveArc,juiceRack,juiceSeat} from './service-pass.ts'
 import {iceWell,scoopPose,scoopWithIce,icePortions,iceCubeCount,iceCubeStart,iceScoopHome,iceRim,iceInfillRect,iceAssets,iceAssetPath,iceBasinClip} from './ice-service.ts'
 import {activeCupId,activeLidId,activeCupAssets,activeCupPath,activeCupGeometry,visibleContents,liquidTop} from './active-cup.ts'
 import {drawCupRacks} from './cup-rack.ts'
 import {stackSpecs,stackAssetPath,stackParts,stackPartId,stackPartPath,stockStateIds,stockStatePath} from './cup-stack-spec.ts'
 import {espressoParts,glassHeight,doseVolume,shotGlass,brewGroup,extraction} from './espresso-bar.ts'
-import {drawMilkPitcher,drawSteamLane,loadMilkArt,milkCycle} from './milk-station.ts'
-import {drawColdStation} from './cold-station.ts'
+import {drawMilkPitcher,drawSteamLane,loadMilkArt,milkCycle,drawMilkTank,milkTankFraction,milkTankArt} from './milk-station.ts'
+import {drawMilkRefill} from './cold-station.ts'
 import {frontGalley} from './galley-layout.ts'
 import {drawWastePress} from './waste.ts'
 import {pourPose,tool,phase,fillProgress,travelingPumpPose} from './drink-motion.ts'
@@ -39,14 +39,19 @@ export async function workstation(canvas:HTMLCanvasElement){
  const textures=new Map<string,HTMLImageElement>()
  const decode=async(url:string)=>{const im=new Image();im.src=url;await im.decode();return im}
  const load=async(key:string,url:string)=>{textures.set(key,await decode(url))}
- const ids=[...gaitAtlases,'service-well',...receivingSpriteIds,'door','window','forno-kitchen','return-bay','froth','cold-milk','beans','scoop-loaded','scoop-empty','ice-cube','portafilter-full','portafilter-empty','dose-ground','puck','pitcher-empty','towel','raw','baked','panino','grilled','grilled-pesto','panino-pesto','pesto','tea-carafe','blend-carafe','carafe-empty','wash-open','wash-closed','dish-tub','waste-press','waste-shutter','lids','lids-clear','clear-lid','paper-lid','clear-tea','clear-tea-lid','tall-tea','bowl-milk','tray',
+ const ids=[...gaitAtlases,'service-well',...receivingSpriteIds,'door','window','forno-kitchen','return-bay','froth','cold-milk','beans','scoop-loaded','scoop-empty','ice-cube','portafilter-full','portafilter-empty','dose-ground','puck','pitcher-empty','towel','raw','baked','panino','grilled','grilled-pesto','panino-pesto','grilled-aioli','panino-aioli','pesto','tea-carafe','blend-carafe','carafe-empty','wash-open','wash-closed','dish-tub','waste-press','waste-shutter','lids','lids-clear','clear-lid','paper-lid','clear-tea','clear-tea-lid','tall-tea','bowl-milk','tray',
  ...['paper','clear'].flatMap(c=>[1,2,3,4,5].map(n=>c+'-stack-'+n)),...['demi','mug','glass','bowl','tall','paper','clear'].flatMap(c=>['empty','shot','full'].map(k=>c+'-'+k)),...['e','f'].flatMap(c=>['glance','watch','thanks'].map(k=>'guest-'+c+'-'+k)),...['a','b','c','d','e','f'].flatMap(c=>['idle','happy'].map(k=>'guest-'+c+'-'+k))]
- const [milkArt]=await Promise.all([loadMilkArt(decode),...activeCupAssets.map(id=>load(id,activeCupPath(id))),...stockStateIds.map(id=>load(id,stockStatePath(id))),...stackSpecs.flatMap(s=>[load(s.id,stackAssetPath(s)),...(s.stackMode==='single'?[]:stackParts.map(p=>load(stackPartId(s,p),stackPartPath(s,p))))]),...iceAssets.map(id=>load(id,iceAssetPath(id))),load('empire_ice_infill','/empire_ice/empire_ice_infill.webp'),...['madeleine','cookie','chips','brownie'].map(id=>load(id,'/empire_snacks/empire_'+id+'.webp')),...toppingKeys.map(k=>load(toppingAsset[k],'/empire_toppings/'+toppingAsset[k]+'.webp')),load('empire_tamp_infill','/empire_reserve/empire_tamp_infill.webp'),...['empire_reserve_rect','empire_reserve_rect_lip'].map(id=>load(id,'/empire_reserve/'+id+'.webp')),...espressoParts.map(key=>load(key,'/station/'+key+'.webp')),...['citrus-press','orange-carafe','china-rack','takeaway-rack','brew-plinth'].map(name=>load(name,'/station/'+name+'.webp')),...[...hotArt,...beverageMachineArt].map(k=>load(k,'/forno/'+k+'.webp')),...surfaceNames.map(n=>load('surface-'+n,'/surfaces/'+n+'.webp')),...[1,2,3].map(n=>load('cube-'+n,'/surfaces/ice-'+n+'.webp')),...['filter-empty','filter-loose','filter-tamped','filter-inverted','filter-edge','grinder-fork-front',...Array.from({length:9},(_,i)=>'lock-'+i)].map(n=>load(n,'/filter/'+n+'.webp')),...[...syrupKeys,...beanBags.map(b=>b.key)].map(n=>load(n,'/pantry/'+n+'.webp')),...ids.map(k=>load(k,'/counter/'+k+'.webp')),...['plate','shot-tin','clean-tin','cold-jug'].map(k=>load('old-'+k,'/art/'+k+'.webp')),...Object.entries(rects).filter(([,r])=>typeof r.x==='number').map(([k,r])=>load('new-'+k,'/station/'+(r.file??k+'.webp').split('/').pop()))])
+ const [milkArt]=await Promise.all([loadMilkArt(decode),...activeCupAssets.map(id=>load(id,activeCupPath(id))),...stockStateIds.map(id=>load(id,stockStatePath(id))),...stackSpecs.flatMap(s=>[load(s.id,stackAssetPath(s)),...(s.stackMode==='single'?[]:stackParts.map(p=>load(stackPartId(s,p),stackPartPath(s,p))))]),...iceAssets.map(id=>load(id,iceAssetPath(id))),load('empire_ice_infill','/empire_ice/empire_ice_infill.webp'),...['madeleine','cookie','chips','brownie'].map(id=>load(id,'/empire_snacks/empire_'+id+'.webp')),...toppingKeys.filter(k=>k!=='whiteChocolateDrizzle'&&k!=='honeyDrizzle').map(k=>load(toppingAsset[k],'/empire_toppings/'+toppingAsset[k]+'.webp')),load('empire_tamp_infill','/empire_reserve/empire_tamp_infill.webp'),...['empire_reserve_rect','empire_reserve_rect_lip'].map(id=>load(id,'/empire_reserve/'+id+'.webp')),...shotTrayAssets.map(id=>load(id,shotTrayPath(id))),...espressoParts.map(key=>load(key,'/station/'+key+'.webp')),...['citrus-press','orange-carafe','china-rack','takeaway-rack','brew-plinth'].map(name=>load(name,'/station/'+name+'.webp')),...[...hotArt,...beverageMachineArt].map(k=>load(k,'/forno/'+k+'.webp')),...surfaceNames.map(n=>load('surface-'+n,'/surfaces/'+n+'.webp')),...[1,2,3].map(n=>load('cube-'+n,'/surfaces/ice-'+n+'.webp')),...['filter-empty','filter-loose','filter-tamped','filter-inverted','filter-edge','grinder-fork-front',...Array.from({length:9},(_,i)=>'lock-'+i)].map(n=>load(n,'/filter/'+n+'.webp')),...[...syrupKeys,...beanBags.map(b=>b.key)].map(n=>load(n,'/pantry/'+n+'.webp')),...ids.map(k=>load(k,'/counter/'+k+'.webp')),...['plate','shot-tin','clean-tin','cold-jug'].map(k=>load('old-'+k,'/art/'+k+'.webp')),...Object.entries(rects).filter(([,r])=>typeof r.x==='number').map(([k,r])=>load('new-'+k,'/station/'+(r.file??k+'.webp').split('/').pop()))])
  // Load exact individual review assets; the original context screenshot is excluded.
  await Promise.all(MODULAR_ART_FILES.map(k=>load(k,'/empire_modular/'+k)))
  await Promise.all(modularArt.dip.flavors.map(f=>load(dippedFood(f.id as import('./modular-live.ts').DipFlavor),'/empire_modular/'+f.sprite)))
+ await Promise.all(Object.keys(modularArt.pantry.assetSHA256).map(k=>load(k,'/empire_modular/'+k)))
  const modular=makeModularLive(()=>ctx,image,prop,layer)
  await loadFullArt(load,textures)
+ textures.set(toppingAsset.strawberryDrizzle,textures.get(fullArt.items['sauce/strawberry'].sprite)!)
+ textures.set(toppingAsset.caramelDrizzle,textures.get(fullArt.items['sauce/caramel'].sprite)!)
+ textures.set(toppingAsset.whiteChocolateDrizzle,textures.get(fullArt.items['sauce/white_chocolate_mocha'].sprite)!)
+ textures.set(toppingAsset.honeyDrizzle,textures.get(fullArt.items['sauce/honey'].sprite)!)
  const full=makeFullArt(()=>ctx,image,prop,layer)
  // Resolve moving tools during setup, before a shift can start.
  textures.set('new-milk-pitcher',milkArt.pitcher)
@@ -105,13 +110,13 @@ export async function workstation(canvas:HTMLCanvasElement){
  }
  function drawServing(d:Delivery,x:number,y:number,height:number){
   if(d.drink){drink(d.drink,x,y,height);return}
-  if(d.food){const a=snackArt(d.food.food);prop(d.food.food==='pesto'?'grilled-pesto':d.food.food,x,y,a?a.size[1]:height,a?a.rotationDeg*Math.PI/180:0)}
+  if(d.food){const a=snackArt(d.food.food);prop(d.food.food==='aioli'?'grilled-aioli':d.food.food==='pesto'?'grilled-pesto':d.food.food,x,y,a?a.size[1]:height,a?a.rotationDeg*Math.PI/180:0)}
  }
  const handHistory=new WeakMap<Bench['guests'][number],{current:Delivery;previous:Delivery|null}>()
  const palms=new Map<number,{x:number;y:number;height:number}>()
  function guests(g:Bench,end:End,t:number){
-  palms.clear();ctx.save();ctx.beginPath();const [wx,wy,ww,wh]=manifest.window;ctx.rect(wx-2,wy-2,ww+4,wh+4);ctx.clip()
-  image(end.toLowerCase(),wx-85,wy-35,ww+170,wh+95)
+  palms.clear();ctx.save();ctx.beginPath();const [wx,wy,ww,wh]=[528,12,578,348];ctx.rect(wx-2,wy-2,ww+4,wh+4);ctx.clip()
+  image(end.toLowerCase(),413,-8,808,544)
   const cast=g.guests.flatMap((v,i)=>{
    const o=g.data.orders[i]
    if(o.end!==end||v.state==='queued'||v.state==='gone')return []
@@ -143,7 +148,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    const restless=impatient?Math.sin(phase*.45)*style.lean:0
    const lean=greetingLean+restless*.035+(moving?0:Math.sin(phase*.35)*.004)
    const actorX=path.x+path.sway+restless*3,feetY=path.y
-   const actorHeight=path.h+breathing-path.dip-(moving?0:nod)
+   const actorHeight=o.frontLine?path.h:path.h+breathing-path.dip-(moving?0:nod)
    // Keep the planted foot at the center of the turn and seat the approaching shoes on the pavement.
    const shoes=feetY-actorHeight*.031
    if(shoes<wy+wh+4){
@@ -204,7 +209,7 @@ export async function workstation(canvas:HTMLCanvasElement){
   // Finish on the liquid surface, not in the body tint. Clip the garnish to the opening.
   target.save();target.beginPath();target.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);target.clip()
   for(const a of c.add.filter(isTopping)){
-   const sauce=a==='strawberryDrizzle'||a==='caramelDrizzle',color=tool(a,0,0).color
+   const sauce=a==='strawberryDrizzle'||a==='caramelDrizzle'||a==='whiteChocolateDrizzle'||a==='honeyDrizzle',color=tool(a,0,0).color
    target.fillStyle=color;target.strokeStyle=color;target.lineCap='round'
    if(sauce){target.lineWidth=Math.max(1,rx*.12);target.beginPath();for(let j=0;j<=28;j++){const u=j/28,xx=cx+(u-.5)*rx*1.65,yy=cy+Math.sin(u*Math.PI*5)*ry*.53;j?target.lineTo(xx,yy):target.moveTo(xx,yy)}target.stroke();target.strokeStyle='#ffdfad66';target.lineWidth=Math.max(.35,rx*.028);target.stroke()}
    else for(let j=0;j<44;j++){const radius=Math.sqrt((j+.5)/44),angle=j*2.399963;target.globalAlpha=.50+(j%5)*.10;target.beginPath();target.ellipse(cx+Math.cos(angle)*rx*radius,cy+Math.sin(angle)*ry*radius,Math.max(.4,rx*.035),Math.max(.26,ry*.045),0,0,Math.PI*2);target.fill()}
@@ -362,13 +367,8 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
  }
  function front(g:Bench,end:End,t:number,selectedHead:number){
-  guests(g,end,t);fixed('plate');{const a=modularArt.shell;image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])}image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
-  const reserved=Object.entries(g.steamJobs).reduce((sum,[lane,job])=>sum+(job?job.amount*(1-milkCycle(lane==='silky'?'silky':'airy',progress(t,job)).charge):0),0)
-  const tankFraction=clamp((g.milkTank+reserved+(g.milkRefill?g.milkRefill.amount*progress(t,g.milkRefill):0))/g.data.capacity.milkTank)
-  const gauge={x:1135.8,y:304.2,w:3.1,h:34.3}
-  ctx.fillStyle='#473e32';ctx.fillRect(gauge.x,gauge.y,gauge.w,gauge.h)
-  ctx.fillStyle='#fff4d2';ctx.fillRect(gauge.x+.25,gauge.y+gauge.h*(1-tankFraction),gauge.w-.5,gauge.h*tankFraction)
-  for(let i=0;i<=4;i++){ctx.fillStyle='#b8a68b';ctx.fillRect(gauge.x+gauge.w-.75,gauge.y+gauge.h*i/4,1.7,.65)}
+  guests(g,end,t);ctx.save();try{ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);ctx.rect(528,12,578,348);ctx.clip('evenodd');fixed('plate')}finally{ctx.restore()};{const a=modularArt.shell;image(a.asset,a.rect[0],a.rect[1],a.rect[2],a.rect[3])}image('empire_tamp_infill',228,670,196,85);fixed('espresso');frontBrewers(g,t);fixed('grinder');fixed('steam')
+  layer('milk-tank',milkTankArt.x,milkTankArt.y,milkTankArt.w,milkTankArt.h,()=>drawMilkTank(ctx,milkArt,milkTankFraction(g,t)))
   const fill=clamp((g.beans+g.grinding*(1-progress(t,g.grind)))/g.data.capacity.hopper)*(g.hopperFill?progress(t,g.hopperFill):1)
   if(fill>0){const r=rects['bean-fill'];if(r){ctx.save();ctx.beginPath();ctx.rect(r.x,r.y+r.h*(1-fill),r.w,r.h*fill+1);ctx.clip();fixed('bean-fill');ctx.restore()}}
   if(g.grind){
@@ -418,19 +418,18 @@ export async function workstation(canvas:HTMLCanvasElement){
    const level=(g.textures[texture]+(job?job.amount*milkCycle(texture,work).charge:0))/g.data.capacity.milkBatch
    const present=!g.pouringFrom(ingredient)&&!(lifting?.kind==='add'&&lifting.add===ingredient)
    const port={x:texture==='silky'?1167:1207,y:295}
-   layer('milk/'+texture,pt.x-25,295,50,82,()=>drawSteamLane(ctx,milkArt,texture,pt,port,level,work,t,present))
+   layer('milk/'+texture,pt.x-25,295,50,82,()=>{ctx.save();try{ctx.beginPath();ctx.rect(1130,285,115,101);ctx.clip();drawSteamLane(ctx,milkArt,texture,pt,port,level,work,t,present)}finally{ctx.restore()}})
   }
-  layer('fridge',1450,231,211,152,()=>drawColdStation(ctx,g,t,k=>textures.get(k)!,fixed,prop))
+  layer('fridge',1450,231,211,152,()=>fixed('fridge'))
 
   full.snacks(g,preview)
   modular.center(g,lifting,preview)
-  full.caddies()
+  full.caddies(g,lifting)
+  {ctx.save();ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);modularArt.center.fourthOpeningAuditPolygon.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip('evenodd');image(modularArt.ice.infillAsset,iceInfillRect.x,iceInfillRect.y,iceInfillRect.w,iceInfillRect.h);ctx.restore()}
   full.milk(g,lifting)
   full.drawer(g,t,lifting,'powder',preview)
   full.drawer(g,t,lifting,'syrup',preview)
-  const cherry=finishSources.cherry
-  if(!g.pouringFrom('cherry')&&!(lifting?.kind==='add'&&lifting.add==='cherry'))layer('syrup/cherry',cherry.x-18,cherry.y-cherry.h,36,cherry.h,()=>prop('cherry',cherry.x,cherry.y,cherry.h))
-  for(const k of toppingKeys){const p=toppingSources[k];if(!g.pouringFrom(k))layer('topping/'+k,p.x-p.w/2,p.y-p.h,p.w,p.h,()=>prop(toppingAsset[k],p.x,p.y,p.h))}
+  for(const k of ['cinnamonDust','cocoaDust'] as const){const p=toppingSources[k];if(!g.pouringFrom(k)&&!(lifting?.kind==='add'&&lifting.add===k))layer('topping/'+k,p.x-p.w/2,p.y-p.h,p.w,p.h,()=>prop(toppingAsset[k],p.x,p.y,p.h))}
   const citrus=citrusPress,jug=citrus.carafe,work=g.citrus?progress(t,g.citrus):0
   layer('citrus',citrus.x-citrus.w/2,citrus.y-citrus.h,citrus.w,citrus.h,()=>{
   ctx.save();ctx.shadowColor='rgba(27,12,5,.7)';ctx.shadowBlur=6;ctx.shadowOffsetY=4;image('citrus-press',citrus.x-citrus.w/2,citrus.y-citrus.h,citrus.w,citrus.h);ctx.restore()
@@ -451,7 +450,7 @@ export async function workstation(canvas:HTMLCanvasElement){
   }
   modular.micro(g,t)
   layer('ice',iceRim.x,iceRim.y,iceRim.w,iceRim.h,()=>{
-   {ctx.save();ctx.beginPath();ctx.rect(0,0,stage.w,stage.h);modularArt.center.fourthOpeningAuditPolygon.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip('evenodd');image(modularArt.ice.infillAsset,iceInfillRect.x,iceInfillRect.y,iceInfillRect.w,iceInfillRect.h);ctx.restore()}
+   
    image('empire_ice_brass_rim',iceRim.x,iceRim.y,iceRim.w,iceRim.h)
    iceWell(ctx,prop,(g.iceRefill?g.ice+(g.data.capacity.ice-g.ice)*progress(t,g.iceRefill):g.ice)-(heldIce&&gatherAge()>155?Math.min(g.ice,heldIce.portions):0),g.data.capacity.ice)
    if(!heldIce&&!g.pouringFrom('ice')&&!g.iceRefill){
@@ -460,7 +459,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    }
    image('empire_ice_front_lip',iceRim.x,iceRim.y,iceRim.w,iceRim.h)
   })
-  modular.dip(g,t,preview)
+  modular.dip(g,t,preview,lifting)
   if(!g.kitchen){
    layer('juice-reserve',juiceRack.x,juiceRack.y,juiceRack.w,juiceRack.h,()=>{
     reserveShell(ctx,'juice',image)
@@ -480,18 +479,25 @@ export async function workstation(canvas:HTMLCanvasElement){
   // The source is now the registered pesto jar in the spread caddy.
   const shots=servicePass.shots.well
   layer('shot-reserve',shots.x,shots.y,shots.w,shots.h,()=>{
-   const well=fullArt.reserves.shot;image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
-   for(const [i,stored] of g.shotReserve.entries()){
-    const seat=pocketSeat('shots',i)
-    const job=g.stagedShotMotion.get(i)
-    if(stored&&!job&&!(lifting?.kind==='pot'&&lifting.head===reserveHead&&lifting.lane===i))shotGlass(ctx,image,seat.x,seat.y,glassHeight*.76,0,doseVolume(stored),stored)
+   drawShotRack(image)
+   const visible=(i:number)=>!!g.shotReserve[i]&&!(lifting?.kind==='pot'&&lifting.head===reserveHead&&lifting.lane===i)
+   // Back row first, then its pre-rendered foreground collar; repeat for front row.
+   // A glass therefore sinks into its opening rather than floating over a ring.
+   for(let row=0;row<2;row++){
+    for(let i=row*servicePass.shots.columns;i<(row+1)*servicePass.shots.columns;i++){
+     const stored=g.shotReserve[i];if(!visible(i))continue
+     const seat=pocketSeat('shots',i),job=g.stagedShotMotion.get(i)
+     if(!job)shotGlass(ctx,image,seat.x,seat.y,glassHeight*shotReserveScale,0,doseVolume(stored),stored)
+     else if(progress(t,job)>=.96){const p=progress(t,job),pose=shotReserveArc(brewPoint(job.head,job.lane),seat,p);shotGlass(ctx,image,pose.x,pose.y,mix(glassHeight,glassHeight*shotReserveScale,p),pose.angle,doseVolume(stored),stored)}
+    }
+    drawShotRackLip(image,row)
    }
-   image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
-   // Flying shots are above the tray until they land; seated ones are behind its front lip.
+   // Airborne transfers stay above both rows until they approach the recessed seat.
    for(const [i,job] of g.stagedShotMotion){
-    const stored=g.shotReserve[i];if(!stored||lifting?.kind==='pot'&&lifting.head===reserveHead&&lifting.lane===i)continue
-    const p=progress(t,job),pose=shotReserveArc(brewPoint(job.head,job.lane),pocketSeat('shots',i),p)
-    shotGlass(ctx,image,pose.x,pose.y,mix(glassHeight,glassHeight*.76,p),pose.angle,doseVolume(stored),stored)
+    const stored=g.shotReserve[i];if(!visible(i))continue
+    const p=progress(t,job);if(p>=.96)continue
+    const pose=shotReserveArc(brewPoint(job.head,job.lane),pocketSeat('shots',i),p)
+    shotGlass(ctx,image,pose.x,pose.y,mix(glassHeight,glassHeight*shotReserveScale,p),pose.angle,doseVolume(stored),stored)
    }
   })
   const outputs=g.foodOutputs
@@ -499,12 +505,12 @@ export async function workstation(canvas:HTMLCanvasElement){
    const food=g.foodAt(slot),seat=frontFoodSeat(slot,g.towel.length)
    if(!food||outputs.some(j=>j.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
    if(slot<g.towel.length)image('old-plate',seat.x-32,seat.y-12,64,17)
-   {const a=snackArt(food.food);prop(food.food==='pesto'?'grilled-pesto':food.food,seat.x,seat.y,a?a.size[1]:seat.h,a?a.rotationDeg*Math.PI/180:0)}
+   {const a=snackArt(food.food);prop(food.food==='aioli'?'grilled-aioli':food.food==='pesto'?'grilled-pesto':food.food,seat.x,seat.y,a?a.size[1]:seat.h,a?a.rotationDeg*Math.PI/180:0)}
   }
   for(const section of ['panini','pastries'] as const){
    const bay=servicePass[section],r=bay.well,first=g.towel.length+(section==='panini'?0:servicePass.panini.capacity)
    layer(section==='panini'?'panini-reserve':'pastry-reserve',r.x,r.y,r.w,r.h,()=>{
-    const well=fullArt.reserves[section==='panini'?'sandwich':'pastry'];image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);for(let i=0;i<bay.capacity;i++)stagedFood(first+i);image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
+    const well=fullArt.reserves[section==='panini'?'sandwich':'pastry'];image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);if(section==='panini')image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);for(let i=0;i<bay.capacity;i++)stagedFood(first+i);if(section==='panini'){ctx.save();try{ctx.beginPath();ctx.rect(well.rect[0],well.rect[1]+well.rect[3]*.88,well.rect[2],well.rect[3]*.12);ctx.clip();image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])}finally{ctx.restore()}}else image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
    })
   }
   for(let i=0;i<g.towel.length;i++)stagedFood(i)
@@ -534,7 +540,7 @@ export async function workstation(canvas:HTMLCanvasElement){
     drink(p>.58?visual:c,x,stageCupY,h);prop(a,xx,yy,src.h,angle);if(p>.28&&p<.77){ctx.save();ctx.fillStyle=tool(a,0,0).color;for(let j=0;j<12;j++){const f=(work*2+j/12)%1;ctx.globalAlpha=.75*(1-f*.5);ctx.beginPath();ctx.ellipse(mix(xx,cx+(j%5-2)*3,f),mix(yy-src.h*.3,rim,f*f),.8,.9,0,0,Math.PI*2);ctx.fill()}ctx.restore()}continue
    }
    if(isTopping(a)){
-    const src=toppingSources[a],sauce=a==='strawberryDrizzle'||a==='caramelDrizzle',reach=phase(p,0,.25)*(1-phase(p,.78,1)),working=phase(p,.27,.73),color=tool(a,0,0).color
+    const src=toppingSources[a],sauce=a==='strawberryDrizzle'||a==='caramelDrizzle'||a==='whiteChocolateDrizzle'||a==='honeyDrizzle',reach=phase(p,0,.25)*(1-phase(p,.78,1)),working=phase(p,.27,.73),color=tool(a,0,0).color
     const xx=mix(src.x,cx,reach)+Math.sin(working*Math.PI*3)*8*reach,yy=mix(src.y,rim-25+src.h*.5,reach)-12*Math.sin(Math.PI*reach)
     drink(p>.58?visual:c,x,stageCupY,h)
     const angle=(sauce?Math.PI:Math.PI*.75)*reach
@@ -579,21 +585,22 @@ export async function workstation(canvas:HTMLCanvasElement){
   for(const job of g.foodFlights){
    const station=job.food==='raw'?'oven':'press',start=job.sourceSeat===undefined?foodBins[job.food]:supplyOrigin(job.food,job.sourceSeat),p=progress(t,job)
    const slots=station==='oven'?g.ovenSlots:g.pressSlots,rawEnd=rackPosition(station,job.slot,slots.length,frontHot[station]),end=station==='press'?{...rawEnd,...frontPressPoint(rawEnd.x,rawEnd.y)}:rawEnd
-   prop(job.food==='panino'&&slots[job.slot].pesto?'panino-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(p*Math.PI)*60,mix(17,end.h,p),Math.sin(p*Math.PI)*.18)
+   prop(job.food==='panino'&&slots[job.slot].aioli?'panino-aioli':job.food==='panino'&&slots[job.slot].pesto?'panino-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(p*Math.PI)*60,mix(17,end.h,p),Math.sin(p*Math.PI)*.18)
   }
   for(const job of g.foodOutputs){
    if(lifting?.kind==='food'&&lifting.slot===job.towelSlot||t>=job.end)continue
    const slots=job.station==='oven'?g.ovenSlots:g.pressSlots,rawStart=rackPosition(job.station,job.slot,slots.length,frontHot[job.station]),start=job.station==='press'?{...rawStart,...frontPressPoint(rawStart.x,rawStart.y)}:rawStart
    const p=progress(t,job)
    const end=frontFoodSeat(job.towelSlot,g.towel.length)
-   prop(job.food==='pesto'?'grilled-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(Math.PI*p)*41,mix(start.h,end.h,p),Math.sin(Math.PI*p)*-.13)
+   prop(job.food==='aioli'?'grilled-aioli':job.food==='pesto'?'grilled-pesto':job.food,mix(start.x,end.x,p),mix(start.y,end.y,p)-Math.sin(Math.PI*p)*41,mix(start.h,end.h,p),Math.sin(Math.PI*p)*-.13)
   }
   for(const d of g.deliveries){
    const palm=palms.get(d.guest);if(!palm||t>=d.end)continue
-   const p=progress(t,d),seat=frontFoodSeat(d.slot,g.towel.length),fromX=d.drink?cupsX[d.slot]:seat.x
+   const p=progress(t,d),seat=d.dipFlavor?dipOutputSeat(d.dipFlavor):frontFoodSeat(d.slot,g.towel.length),fromX=d.drink?cupsX[d.slot]:seat.x
    const fullHeight=d.drink?vesselHeight(d.drink.cup,d.drink.size):seat.h
    drawServing(d,mix(fromX,palm.x,p),mix(d.drink?stageCupY:seat.y,palm.y,p)-58*Math.sin(Math.PI*p),mix(fullHeight,palm.height,p))
   }
+  drawMilkRefill(ctx,g,t,prop)
   if(heldIce){
    const p=scoopPose(gatherAge(),heldIce.pointer)
    scoopWithIce(ctx,prop,p.x,p.y,iceScoopHome.h,p.angle,p.load,0,heldIce.portions)
@@ -625,15 +632,15 @@ export async function workstation(canvas:HTMLCanvasElement){
   let key='filter-tamped',h=43,contents:Drink|null=null,angle=0
   switch(item.kind){
    case 'supply':{key=item.station==='oven'?'raw':'panino';h=g.kitchen?(item.station==='oven'?38:42):17;break}
-   case 'pesto':key='pesto';h=g.kitchen?80:55;break
+   case 'pesto':key=g.kitchen?'pesto':item.spread==='aioli'?fullArt.items['spread/aioli'].sprite:fullArt.items['spread/pesto'].sprite;h=g.kitchen?80:48;break
    case 'bakedSlot':{
-    key=item.station==='oven'?'baked':g.pressSlots[item.slot]?.pesto?'grilled-pesto':'grilled';const count=item.station==='oven'?g.ovenSlots.length:g.pressSlots.length
+    key=item.station==='oven'?'baked':g.pressSlots[item.slot]?.aioli?'grilled-aioli':g.pressSlots[item.slot]?.pesto?'grilled-pesto':'grilled';const count=item.station==='oven'?g.ovenSlots.length:g.pressSlots.length
     h=rackFoodHeight(item.station,g.kitchen?(item.station==='oven'?278:304):frontHot[item.station].w,count);break
    }
    case 'cup':{contents=g.cups[item.slot];if(contents){key=activeCupId(contents.cup,contents.size);h=vesselHeight(contents.cup,contents.size)}break}
-   case 'food':{const f=g.foodAt(item.slot);key=f?.food==='pesto'?'grilled-pesto':f?.food??'brownie';h=g.kitchen?62:frontFoodSeat(item.slot,g.towel.length).h;const a=f&&snackArt(f.food);if(a){h=a.size[1];angle=a.rotationDeg*Math.PI/180}break}
+   case 'food':{const f=g.foodAt(item.slot);key=f?.food==='aioli'?'grilled-aioli':f?.food==='pesto'?'grilled-pesto':f?.food??'brownie';h=item.slot===g.dipPickupSlot&&g.dipJob?dipOutputSeat(g.dipJob.flavor).h:g.kitchen?62:frontFoodSeat(item.slot,g.towel.length).h;const a=f&&snackArt(f.food);if(a){h=a.size[1];angle=a.rotationDeg*Math.PI/180}break}
    case 'holder':{const b=holders[item.index];key=activeCupId(b.cup,b.size);h=b.h;break}
-   case 'pot':key='shot-glass';h=glassHeight*(item.head===reserveHead?.88:1);break
+   case 'pot':key='shot-glass';h=glassHeight*(item.head===reserveHead?shotReserveScale:1);break
    case 'juicePitcher':key=item.from===-1&&g.orangeDock?'orange-carafe':'carafe-empty';h=item.from===-1?citrusPress.carafe.h:juiceSeat(item.from).h;break
    case 'beans':key=beanBags[item.bag].key;h=96;break
    case 'handle':key=filterTexture(g);h=g.basket==='dosed'?47:49;break

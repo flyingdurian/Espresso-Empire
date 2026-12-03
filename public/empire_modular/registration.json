@@ -4880,5 +4880,336 @@
     "drawers": "320 ms projected frames, motion disables targets, close after accepted pour returns",
     "legacy": "cherry separate; chips side rail; new catalog no new orders",
     "milk": "three extra one-carton cold milk stocks, whole reserve unchanged"
+  },
+  "annotatedRefinement": {
+    "source": "Empire_Current_Source.zip",
+    "pantry": {
+      "active": true,
+      "gameplay": true,
+      "rect": [
+        1465.2717391304348,
+        450.04347826086956,
+        184.0108695652174,
+        72.73429951690821
+      ],
+      "states": {
+        "empty": "empire_center_shelf_empty.webp",
+        "filled": "empire_center_shelf_filled.webp"
+      },
+      "rows": [
+        {
+          "id": "cornetto",
+          "source": "public/counter/raw.webp",
+          "itemSprite": "empire_center_shelf_cornetto_source.webp",
+          "states": {
+            "0": "empire_center_shelf_cornetto_00.webp",
+            "1": "empire_center_shelf_cornetto_01.webp",
+            "2": "empire_center_shelf_cornetto_02.webp",
+            "3": "empire_center_shelf_cornetto_03.webp",
+            "4": "empire_center_shelf_cornetto_04.webp",
+            "5": "empire_center_shelf_cornetto_05.webp",
+            "6": "empire_center_shelf_cornetto_06.webp",
+            "7": "empire_center_shelf_cornetto_07.webp",
+            "8": "empire_center_shelf_cornetto_08.webp",
+            "9": "empire_center_shelf_cornetto_09.webp",
+            "10": "empire_center_shelf_cornetto_10.webp",
+            "11": "empire_center_shelf_cornetto_11.webp",
+            "12": "empire_center_shelf_cornetto_12.webp",
+            "13": "empire_center_shelf_cornetto_13.webp",
+            "14": "empire_center_shelf_cornetto_14.webp",
+            "15": "empire_center_shelf_cornetto_15.webp"
+          },
+          "slots": [
+            {
+              "id": "cornetto_0",
+              "x": 1485.6475830078125,
+              "y": 464.4252624511719,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1500.4139404296875,
+                477.4947204589844
+              ]
+            },
+            {
+              "id": "cornetto_1",
+              "x": 1520.2784423828125,
+              "y": 469.4369812011719,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1535.0447998046875,
+                482.50640869140625
+              ]
+            },
+            {
+              "id": "cornetto_2",
+              "x": 1482.206787109375,
+              "y": 478.2144470214844,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1496.97314453125,
+                491.28387451171875
+              ]
+            },
+            {
+              "id": "cornetto_3",
+              "x": 1518.1341552734375,
+              "y": 483.2229919433594,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1532.900390625,
+                496.2924499511719
+              ]
+            }
+          ],
+          "rect": [
+            1465.2717391304348,
+            450.04347826086956,
+            184.0108695652174,
+            72.73429951690821
+          ]
+        },
+        {
+          "id": "panino",
+          "source": "public/counter/panino.webp",
+          "itemSprite": "empire_center_shelf_panino_source.webp",
+          "states": {
+            "0": "empire_center_shelf_panino_00.webp",
+            "1": "empire_center_shelf_panino_01.webp",
+            "2": "empire_center_shelf_panino_02.webp",
+            "3": "empire_center_shelf_panino_03.webp",
+            "4": "empire_center_shelf_panino_04.webp",
+            "5": "empire_center_shelf_panino_05.webp",
+            "6": "empire_center_shelf_panino_06.webp",
+            "7": "empire_center_shelf_panino_07.webp",
+            "8": "empire_center_shelf_panino_08.webp",
+            "9": "empire_center_shelf_panino_09.webp",
+            "10": "empire_center_shelf_panino_10.webp",
+            "11": "empire_center_shelf_panino_11.webp",
+            "12": "empire_center_shelf_panino_12.webp",
+            "13": "empire_center_shelf_panino_13.webp",
+            "14": "empire_center_shelf_panino_14.webp",
+            "15": "empire_center_shelf_panino_15.webp"
+          },
+          "slots": [
+            {
+              "id": "panino_0",
+              "x": 1575.8065185546875,
+              "y": 477.8744201660156,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1590.5728759765625,
+                490.94384765625
+              ]
+            },
+            {
+              "id": "panino_1",
+              "x": 1608.5458984375,
+              "y": 482.88006591796875,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1623.3121337890625,
+                495.9494934082031
+              ]
+            },
+            {
+              "id": "panino_2",
+              "x": 1574.8184814453125,
+              "y": 491.1800842285156,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1589.5848388671875,
+                504.24951171875
+              ]
+            },
+            {
+              "id": "panino_3",
+              "x": 1608.3636474609375,
+              "y": 496.1842041015625,
+              "w": 29.532608695652176,
+              "h": 11.364734299516908,
+              "seat": [
+                1623.1300048828125,
+                509.2536315917969
+              ]
+            }
+          ],
+          "rect": [
+            1465.2717391304348,
+            450.04347826086956,
+            184.0108695652174,
+            72.73429951690821
+          ]
+        }
+      ],
+      "sourceHashes": {
+        "public/counter/raw.webp": "586d5715496ee8c32828c518ec6f146c8b19dbb92743fbe2686ebebd9841bdec",
+        "public/counter/panino.webp": "12256fb895ca1708cb2dc4737fc674ad1f4ff240ae1624f7ab581a5485cadcb9"
+      },
+      "capacityPerRow": 4,
+      "layout": "side-by-side 2x2 trays, within compartment 3 only",
+      "reviewOnly": false,
+      "boundary2x": [
+        1290,
+        396,
+        1452,
+        460
+      ],
+      "drawOrder": "pre-rendered state; individual original item on lift",
+      "productionNote": "Keep original oven/press load animation and production capacities; no microwave routing for these raw items.",
+      "assetSHA256": {
+        "empire_center_shelf_cornetto_00.webp": "384a763651072401646e98c4c4c0727f091861fed0417438354693aefe295e01",
+        "empire_center_shelf_cornetto_01.webp": "c6820559f97b08d98b4944e59f6a37344fb4c7d355c6b6db2153b6186de6044c",
+        "empire_center_shelf_cornetto_02.webp": "11f8b5db0660ce23a0110eb2d4581fb34e5cecc6ecf0d89a41ebae7c525c1432",
+        "empire_center_shelf_cornetto_03.webp": "9e6b265b3549b1b4b86b2f4cb11e09fc8cabf5119aa489a12c4c5ec173a18c4a",
+        "empire_center_shelf_cornetto_04.webp": "f9d8e85a36b7d46f42b47650359b5eac8f69908b33590c8a5539ffc096341bad",
+        "empire_center_shelf_cornetto_05.webp": "0bfd8f1b85fced24ae372e8c3fcad6175cbf32b4307eee334b859b740d458ae9",
+        "empire_center_shelf_cornetto_06.webp": "e7018f99faf1c9da8f698035f6db791cdeee63fdee88063280eb6f1c70a37615",
+        "empire_center_shelf_cornetto_07.webp": "f81ddd1d99f226c528bdb7427ed9e60fbb5719eee454bb18f619c22a22814a7c",
+        "empire_center_shelf_cornetto_08.webp": "e5f3075bfc94609d4669f931c0a34734fd532642c71a480ab069db365f228b9a",
+        "empire_center_shelf_cornetto_09.webp": "2e74e6a6a508bd9cf1151b5c9d3dc6d337963b78d4e9bcabdef8eb72fcd61bf9",
+        "empire_center_shelf_cornetto_10.webp": "aeba3d2088aecb7662c9337ea68ed4e53b6f8c801c89c4272122a8c419811a9f",
+        "empire_center_shelf_cornetto_11.webp": "19ecc70edd37990b4c4d4b5568ec7d9c9470f8cdd0a99171ffa8f60cbf907d8f",
+        "empire_center_shelf_cornetto_12.webp": "ccfe75d7bfb0a5fc9a85b9e9509b002cc2a457ababd35a24a470f68518a797d3",
+        "empire_center_shelf_cornetto_13.webp": "d4a7b60f34ec9000d9426efb32a941958bc1fc576ff1cd80d9880b6f229e9ec3",
+        "empire_center_shelf_cornetto_14.webp": "c08518c4a8ea0be496b247863b10d2094cc33d58fb2126ed6843614ac6bb0035",
+        "empire_center_shelf_cornetto_15.webp": "af9391766ecd9c75cea14334b5d1f29a6d43d6a9bf6b881d58174ad1c08f982a",
+        "empire_center_shelf_empty.webp": "f333b21b6fcecd4b13e12c7e075db8cfbf25b33195619f7dc4e3e22231c7d8b6",
+        "empire_center_shelf_filled.webp": "5f3c726b4c3cdc0f865fe5875b44aa916b354e754c2d67daf8b127395b289871",
+        "empire_center_shelf_panino_00.webp": "9390d85101587514b23611990b2148a8fec18705e8f76dfbc45cb83a5ab0e9d1",
+        "empire_center_shelf_panino_01.webp": "e548a0fad22e88219fb9909212fedf07d7b7b641e962840a048b1badedcb89c2",
+        "empire_center_shelf_panino_02.webp": "453c6246f15c180ddc696db799faff5918e6b8cb6ec63c5d97144a3e718a07fe",
+        "empire_center_shelf_panino_03.webp": "4cb330766cfc1352117553f64638c3636cd7412163803cedd082e2a38abbfc06",
+        "empire_center_shelf_panino_04.webp": "a8119ec625923b84805ada475b1618f09fe035a3874270b6f652b53a2ea3e7c4",
+        "empire_center_shelf_panino_05.webp": "91afddebfd1f4e17f76114930dd64e484c23cef5862cb447e200e377611c57eb",
+        "empire_center_shelf_panino_06.webp": "f9e60ebeb9d01262f1283227543249cffabaaf6b5fd0690b46ce9c5ff5bfd15f",
+        "empire_center_shelf_panino_07.webp": "54bcaffe7879100b267301720b515b684ab076b883afe41314c66324219f626b",
+        "empire_center_shelf_panino_08.webp": "c12b00b9f97aee00685da684ff6aa4058f12756b86a46790ec4b57a0ee30960d",
+        "empire_center_shelf_panino_09.webp": "db6018660eceed5e38499dd0fd16a5163703c5e74831e0c350763f6838245059",
+        "empire_center_shelf_panino_10.webp": "8b677f5c34b60daa2912ca6d1111a8504d7b8e060124456e65a1edb7db1dc0f6",
+        "empire_center_shelf_panino_11.webp": "e431555518388fac82a376360c0568611ea784e3d368f3e5fad3822791967acd",
+        "empire_center_shelf_panino_12.webp": "ad11dda347f146e3005b8e0b13dea8d1039cb9a29cb234999e5a0c6a7c576f37",
+        "empire_center_shelf_panino_13.webp": "b9e63d238d7da3bda40e0bce4d9fd0c600033666207e5c2cc0419f0d91b6c299",
+        "empire_center_shelf_panino_14.webp": "0c4bb37fd5051096507fba97ff41879dbf8c09071833d65c6fd28d467303951e",
+        "empire_center_shelf_panino_15.webp": "64766941e1046e8bc9cb47d321eaa8c53d6a341bce417ca0c9414471502ec062"
+      },
+      "targets": {
+        "raw": [
+          1466,
+          445,
+          88,
+          77
+        ],
+        "panino": [
+          1558,
+          445,
+          92,
+          77
+        ]
+      }
+    },
+    "dipRect": [
+      1342,
+      654,
+      210,
+      102.94117647058823
+    ],
+    "syrup": "cherry front slot 4; Orange selectable from Drinks rail",
+    "spread": "Pesto / Aioli, distinct timed spread states",
+    "ice": "relocated left; restoration before cartons",
+    "bottomGuard": "fourth opening y>=531 unchanged by pantry",
+    "status": "local source integration; see verification report"
+  },
+  "playtestRefinement": {
+    "characterProfiles": "fixed by look; explicit age group override; shared perspective plane",
+    "amarena": "rack template with original cherry fruit art",
+    "rows": {
+      "sauce": {
+        "asset": "empire_lock_caddy_sauce.webp",
+        "lip": "empire_lock_caddy_sauce_lip.webp",
+        "rect": [
+          548,
+          494,
+          188,
+          41
+        ],
+        "anchors": [
+          [
+            579.96,
+            519.29
+          ],
+          [
+            621.32,
+            519.29
+          ],
+          [
+            662.68,
+            519.29
+          ],
+          [
+            704.04,
+            519.29
+          ]
+        ],
+        "itemH": 55,
+        "category": "sauce",
+        "ids": [
+          "caramel",
+          "strawberry",
+          "white_chocolate_mocha",
+          "honey"
+        ]
+      },
+      "spread": {
+        "asset": "empire_lock_caddy_powder2.webp",
+        "lip": "empire_lock_caddy_powder2_lip.webp",
+        "rect": [
+          1009,
+          506,
+          83,
+          29
+        ],
+        "anchors": [
+          [
+            1030,
+            526
+          ],
+          [
+            1071,
+            526
+          ]
+        ],
+        "itemH": 48,
+        "category": "spread",
+        "ids": [
+          "pesto",
+          "aioli"
+        ]
+      }
+    },
+    "dip": {
+      "rect": [
+        1351,
+        670,
+        196,
+        96.07843137254902
+      ],
+      "animationMs": 2000,
+      "submersionFraction": 0.6666666666666666
+    },
+    "ice": [
+      197.1275,
+      666,
+      163.995,
+      78
+    ],
+    "shotReserve": "eight shared registered seats; clean brass geometry",
+    "bottomShelf": "unchanged"
   }
 }

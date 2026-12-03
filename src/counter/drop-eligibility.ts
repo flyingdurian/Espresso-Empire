@@ -20,7 +20,7 @@ export function canDrop(g:Bench,item:Carry,dest:string):boolean{
  const food=item.kind==='food'?g.foodAt(item.slot):null
  switch(item.kind){
   case 'supply':return type===item.station&&slotMatches(item.station,s=>s.state==='empty')
-  case 'pesto':return type==='press'&&slotMatches('press',s=>s.state==='loaded'&&!s.pesto&&!s.pestoJob)
+  case 'pesto':return type==='press'&&slotMatches('press',s=>s.state==='loaded'&&!s.pesto&&!s.aioli&&!s.pestoJob)
   case 'bakedSlot':return type==='towel'&&i!==undefined&&g.towel[i]===null&&slots(item.station)[item.slot]?.state==='ready'
   case 'pot':{
    if(g.kitchen||!potReady(item.head,item.lane))return false

@@ -92,7 +92,20 @@
     "strawberryDrizzle": "Strawberry drizzle",
     "caramelDrizzle": "Caramel drizzle",
     "cinnamonDust": "Cinnamon dust",
-    "cocoaDust": "Cocoa dust"
+    "cocoaDust": "Cocoa dust",
+    "whiteChocolateDrizzle": "White chocolate mocha drizzle",
+    "honeyDrizzle": "Honey drizzle",
+    "strawberrySyrup": "Strawberry syrup",
+    "raspberrySyrup": "Raspberry syrup",
+    "blueberrySyrup": "Blueberry syrup",
+    "orangeSyrup": "Orange syrup",
+    "hazelnutSyrup": "Hazelnut syrup",
+    "pistachioSyrup": "Pistachio syrup",
+    "vanillaBeanPowder": "Vanilla bean powder",
+    "cinnamonPowder": "Cinnamon powder",
+    "oatMilk": "Oat milk",
+    "almondMilk": "Almond milk",
+    "coconutMilk": "Coconut milk"
   },
   "recipes": {
     "ristretto": {
@@ -544,6 +557,22 @@
     "dip_vanilla_bean": {
       "name": "Vanilla bean cornetto",
       "price": 9
+    },
+    "aioli": {
+      "name": "Aioli panino",
+      "price": 18
+    },
+    "pretzel": {
+      "name": "Pretzels",
+      "price": 8
+    },
+    "rice_krispie": {
+      "name": "Rice Krispie treat",
+      "price": 8
+    },
+    "cake_pops": {
+      "name": "Cake pops",
+      "price": 8
     }
   }
 }

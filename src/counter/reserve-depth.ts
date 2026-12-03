@@ -52,3 +52,14 @@ export function reserveLip(ctx:CanvasRenderingContext2D,p:Recess,paint?:Painter)
  const lip=ctx.createLinearGradient(0,y,0,bot);lip.addColorStop(0,'#f3d7a5');lip.addColorStop(.16,'#b7a58a');lip.addColorStop(.43,'#67615a');lip.addColorStop(.82,'#3e3831');lip.addColorStop(1,'#c4a36a');ctx.fillStyle=lip;ctx.fill();ctx.restore()
  ctx.save();ctx.beginPath();if(p.kind==='round'){ctx.ellipse(p.x+p.w/2,p.y+p.h/2,p.w/2,p.h/2,0,0,Math.PI)}else{ctx.moveTo(p.x+2,p.y+p.h-.7);ctx.lineTo(p.x+p.w-2,p.y+p.h-.7)}ctx.strokeStyle='#cfb58c';ctx.lineWidth=1;ctx.stroke();ctx.restore()
 }
+
+/** Pre-rendered tray and two depth-ordered foreground collars. Each collar is
+ * an exact subset of the base image, so empty and occupied states share a surface. */
+export const shotTrayAssets=['shot-tray-forward','shot-tray-forward-lip-0','shot-tray-forward-lip-1'] as const
+export const shotTrayPath=(id:typeof shotTrayAssets[number])=>'/empire_reserve/'+id+'.webp'
+export function drawShotRack(paint:Painter){
+ const r=servicePass.shots.well;paint(shotTrayAssets[0],r.x,r.y,r.w,r.h)
+}
+export function drawShotRackLip(paint:Painter,row:number){
+ const r=servicePass.shots.well;paint(row===0?shotTrayAssets[1]:shotTrayAssets[2],r.x,r.y,r.w,r.h)
+}

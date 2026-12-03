@@ -119,6 +119,12 @@ export class CafeAudio{
 
  }
 
+ navigationShuffle(){
+  const ac=this.ctx;if(!ac||!this.enabled)return
+  const b=ac.createBuffer(1,Math.ceil(ac.sampleRate*.19),ac.sampleRate),d=b.getChannelData(0);let seed=1947
+  for(let i=0;i<d.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;d[i]=(seed/2147483648-1)*Math.sin(Math.PI*i/d.length)*.18}
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(450,ac.currentTime);f.frequency.exponentialRampToValueAtTime(1550,ac.currentTime+.19);v.gain.value=.4;n.connect(f);f.connect(v);v.connect(ac.destination);n.start()
+ }
  dipSlide(){
   const ac=this.ctx;if(!ac||!this.enabled)return
   const t=ac.currentTime,buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.23),ac.sampleRate),d=buf.getChannelData(0)

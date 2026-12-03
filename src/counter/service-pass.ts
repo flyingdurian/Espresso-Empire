@@ -3,6 +3,7 @@ import type {HotBay} from './bench.ts'
 export const servicePass=stations
 // The staging rack is a separate source from every espresso group.
 export const reserveHead=-1
+export const shotReserveScale=.76
 export const juiceRack={x:1328,y:821,w:328,h:38,capacity:4}
 export function juiceSeat(i:number){return {x:juiceRack.x+juiceRack.w*(i+.5)/juiceRack.capacity,y:851,h:76}}
 export function juiceTouch(i:number){const p=juiceSeat(i);return {x:p.x,y:p.y-37,w:juiceRack.w/juiceRack.capacity-6,h:74}}

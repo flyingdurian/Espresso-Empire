@@ -98,7 +98,7 @@ export function drawRearKitchen(g:Bench,t:number,lifting:Carry|null,paint:Paint)
   g.towel.forEach((food,slot)=>{
     if(!food||outputs.some(f=>f.towelSlot===slot)||lifting?.kind==='food'&&lifting.slot===slot)return
     const pos=rearFood[slot]
-    prop(food.food==='pesto'?'grilled-pesto':food.food,pos.x,pos.y,towelHeight)
+    prop(food.food==='aioli'?'grilled-aioli':food.food==='pesto'?'grilled-pesto':food.food,pos.x,pos.y,towelHeight)
   })
 
   for(const f of g.foodFlights){
@@ -106,7 +106,7 @@ export function drawRearKitchen(g:Bench,t:number,lifting:Carry|null,paint:Paint)
     const count=type==='oven'?g.ovenSlots.length:g.pressSlots.length
     const start=type==='oven'?rear.load:rear.sandwich,end=foodSeat(type,f.slot,count)
     const p=fraction(t,f),ease=p*p*(3-2*p)
-    prop(f.food==='panino'&&g.pressSlots[f.slot].pesto?'panino-pesto':f.food,mix(start.x,end.x,ease),mix(start.y,end.y,ease)-Math.sin(p*Math.PI)*60,
+    prop(f.food==='panino'&&g.pressSlots[f.slot].aioli?'panino-aioli':f.food==='panino'&&g.pressSlots[f.slot].pesto?'panino-pesto':f.food,mix(start.x,end.x,ease),mix(start.y,end.y,ease)-Math.sin(p*Math.PI)*60,
       mix(type==='oven'?38:42,end.h,ease),Math.sin(p*Math.PI)*.10)
   }
   for(const f of outputs){
@@ -114,7 +114,7 @@ export function drawRearKitchen(g:Bench,t:number,lifting:Carry|null,paint:Paint)
     const count=f.station==='oven'?g.ovenSlots.length:g.pressSlots.length
     const start=foodSeat(f.station,f.slot,count),end=rearFood[f.towelSlot],p=fraction(t,f)
     const ease=1-(1-p)**2
-    prop(f.food==='pesto'?'grilled-pesto':f.food,mix(start.x,end.x,ease),mix(start.y,end.y,ease)-Math.sin(p*Math.PI)*85,
+    prop(f.food==='aioli'?'grilled-aioli':f.food==='pesto'?'grilled-pesto':f.food,mix(start.x,end.x,ease),mix(start.y,end.y,ease)-Math.sin(p*Math.PI)*85,
       mix(start.h,towelHeight,ease),-.10*Math.sin(p*Math.PI))
   }
 

@@ -2,7 +2,7 @@ import {isTopping,type Add} from './bench.ts'
 import {modularArt} from './modular-live.ts'
 import {modularTool} from './modular-full.ts'
 import {iceScoopHome} from './ice-service.ts'
-import {juiceSeat} from './service-pass.ts'
+import {juiceSeat,reserveHead,shotReserveScale} from './service-pass.ts'
 import {frontGalley} from './galley-layout.ts'
 import {brewPoint,citrusPress,finishSources,isSyrup,milkSpouts,toppingSources,toppingAsset} from './station-layout.ts'
 
@@ -15,12 +15,12 @@ const mix=(a:number,b:number,u:number)=>a+(b-a)*u
 
 export function tool(action:Exclude<PourAction,'water'>,head:number,lane:number){
  const registered=modularTool(action);if(registered)return registered
- if(action==='transfer')return {home:brewPoint(head,lane),key:'shot-glass',h:39,lip:[-.47,-.90],tilt:-.83,color:'#814222'}
+ if(action==='transfer')return {home:brewPoint(head,lane),key:'shot-glass',h:39*(head===reserveHead?shotReserveScale:1),lip:[-.47,-.90],tilt:-.83,color:'#814222'}
  if(action==='ice')return {home:iceScoopHome,key:'empire_ice_scoop',h:iceScoopHome.h,lip:[-.27,-.12],tilt:-.65,color:''}
  if(action==='orange')return {home:juiceSeat(lane),key:'orange-carafe',h:juiceSeat(lane).h,lip:[-.43,-.88],tilt:-.94,color:'#ec9a32'}
  if(action==='tea'||action==='cold')return {home:frontGalley.carafes[action],key:action==='tea'?'tea-carafe':'blend-carafe',h:frontGalley.carafes[action].h,lip:[-.43,-.88],tilt:-.94,color:action==='tea'?'#ac591c':'#c7a382'}
  if(action==='milk'||action==='foam')return {home:action==='milk'?milkSpouts.silky:milkSpouts.airy,key:'new-milk-pitcher',h:40,lip:[-.46,-.92],tilt:action==='foam'?-1.08:-.78,color:action==='foam'?'#fff4dc':'#f6e6ca'}
- if(isTopping(action))return {home:toppingSources[action],key:toppingAsset[action],h:toppingSources[action].h,lip:[0,-.90],tilt:0,color:action==='strawberryDrizzle'?'#b6334d':action==='caramelDrizzle'?'#ae6e29':action==='cinnamonDust'?'#b06b39':'#4c2c20'}
+ if(isTopping(action))return {home:toppingSources[action],key:toppingAsset[action],h:toppingSources[action].h,lip:[0,-.90],tilt:0,color:action==='strawberryDrizzle'?'#b6334d':action==='caramelDrizzle'?'#ae6e29':action==='cinnamonDust'?'#b06b39':action==='whiteChocolateDrizzle'?'#f0d7aa':action==='honeyDrizzle'?'#edab0a':'#4c2c20'}
  const pump=action!=='coldmilk'
  return {home:finishSources[action as keyof typeof finishSources],key:pump?action:modularArt.milk.assets[0],h:finishSources[action as keyof typeof finishSources].h,lip:pump?[-.49,-.89]:[-.34,-.94],tilt:pump?0:-.91,color:action==='cherry'?'#9d243b':action==='vanilla'?'#dbb16a':action==='caramel'?'#b67a39':action==='cocoa'?'#583021':action==='matcha'?'#879c60':'#f3ead8'}
 }

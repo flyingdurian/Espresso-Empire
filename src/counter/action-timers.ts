@@ -17,7 +17,7 @@ export function actionTimers(g:Bench,kitchen=g.kitchen):TimedAction[]{
  if(!kitchen){
   add('grinder','Grind',g.grind,255,244)
   add('micro','Warm',g.microwave,1155,193)
-  add('refill','Refill',g.milkRefill,1540,278)
+  add('refill','Refill',g.milkRefill,1188,192)
   add('ice-refill','Ice',g.iceRefill,iceTouch.x,iceTouch.y-15)
   add('citrus','Juice',g.citrus,citrusPress.x,638)
   g.groups.forEach((group,i)=>add('pull/'+i,group.extraction?.shot==='short'?'Short':'Shot',group.extraction,heads[i],545))
@@ -30,7 +30,7 @@ export function actionTimers(g:Bench,kitchen=g.kitchen):TimedAction[]{
   const slots=station==='oven'?g.ovenSlots:g.pressSlots,box=kitchen?(station==='oven'?rearOven:rearPress):frontHot[station]
   slots.forEach((s,i)=>{const p=rackPosition(station,i,slots.length,box)
    add(station+'/'+i,station==='oven'?'Bake':'Grill',s.cook,p.x,p.y-12)
-   if(station==='press')add('pesto/'+i,'Pesto',s.pestoJob,p.x,p.y-12)
+   if(station==='press')add('pesto/'+i,s.spreadKind==='aioli'?'Aioli':'Pesto',s.pestoJob,p.x,p.y-12)
   })
  }
  return out
