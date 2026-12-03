@@ -1,3 +1,4 @@
+import {drawLiquidJet,drawSprinkles,drawPumpSpray,shotFillProgress} from './liquid-vfx.ts'
 import {snackFlying,snackPose} from './snack-motion.ts'
 import {drawActionTimers} from './action-timers.ts'
 import {modularArt,supplyOrigin,dippedFood,dipOutputSeat} from './modular-live.ts'
@@ -6,7 +7,7 @@ import {fullArt,drawerFor,newAdds,modularHome,snackArt,isAltMilk} from './modula
 import {loadFullArt,makeFullArt} from './modular-full-art.ts'
 import {reserveShell,reserveRecess,reservePocket,reserveLip,drawShotRack,drawShotRackLip,shotTrayAssets,shotTrayPath} from './reserve-depth.ts'
 import {guestWalk,drawGait,leavingCounter,gaitAtlases} from './guest-walk.ts'
-import {servicePass,reserveHead,shotReserveScale,frontFoodSeat,pocketSeat,shotReserveArc,juiceRack,juiceSeat} from './service-pass.ts'
+import {servicePass,reserveHead,shotReserveScale,frontFoodSeat,shotReserveArc,shotVisualSeat,juiceRack,juiceSeat} from './service-pass.ts'
 import {iceWell,scoopPose,scoopWithIce,icePortions,iceCubeCount,iceCubeStart,iceScoopHome,iceRim,iceInfillRect,iceAssets,iceAssetPath,iceBasinClip} from './ice-service.ts'
 import {activeCupId,activeLidId,activeCupAssets,activeCupPath,activeCupGeometry,visibleContents,liquidTop} from './active-cup.ts'
 import {drawCupRacks} from './cup-rack.ts'
@@ -80,7 +81,11 @@ export async function workstation(canvas:HTMLCanvasElement){
  }
  function lockImage(key:string,x:number,y:number){
   // Foreshorten toward the viewer and rotate around the group socket, never the tip.
-  ctx.save();ctx.translate(x,y);ctx.rotate(.20);ctx.scale(1,.62);image(key,-76,-12,152,92);ctx.restore()
+  ctx.save();ctx.translate(x,y)
+  ctx.rotate(.17)
+  ctx.scale(1.02,.68)
+  image(key,-78,-14,156,96)
+  ctx.restore()
  }
  function prop(k:string,x:number,y:number,h:number,angle=0,alpha=1){
   const im=textures.get(k);if(!im)return
@@ -331,18 +336,7 @@ export async function workstation(canvas:HTMLCanvasElement){
   records.set(slot,{tick:game.tick,carry,x,y});releases.set(game,records)
  }
  function flowing(from:{x:number;y:number},to:{x:number;y:number},p:number,color:string,width:number){
-  const strength=Math.sin(phase(p,.31,.72)*Math.PI)
-  if(strength>.005){
-   ctx.save();ctx.strokeStyle=color;ctx.lineWidth=.7+strength*width;ctx.lineCap='round'
-   const reach=phase(p,.31,.36)
-   const x=mix(from.x,to.x,reach),y=mix(from.y,to.y,reach*reach)
-   ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.quadraticCurveTo(from.x-2.5,mix(from.y,y,.43),x,y);ctx.stroke()
-   ctx.strokeStyle='rgba(255,243,217,.44)';ctx.lineWidth=.7;ctx.stroke();ctx.restore()
-  }
-  const drip=phase(p,.72,.79)
-  if(drip>0&&drip<1){
-   ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(mix(from.x,to.x,drip),mix(from.y,to.y,drip*drip),1.5,2,0,0,2*Math.PI);ctx.fill();ctx.restore()
-  }
+  drawLiquidJet(ctx,from,to,p,color,width)
  }
  function steamedPitcher(texture:'silky'|'airy',x:number,y:number,h:number,angle:number,level:number,work:number,time:number){
   drawMilkPitcher(ctx,milkArt,texture,x,y,h,angle,level,work,time)
@@ -393,8 +387,8 @@ export async function workstation(canvas:HTMLCanvasElement){
     if(lifting?.kind==='pot'&&lifting.head===h&&lifting.lane===lane)continue
     if(g.pouringFrom('transfer',h,lane))continue
     const pt=brewPoint(h,lane)
-    const amount=run?.lane===lane?doseVolume(run.shot)*phase(progress(t,run),.13,.95):doseVolume(group.pots[lane])
-    shotGlass(ctx,image,pt.x,pt.y,glassHeight,0,amount,run?.lane===lane?run.shot:group.pots[lane])
+    const amount=run?.lane===lane?doseVolume(run.shot)*shotFillProgress(progress(t,run),run.shot):doseVolume(group.pots[lane])
+    shotGlass(ctx,image,pt.x,pt.y,glassHeight,0,amount,run?.lane===lane?run.shot:group.pots[lane],run?.lane===lane?t:undefined)
    }
    extraction(ctx,group,h,t)
   }
@@ -437,9 +431,9 @@ export async function workstation(canvas:HTMLCanvasElement){
   if(g.citrus){
    const cx=citrus.x-2,cy=citrus.y-citrus.h*.88+Math.sin(t)*.9
    ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.9)*.08)
-   const peel=ctx.createRadialGradient(-5,-6,0,0,0,16);peel.addColorStop(0,'#ffdf78');peel.addColorStop(.58,'#eba534');peel.addColorStop(1,'#b75b11')
-   ctx.fillStyle=peel;ctx.beginPath();ctx.ellipse(0,0,13,9,0,Math.PI,Math.PI*2);ctx.fill()
-   ctx.fillStyle='#ffe2a0';ctx.fillRect(-12,0,24,1.4);ctx.restore()
+   const peel=ctx.createRadialGradient(-7,-8,0,0,0,24);peel.addColorStop(0,'#ffdf78');peel.addColorStop(.58,'#eba534');peel.addColorStop(1,'#b75b11')
+   ctx.fillStyle=peel;ctx.beginPath();ctx.ellipse(0,0,19.5,13.5,0,Math.PI,Math.PI*2);ctx.fill()
+   ctx.fillStyle='#ffe2a0';ctx.fillRect(-18,0,36,2);ctx.restore()
   }
   if(g.orangeDock!==null&&!(lifting?.kind==='juicePitcher'&&lifting.from===-1)){
    orangePitcher(jug.x,jug.y,jug.h,g.citrus?work:g.orangeDock/g.data.capacity.citrus)
@@ -487,7 +481,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    for(let row=0;row<2;row++){
     for(let i=row*servicePass.shots.columns;i<(row+1)*servicePass.shots.columns;i++){
      const stored=g.shotReserve[i];if(!visible(i))continue
-     const seat=pocketSeat('shots',i),job=g.stagedShotMotion.get(i)
+     const seat=shotVisualSeat(i),job=g.stagedShotMotion.get(i)
      if(!job)shotGlass(ctx,image,seat.x,seat.y,glassHeight*shotReserveScale,0,doseVolume(stored),stored)
      else if(progress(t,job)>=.96){const p=progress(t,job),pose=shotReserveArc(brewPoint(job.head,job.lane),seat,p);shotGlass(ctx,image,pose.x,pose.y,mix(glassHeight,glassHeight*shotReserveScale,p),pose.angle,doseVolume(stored),stored)}
     }
@@ -497,7 +491,7 @@ export async function workstation(canvas:HTMLCanvasElement){
    for(const [i,job] of g.stagedShotMotion){
     const stored=g.shotReserve[i];if(!visible(i))continue
     const p=progress(t,job);if(p>=.96)continue
-    const pose=shotReserveArc(brewPoint(job.head,job.lane),pocketSeat('shots',i),p)
+    const pose=shotReserveArc(brewPoint(job.head,job.lane),shotVisualSeat(i),p)
     shotGlass(ctx,image,pose.x,pose.y,mix(glassHeight,glassHeight*shotReserveScale,p),pose.angle,doseVolume(stored),stored)
    }
   })
@@ -512,7 +506,9 @@ export async function workstation(canvas:HTMLCanvasElement){
   for(const section of ['panini','pastries'] as const){
    const bay=servicePass[section],r=bay.well,first=g.towel.length+(section==='panini'?0:servicePass.panini.capacity)
    layer(section==='panini'?'panini-reserve':'pastry-reserve',r.x,r.y,r.w,r.h,()=>{
-    const well=fullArt.reserves[section==='panini'?'sandwich':'pastry'];image(well.base,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);if(section==='panini')image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3]);for(let i=0;i<bay.capacity;i++)stagedFood(first+i);if(section==='panini'){ctx.save();try{ctx.beginPath();ctx.rect(well.rect[0],well.rect[1]+well.rect[3]*.88,well.rect[2],well.rect[3]*.12);ctx.clip();image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])}finally{ctx.restore()}}else image(well.lip,well.rect[0],well.rect[1],well.rect[2],well.rect[3])
+    const well=fullArt.reserves[section==='panini'?'sandwich':'pastry'];image(well.base,r.x,r.y,r.w,r.h)
+    for(let i=0;i<bay.capacity;i++)stagedFood(first+i)
+    image(well.lip,r.x,r.y,r.w,r.h)
    })
   }
   for(let i=0;i<g.towel.length;i++)stagedFood(i)
@@ -530,16 +526,16 @@ export async function workstation(canvas:HTMLCanvasElement){
    // Stop the exterior stream at the opening of an opaque vessel; the contents are hidden.
    const landed=shape.glass?liquidTop(geo,fill):rim
    if(a!=='water'&&a!=='transfer'&&(drawerFor(a)==='syrup'||a==='cherry')){
-    const im=textures.get(a)!,pose=travelingPumpPose(a,p,{x:cx,y:rim},im.width/im.height,modularHome(a,g,t)),w=pose.h*im.width/im.height,cut=Math.round(im.height*.26),headH=pose.h*cut/im.height
+    const im=textures.get(a)!,pose=travelingPumpPose(a,p,{x:cx,y:rim},im.width/im.height,modularHome(a,g,t)),w=pose.h*im.width/im.height,cut=Math.round(im.height*.22),headH=pose.h*cut/im.height
     drink(visual,x,stageCupY,h,c,amount)
     ctx.drawImage(im,0,cut,im.width,im.height-cut,pose.x-w/2,pose.y-pose.h+headH,w,pose.h-headH)
     ctx.drawImage(im,0,0,im.width,cut,pose.x-w/2,pose.y-pose.h+pose.plunger,w,headH)
-    flowing(pose.nozzle,{x:cx,y:landed},p,tool(a,0,0).color,3.2)
+    drawPumpSpray(ctx,pose.nozzle,{x:cx,y:landed},p,tool(a,0,0).color)
     continue
    }
    if(a!=='water'&&drawerFor(a)==='powder'){
     const src=modularHome(a,g,t)!,reach=phase(p,0,.25)*(1-phase(p,.78,1)),work=phase(p,.27,.73),xx=mix(src.x,cx,reach)+Math.sin(work*Math.PI*4)*7*reach,yy=mix(src.y,rim-14+src.h*.5,reach)-12*Math.sin(Math.PI*reach),angle=Math.PI*.75*reach
-    drink(p>.58?visual:c,x,stageCupY,h);prop(a,xx,yy,src.h,angle);if(p>.28&&p<.77){ctx.save();ctx.fillStyle=tool(a,0,0).color;for(let j=0;j<12;j++){const f=(work*2+j/12)%1;ctx.globalAlpha=.75*(1-f*.5);ctx.beginPath();ctx.ellipse(mix(xx,cx+(j%5-2)*3,f),mix(yy-src.h*.3,rim,f*f),.8,.9,0,0,Math.PI*2);ctx.fill()}ctx.restore()}continue
+    drink(p>.58?visual:c,x,stageCupY,h);prop(a,xx,yy,src.h,angle);const tip={x:xx+Math.sin(angle)*src.h*.91,y:yy-Math.cos(angle)*src.h*.91};drawSprinkles(ctx,tip,{x:cx,y:rim},p,tool(a,0,0).color,28);continue
    }
    if(isTopping(a)){
     const src=toppingSources[a],sauce=a==='strawberryDrizzle'||a==='caramelDrizzle'||a==='whiteChocolateDrizzle'||a==='honeyDrizzle',reach=phase(p,0,.25)*(1-phase(p,.78,1)),working=phase(p,.27,.73),color=tool(a,0,0).color
@@ -550,7 +546,7 @@ export async function workstation(canvas:HTMLCanvasElement){
     ctx.save();ctx.translate(xx,yy-src.h*.5);ctx.rotate(angle);const im=textures.get(toppingAsset[a])!,w=src.h*im.width/im.height;ctx.scale(sauce?1-.06*Math.sin(Math.PI*working):1,1);ctx.drawImage(im,-w/2,-src.h/2,w,src.h);ctx.restore()
     const tip={x:xx+Math.sin(angle)*src.h*.45,y:yy-src.h*.5-Math.cos(angle)*src.h*.45}
     if(sauce)flowing(tip,{x:cx+Math.sin(working*Math.PI*4)*7,y:rim},p,color,2.6)
-    else if(p>.28&&p<.77){ctx.save();ctx.fillStyle=color;for(let j=0;j<15;j++){const f=(working*2+j/15)%1;ctx.globalAlpha=.85*(1-f*.5);ctx.beginPath();ctx.ellipse(mix(tip.x,cx+(j%5-2)*3,f),mix(tip.y,rim,f*f),.8,.9,0,0,2*Math.PI);ctx.fill()}ctx.restore()}
+    else drawSprinkles(ctx,tip,{x:cx,y:rim},p,color,30)
     continue
    }
    if(a==='water'){
@@ -580,7 +576,7 @@ export async function workstation(canvas:HTMLCanvasElement){
      steamedPitcher(texture,pose.x,pose.y,pose.h,pose.angle,amountLeft,0,t)
     }else if(a==='transfer')shotGlass(ctx,image,pose.x,pose.y,pose.h,pose.angle,doseVolume(c.shot)*(1-pose.pour),c.shot)
     else prop(spec.key,pose.x,pose.y,pose.h,pose.angle)
-    flowing(pose.lip,{x:cx,y:landed},p,spec.color,a==='foam'||a==='cold'?5:2.7)
+    flowing(pose.lip,{x:cx,y:landed},p,spec.color,a==='foam'?5.4:a==='milk'?4.2:a==='cold'?5:2.7)
    }
 
   }

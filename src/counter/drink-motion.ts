@@ -2,7 +2,7 @@ import {isTopping,type Add} from './bench.ts'
 import {modularArt} from './modular-live.ts'
 import {modularTool} from './modular-full.ts'
 import {iceScoopHome} from './ice-service.ts'
-import {juiceSeat,reserveHead,shotReserveScale} from './service-pass.ts'
+import {juiceSeat,reserveHead,shotReserveScale,shotVisualSeat} from './service-pass.ts'
 import {frontGalley} from './galley-layout.ts'
 import {brewPoint,citrusPress,finishSources,isSyrup,milkSpouts,toppingSources,toppingAsset} from './station-layout.ts'
 
@@ -28,7 +28,7 @@ export function tool(action:Exclude<PourAction,'water'>,head:number,lane:number)
 // Register the painted lip to the stream. The entire tool follows one continuous path.
 export function pourPose(action:Exclude<PourAction,'water'>,p:number,head:number,lane:number,
  rim:Point,aspect:number,release:Point|undefined,home?:Point&{h:number}){
- const base=tool(action,head,lane),src=home?{...base,home,h:home.h}:base,ice=action==='ice',pump=isSyrup(action)
+ const base=tool(action,head,lane),src=home?{...base,home,h:home.h}:action==='transfer'&&head===reserveHead?{...base,home:shotVisualSeat(lane)}:base,ice=action==='ice',pump=isSyrup(action)
  const reach=ease(phase(p,ice&&!release? .15:0,.32)),ret=ease(phase(p,.77,1))
  const tilt=ease(phase(p,.20,.39))*(1-ease(phase(p,.66,.81)))
  const angle=mix(ice?iceScoopHome.angle:0,src.tilt,tilt),wd=src.h*aspect
@@ -45,9 +45,10 @@ export function pourPose(action:Exclude<PourAction,'water'>,p:number,head:number
 
 /** Bottle stays vertical; only plunger moves. The receiving cup never leaves its saucer. */
 export function travelingPumpPose(action:Exclude<Add,'water'>,p:number,rim:Point,aspect:number,home?:Point&{h:number}){
- const base=tool(action,0,0),src=home?{...base,home,h:home.h}:base,w=src.h*aspect,dx=-w*.43,dy=-src.h*.89
- const reach=ease(phase(p,0,.28))*(1-ease(phase(p,.79,1)))
- const pulse=Math.sin(Math.PI*phase(p,.29,.65))*5
- const x=mix(src.home.x,rim.x-dx,reach),y=mix(src.home.y,rim.y-17-dy,reach)-10*Math.sin(Math.PI*reach)
+ const base=tool(action,0,0),src=home?{...base,home,h:home.h}:base,w=src.h*aspect,dx=w*.455,dy=-src.h*.89
+ // Authored pump nozzle is on the RIGHT; keep the entire vertical bottle above the cup.
+ const reach=ease(phase(p,0,.28))*(1-ease(phase(p,.80,1)))
+ const pulse=3.4*ease(phase(p,.29,.39))*(1-ease(phase(p,.65,.77)))
+ const x=mix(src.home.x,rim.x-dx,reach),y=mix(src.home.y,rim.y-9,reach)-12*Math.sin(Math.PI*reach)
  return {x,y,h:src.h,plunger:pulse,angle:0,nozzle:{x:x+dx,y:y+dy+pulse}}
 }

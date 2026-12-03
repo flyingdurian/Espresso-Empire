@@ -4,6 +4,9 @@ export const servicePass=stations
 // The staging rack is a separate source from every espresso group.
 export const reserveHead=-1
 export const shotReserveScale=.76
+// Lift 12.5% of the registered seated glass height without enlarging its footprint.
+export const shotReserveLift=39*shotReserveScale*.125
+export function shotVisualSeat(index:number){const p=pocketSeat('shots',index);return {...p,y:p.y-shotReserveLift}}
 export const juiceRack={x:1328,y:821,w:328,h:38,capacity:4}
 export function juiceSeat(i:number){return {x:juiceRack.x+juiceRack.w*(i+.5)/juiceRack.capacity,y:851,h:76}}
 export function juiceTouch(i:number){const p=juiceSeat(i);return {x:p.x,y:p.y-37,w:juiceRack.w/juiceRack.capacity-6,h:74}}
@@ -23,7 +26,8 @@ export function frontFoodSeat(slot:number,towel:number){
  if(i<0)return {x:slot?813:727,y:718,h:43}
  const section=i<stations.panini.capacity?'panini':'pastries'
  const seat=pocketSeat(section,section==='panini'?i:i-stations.panini.capacity)
- return {x:seat.x,y:seat.y+4,h:section==='panini'?28:27}
+ // Aspect-correct food silhouette fits the recess; source, flight and pickup share this seat.
+ return {x:seat.x,y:seat.y+4,h:section==='panini'?Math.min((seat.w-7)/(404/303),37):Math.min(seat.h-3,29)}
 }
 
 /** A named pocket never redirects to another pocket. Generic rack deposits still use first-free. */

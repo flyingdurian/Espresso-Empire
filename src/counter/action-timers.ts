@@ -30,7 +30,6 @@ export function actionTimers(g:Bench,kitchen=g.kitchen):TimedAction[]{
   const slots=station==='oven'?g.ovenSlots:g.pressSlots,box=kitchen?(station==='oven'?rearOven:rearPress):frontHot[station]
   slots.forEach((s,i)=>{const p=rackPosition(station,i,slots.length,box)
    add(station+'/'+i,station==='oven'?'Bake':'Grill',s.cook,p.x,p.y-12)
-   if(station==='press')add('pesto/'+i,s.spreadKind==='aioli'?'Aioli':'Pesto',s.pestoJob,p.x,p.y-12)
   })
  }
  return out
@@ -43,7 +42,7 @@ export function drawActionTimers(ctx:CanvasRenderingContext2D,g:Bench,t:number,k
  for(const job of actionTimers(g,kitchen)){
   const {seconds,fraction}=timerProgress(job,t,g.data.tickMs);if(t<job.start||!seconds)continue
   // Compact brass-bezel instrument: light text, dark enamel, elapsed progress rail.
-  const narrow=job.id.startsWith('steam/')||job.id.startsWith('press/')||job.id.startsWith('pesto/'),w=narrow?49:67,h=35
+  const narrow=job.id.startsWith('steam/')||job.id.startsWith('press/'),w=narrow?49:67,h=35
   ctx.save();ctx.translate(job.x,job.y);ctx.shadowColor='#1b100bd0';ctx.shadowOffsetY=2;ctx.shadowBlur=4
   const enamel=ctx.createLinearGradient(0,-h/2,0,h/2);enamel.addColorStop(0,'#574539');enamel.addColorStop(1,'#241c18')
   ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,6);ctx.fillStyle=enamel;ctx.fill();ctx.shadowColor='transparent'

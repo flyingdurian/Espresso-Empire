@@ -12,11 +12,14 @@ export function filterPose(g:Bench,t:number){
  const state=g.basket,socket=filterSockets[g.serviceHead]
  const p=g.basketCycle?clamp((t-g.basketCycle.start)/(g.basketCycle.end-g.basketCycle.start)):0
  const move=smooth((t-g.basketMoved)/g.ticks(g.data.stations.load))
- let x=189,y=660,angle=-.08,lock:number|null=null
+ let x=189,y=660,angle=-.12,lock:number|null=null
  if(state==='released'){
   const u=g.assistedService?smooth((p-.30)/.70):move
   if(g.assistedService&&p<.30)lock=Math.round(8*(1-smooth(p/.30)))
-  x=mix(socket,x,u);y=mix(514,y,u)-24*Math.sin(Math.PI*u)
+  const twist=smooth(Math.max(0,Math.min(1,(u-.08)/.42)))
+  x=mix(socket,x,u)+Math.sin(Math.PI*u)*3
+  y=mix(514,y,u)-30*Math.sin(Math.PI*u)
+  angle=mix(.18,-.12,twist)
  }
  if(state==='knocking'){
   const reach=smooth(p/.32)*smooth((1-p)/.32)
@@ -27,13 +30,18 @@ export function filterPose(g:Bench,t:number){
  if(state==='grinding'||state==='dosed'||g.assistedService&&state==='emptyHeld'){x=255;y=395;angle=0}
  if(state==='dosedHeld'){
   const u=g.assistedService?smooth(p):move
-  x=mix(255,g.assistedService?socket:x,u);y=mix(395,g.assistedService?514:y,u)-20*Math.sin(Math.PI*u);angle=0
+  x=mix(255,g.assistedService?socket:x,u)
+  y=mix(395,g.assistedService?514:y,u)-26*Math.sin(Math.PI*u)
+  angle=mix(0,.16,u*(1-smooth(Math.max(0,u-.78)/.22)))
  }
  if(g.assistedService&&state==='clean'&&!g.basketCycle){x=255;y=395;angle=0}
- if(state==='attached'){x=socket;y=514;lock=0}
+ if(state==='attached'){x=socket;y=514;angle=0;lock=0}
  if(['atTamp','tamping','tamped'].includes(state)){x=304;y=711;angle=0}
  if(state==='locking'){
-  x=socket;y=514;lock=Math.round(8*smooth(p))
+  const u=smooth(p),settle=Math.sin(Math.PI*u)
+  x=socket;y=514-settle*2.4
+  angle=0
+  lock=Math.round(8*u)
  }
  return {x,y,angle,lock}
 }

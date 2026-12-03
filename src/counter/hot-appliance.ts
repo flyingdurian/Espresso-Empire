@@ -18,7 +18,7 @@ export function frontPressPerspective(ctx:CanvasRenderingContext2D,draw:()=>void
  const b=frontHot.press,cx=b.x+b.w/2,cy=b.y+b.h/2
  ctx.save();try{ctx.translate(cx,cy);ctx.transform(1,.10,0,.90,0,0);ctx.translate(-cx,-cy);draw()}finally{ctx.restore()}
 }
-export const hotArt=['bakery-ivory-shell','bakery-glass-motion','griglia-base','griglia-raised','griglia-half','griglia-copper','charred-cornetto','charred-panino']
+export const hotArt=['bakery-ivory-shell','bakery-glass-motion','griglia-base','griglia-raised','griglia-half','griglia-copper','charred-cornetto','charred-panino','spread-applicator']
 
 /** Baseline of the edible item in its own bay. Hit zones and all motion share this anchor. */
 export function rackSeat(station:HotBay,slot:number,count:number){
@@ -127,31 +127,24 @@ export function makeHotAppliance(paint:Painter){
     }
     ctx.restore()
     if(slot.cook)heat(p.x,p.y,laneWidth*.4,h*.018,.48)
-    if(slot.pesto||slot.aioli||slot.pestoJob){
-     // The garnish remains legible even behind the closed iron.
+    if(slot.pesto||slot.aioli){
      const badgeH=Math.max(13,Math.min(23,h*.075)),badgeW=badgeH*2.55
-     ctx.save();ctx.translate(p.x,y+h*.833)
-     ctx.fillStyle='#253824';ctx.strokeStyle='#c4cd87';ctx.lineWidth=1
+     ctx.save();ctx.translate(p.x,y+h*.833);ctx.fillStyle='#253824';ctx.strokeStyle='#c4cd87';ctx.lineWidth=1
      ctx.beginPath();ctx.roundRect(-badgeW/2,-badgeH/2,badgeW,badgeH,3);ctx.fill();ctx.stroke()
-     ctx.fillStyle='#f4ecc7';ctx.textAlign='center';ctx.textBaseline='middle'
-     ctx.font='600 '+Math.round(badgeH*.72)+'px system-ui';ctx.fillText(slot.pestoJob?'Spread':slot.aioli?'Aioli':'Pesto',0,0)
-     ctx.restore()
-     const age=(t-(slot.pestoAt??-1000))*g.data.tickMs/1000*.72/g.data.stations.pesto
-     if(age>=0&&age<.72){
-      const front=g.view!=='Kitchen',origin=front?(slot.spreadKind==='aioli'?frontGalley.aioli:frontGalley.pesto):rear.pesto
-      const move=smooth(age/.29)*(1-smooth((age-.52)/.20))
-      const swipe=Math.sin(Math.PI*2*clamp((age-.29)/.23))
-      const xx=origin.x+(p.x-origin.x)*move+swipe*p.h*.31
-      const yy=origin.y+(p.y-p.h*.36-origin.y)*move-34*Math.sin(Math.PI*move)
-      const jar=paint.textures.get('pesto')!
-      ctx.save();ctx.translate(xx,yy);ctx.rotate(swipe*.18)
-      // Isolate the wooden handle from the existing illustrated jar.
-      ctx.strokeStyle=slot.spreadKind==='aioli'?'#e8d4a3':'#69853b';ctx.lineWidth=p.h*.17;ctx.lineCap='round';ctx.beginPath()
-      ctx.moveTo(-p.h*.06,0);ctx.lineTo(p.h*.09,-p.h*.05);ctx.stroke()
-      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(p.h*.14,0);ctx.lineTo(p.h*.67,-p.h*.69);ctx.lineTo(p.h*.61,-p.h*.77);ctx.lineTo(p.h*.52,-p.h*.75);ctx.closePath();ctx.clip()
-      ctx.drawImage(jar,jar.width*.60,0,jar.width*.40,jar.height*.37,0,-p.h*.77,p.h*.67,p.h*.78)
-      ctx.restore()
+     ctx.fillStyle='#f4ecc7';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 '+Math.round(badgeH*.72)+'px system-ui';ctx.fillText(slot.aioli?'Aioli':'Pesto',0,0);ctx.restore()
+    }
+    if(slot.pestoJob){
+     const age=clamp((t-slot.pestoJob.start)/Math.max(1,slot.pestoJob.end-slot.pestoJob.start))
+     const origin=g.kitchen?rear.pesto:slot.spreadKind==='aioli'?frontGalley.aioli:frontGalley.pesto
+     const reach=smooth(age/.24)*(1-smooth((age-.78)/.22)),work=clamp((age-.24)/.54),swipe=Math.sin(work*Math.PI*4)*Math.sin(work*Math.PI)
+     const xx=origin.x+(p.x-origin.x)*reach+swipe*p.h*.30,yy=origin.y+(p.y-p.h*.36-origin.y)*reach-28*Math.sin(Math.PI*reach)
+     if(age>=.24){
+      ctx.save();ctx.globalAlpha=Math.min(1,work*1.4)*.86;ctx.fillStyle=slot.spreadKind==='aioli'?'#efe0ae':'#768f38'
+      ctx.beginPath();ctx.ellipse(p.x,p.y-p.h*.36,p.h*.48*work,p.h*.13,0,0,Math.PI*2);ctx.fill();ctx.restore()
      }
+     ctx.save();ctx.translate(xx,yy);ctx.rotate(.50+swipe*.23)
+     paint.prop('spread-applicator',0,3,p.h*1.15,0)
+     ctx.fillStyle=slot.spreadKind==='aioli'?'#e9d7a4':'#7f963e';ctx.beginPath();ctx.ellipse(0,2,p.h*.105,p.h*.045,0,0,Math.PI*2);ctx.fill();ctx.restore()
     }
    }
   }

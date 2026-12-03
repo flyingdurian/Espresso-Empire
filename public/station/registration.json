@@ -277,6 +277,8 @@
     ],
     "capacity": 8,
     "columns": 4,
-    "seatedGlassScale": 0.76
+    "seatedGlassScale": 0.76,
+    "seatLift": 3.705,
+    "seatLiftFraction": 0.125
   }
 }

@@ -390,7 +390,7 @@
             378,
             501
           ],
-          "sourceImage": "walnut_café_bar_with_syrup_drawer.png",
+          "sourceImage": "walnut_caf\u00e9_bar_with_syrup_drawer.png",
           "sourcePolygon": [
             [
               1119.0,
@@ -527,7 +527,7 @@
             435,
             672
           ],
-          "sourceImage": "extended_syrup_drawer_café_counter.png",
+          "sourceImage": "extended_syrup_drawer_caf\u00e9_counter.png",
           "sourcePolygon": [
             [
               1117.0,
@@ -2215,7 +2215,7 @@
     "labels": "icon only; full name in hover/focus card",
     "minReadableLabelCssPx": 9,
     "note": "Native HiDPI improves edges but cannot make sub-9 CSS px type reliably legible.",
-    "prototypeVerification": "Chromium offline set_content; actual lip tap 4→8 at DPR1/2, Lavender hover, selection auto-retract; 0 page errors. No gameplay or Safari verification.",
+    "prototypeVerification": "Chromium offline set_content; actual lip tap 4\u21928 at DPR1/2, Lavender hover, selection auto-retract; 0 page errors. No gameplay or Safari verification.",
     "gameplayIntegration": false,
     "vesselRendering": "review uses independent precompiled WebP variants; retain source masters/fill masks and config for runtime variant generation",
     "contextSHA256": "a37d7c3be3b14956fd185f9c725c693f5dc0bef53b14b164abce518b8ac50d18"
@@ -2358,8 +2358,8 @@
       672
     ],
     "empire_reserve_pastry_polished_brass.webp": [
-      111,
-      92
+      515,
+      455
     ],
     "empire_polish_juice_carafe.webp": [
       418,
@@ -2402,8 +2402,8 @@
       672
     ],
     "empire_reserve_pastry_polished_brass_lip.webp": [
-      111,
-      92
+      515,
+      455
     ],
     "empire_syrup_slide_frame_16.webp": [
       435,
@@ -2698,8 +2698,8 @@
       538
     ],
     "empire_reserve_sandwich_polished_brass.webp": [
-      130,
-      92
+      635,
+      455
     ],
     "empire_microwave_far_left_heating.webp": [
       320,
@@ -2770,8 +2770,8 @@
       995
     ],
     "empire_reserve_sandwich_polished_brass_lip.webp": [
-      130,
-      92
+      635,
+      455
     ],
     "empire_reserve_shot_polished_brass_lip.webp": [
       174,
@@ -4744,7 +4744,7 @@
       },
       {
         "n": 3,
-        "drink": "Spremuta d’arancia",
+        "drink": "Spremuta d\u2019arancia",
         "food": "Cookie",
         "icons": [
           "empire_polish_clear.webp",
@@ -5211,5 +5211,86 @@
     ],
     "shotReserve": "eight shared registered seats; clean brass geometry",
     "bottomShelf": "unchanged"
+  },
+  "productionPart12": {
+    "reserves": {
+      "sandwich": {
+        "base": "empire_reserve_sandwich_polished_brass.webp",
+        "lip": "empire_reserve_sandwich_polished_brass_lip.webp",
+        "rect": [
+          903,
+          631,
+          127,
+          91
+        ],
+        "capacity": 4,
+        "seatAnchors": [
+          [
+            938.56,
+            670.126
+          ],
+          [
+            994.44,
+            670.126
+          ],
+          [
+            938.56,
+            704.706
+          ],
+          [
+            994.44,
+            704.706
+          ]
+        ],
+        "drawOrder": [
+          "base",
+          "seated items",
+          "lip"
+        ],
+        "artSource": "Five-times logical raster; registered actual food alpha silhouette with small clearance; independent foreground rims.",
+        "productionGameplay": true
+      },
+      "pastry": {
+        "base": "empire_reserve_pastry_polished_brass.webp",
+        "lip": "empire_reserve_pastry_polished_brass_lip.webp",
+        "rect": [
+          1034,
+          631,
+          103,
+          91
+        ],
+        "capacity": 3,
+        "seatAnchors": [
+          [
+            1085.5,
+            662.057
+          ],
+          [
+            1085.5,
+            685.111
+          ],
+          [
+            1085.5,
+            708.164
+          ]
+        ],
+        "drawOrder": [
+          "base",
+          "seated items",
+          "lip"
+        ],
+        "artSource": "Five-times logical raster; registered actual food alpha silhouette with small clearance; independent foreground rims.",
+        "productionGameplay": true
+      }
+    },
+    "shotSeatLiftFraction": 0.125,
+    "spreadSeconds": 1.5,
+    "microwaveRpm": 8,
+    "assets": {
+      "empire_reserve_sandwich_polished_brass.webp": "0ffcc9caad0c26855f41eb8bb74745188af444f8b8b1f4d11f1a5bd68028245c",
+      "empire_reserve_sandwich_polished_brass_lip.webp": "b472bbc50d176e174899e00f06df2c3b748a95b2529a2c4dd7f5660fb52fcfa2",
+      "empire_reserve_pastry_polished_brass.webp": "675ce21f01c2102f98134e56852092a9bd01c3d1b808e1917334deb46693cff7",
+      "empire_reserve_pastry_polished_brass_lip.webp": "f5f27e33df86981e99fdad106873c41d5e21a0d700f1e6586eeb048be3a329c2"
+    }
   }
 }

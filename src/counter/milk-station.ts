@@ -77,6 +77,8 @@ export function drawMilkPitcher(ctx:CanvasRenderingContext2D,art:MilkArt,texture
    ctx.drawImage(art.airy,-1.5,-1.5,3,3)
   }
   ctx.restore()
+  ctx.save();ctx.globalAlpha=.28+.18*f;ctx.strokeStyle='rgba(255,246,228,.72)';ctx.lineWidth=.55
+  ctx.beginPath();ctx.ellipse(cx,cy-ry*.02,rx*.78,Math.max(.35,ry*.45),0,Math.PI*.16,Math.PI*.82);ctx.stroke();ctx.restore()
   if(airy&&cycle.rolling>0){
    ctx.save();ctx.strokeStyle='#c1aa82';ctx.lineWidth=.6;ctx.globalAlpha=cycle.rolling
    for(let b=0;b<6;b++){
@@ -96,10 +98,14 @@ export function drawSteamLane(ctx:CanvasRenderingContext2D,art:MilkArt,texture:T
  if(present){
   // Pitcher beneath the valve while charging, then lifted and tipped into the nozzle.
   drawMilkPitcher(ctx,art,texture,x,y,40,cycle.tilt,level,work,time)
-  const stream=Math.sin(Math.PI*phase(work,0,.21))
+  const stream=Math.sin(Math.PI*phase(work,0,.24))
   if(stream>.01){
-   ctx.save();ctx.strokeStyle='rgba(251,238,209,.94)';ctx.lineWidth=.85+1.7*stream
-   ctx.beginPath();ctx.moveTo(x-3,port.y+1);ctx.lineTo(x-3,y-36);ctx.stroke();ctx.restore()
+   ctx.save();ctx.strokeStyle=airy?'rgba(252,243,221,.90)':'rgba(250,237,210,.96)';ctx.lineCap='round';ctx.lineWidth=.95+2.1*stream
+   ctx.beginPath();ctx.moveTo(x-3.2,port.y+1)
+   ctx.bezierCurveTo(x-4.1,port.y+10,x-2.4,y-18,x-3.1,y-36)
+   ctx.stroke()
+   ctx.strokeStyle='rgba(255,250,239,.52)';ctx.lineWidth=.55+.9*stream
+   ctx.beginPath();ctx.moveTo(x-2.8,port.y+2);ctx.quadraticCurveTo(x-2.1,(port.y+y-36)/2,x-2.9,y-36);ctx.stroke();ctx.restore()
   }
  }
  // An independently seated stainless-steel wand swings in and out at the brass swivel.
@@ -113,12 +119,16 @@ export function drawSteamLane(ctx:CanvasRenderingContext2D,art:MilkArt,texture:T
  ctx.drawImage(art.wand,-art.wand.width*.74,-art.wand.height*.03)
  ctx.restore()
  if(!present||cycle.rolling<=0)return
- for(let k=0;k<3;k++){
-  const life=(time*(airy?.030:.024)+k/3)%1
-  const plumeH=(15+life*(airy?40:32))*(.55+.45*cycle.rolling)
-  ctx.save();ctx.globalAlpha=cycle.rolling*Math.sin(life*Math.PI)*(airy?.78:.60)
-  ctx.translate(x-5+Math.sin(life*3.8+k)*life*7,y-36-life*(airy?35:25))
+ const count=airy?5:4
+ for(let k=0;k<count;k++){
+  const life=(time*(airy?.032:.024)+k/count)%1
+  const plumeH=(18+life*(airy?48:34))*(.58+.42*cycle.rolling)
+  const width=plumeH*(airy?.42:.32)
+  ctx.save();ctx.globalAlpha=cycle.rolling*Math.sin(life*Math.PI)*(airy?.88:.58)
+  ctx.translate(x-5+Math.sin(life*3.8+k)*life*(airy?9:6),y-36-life*(airy?39:27))
   ctx.rotate(Math.sin(time*.035+k)*.14)
-  ctx.drawImage(art.vapor,-plumeH*.19,-plumeH,plumeH*.38,plumeH);ctx.restore()
+  ctx.drawImage(art.vapor,-width/2,-plumeH,width,plumeH)
+  if(airy&&life>.2){ctx.strokeStyle='rgba(255,247,228,.34)';ctx.lineWidth=.45;ctx.beginPath();ctx.arc(0,-plumeH*.22,.8+life*2.2,0,Math.PI*2);ctx.stroke()}
+  ctx.restore()
  }
 }

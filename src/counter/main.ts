@@ -1,3 +1,4 @@
+import {snackCue} from './action-sound.ts'
 import {milkTankTouch} from './milk-station.ts'
 import {activeCupId,activeCupPath} from './active-cup.ts'
 import {supplySeats,supplyMask,nextSupplySeat,dipOutputSeat,dipFlavors,dipTouch,inDip,microwaveTouch,microLabel,dipFoodPath} from './modular-live.ts'
@@ -113,8 +114,8 @@ async function open(){
   if(cmd.action!=='select')hidePeek();music.unlock();const count=g.events.length,old=g.coins,view=g.view
   const msg=g.command(cmd);say(msg)
   if(g.events.length!==count){
-   const cues={bankShots:'rack-load',parkShot:'rack-load',moveOrange:'rack-load',serviceGroup:'handle-release',purge:'hot-water',refillMilk:'drawer',cup:'ceramic',returnCup:'ceramic',returnBrownie:'ceramic',returnSnack:'rack-load',snack:'board-set',brownie:'board-set',trash:'bin',beans:'beans',release:'handle-release',grind:'dose-fill',dose:'dose-fill',compact:'compactor',load:'rack-load',sandwich:'board-set',pesto:'spread',press:'press-latch',oven:'oven-door',heat:'oven-door',drawer:'drawer',washRun:'wash',restock:'drawer',refillIce:'ice-clink'} as const
-   const cue=cues[cmd.action as keyof typeof cues];if(sound&&cue)music.cue(cue);if(sound&&cmd.action==='restockAll')music.restockSound()
+   const cues={bankShots:'rack-load',parkShot:'rack-load',moveOrange:'rack-load',serviceGroup:'handle-release',purge:'hot-water',refillMilk:'drawer',cup:'ceramic',returnCup:'ceramic',trash:'bin',beans:'beans',release:'handle-release',grind:'dose-fill',dose:'dose-fill',compact:'compactor',load:'rack-load',sandwich:'board-set',pesto:'spread',press:'press-latch',oven:'oven-door',heat:'oven-door',drawer:'drawer',washRun:'wash',restock:'drawer',refillIce:'ice-clink'} as const
+   const cue=snackCue(cmd.action)??cues[cmd.action as keyof typeof cues];if(sound&&cue)music.cue(cue);if(sound&&cmd.action==='restockAll')music.restockSound()
    if(old<g.coins&&sound)music.cue('finish')
   }
   if(g.coins>old){
@@ -651,7 +652,7 @@ async function open(){
  function sync(){
   reviewNav.refresh()
   if(!drag&&!paused&&!g.kitchen&&!g.turn&&g.dipJob&&g.tick>=g.dipJob.end){const job=g.dipJob;if(g.towel.some(f=>f===null)||((job.sourceSlot??-1)>=g.towel.length&&g.foodAt(job.sourceSlot!)===null))g.command({action:'dipTake'})}
-  const dipWanted=!g.kitchen&&(dipHover||!!g.dipJob);if(dipWanted!==dipAudible){dipAudible=dipWanted;if(sound&&!paused)music.dipSlide()}
+  const dipWanted=!g.kitchen&&(dipHover||!!g.dipJob);if(dipWanted!==dipAudible){dipAudible=dipWanted;if(sound&&!paused)music.dipSlide(dipWanted)}
   const payment=g.lastPayment,receipt=el('counter-payment')
   const order=payment?cfg.orders[payment.guest]:undefined
   const visible=payment&&order&&g.view===order.end&&!g.turn&&g.tick-payment.at<g.ticks(cfg.stations.departure)

@@ -3,14 +3,15 @@ import cast from '../../public/data/guest-performance.json' with {type:'json'}
 import {CafeScore} from './score.ts'
 import type {Bench} from './bench.ts'
 import {drawerNames,type DrawerName} from './modular-full.ts'
-import {machineSounds,machineSoundActive,drawerSound,type Motor} from './action-sound.ts'
+import {machineSounds,machineSoundActive,drawerSound,pourCue,pourCueAt,type Motor} from './action-sound.ts'
 
 const files=[
  'ceramic','drawer','wash','bin','finish','beans','shot-end','milk-ready','hot-water','ice-scrape',
  'ice-clink','handle-release','puck-knock','puck-drop','dose-fill','tamp','group-lock','press-latch',
  'oven-ready','oven-door','tea-ready','pour-liquid','compactor','doorbell',
  'rack-load','board-set','spread','press-ready','heat-warning',
- 'syrup-slide-open','syrup-slide-close','powder-slide-open','powder-slide-close'
+ 'syrup-slide-open','syrup-slide-close','powder-slide-open','powder-slide-close',
+ 'syrup-dispense','sprinkle','dip-splash','dip-glass-open','dip-glass-close','microwave-ding','wrapper-crinkle'
 ] as const
 type Cue=typeof files[number]
 
@@ -32,6 +33,7 @@ export class CafeAudio{
  private hotStates=new Map<string,string>()
  private strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
  private heardPours=new WeakSet<object>()
+ private heardDips=new WeakSet<object>()
  private heardSnaps=new WeakSet<object>()
 
  unlock(){
@@ -71,7 +73,7 @@ export class CafeAudio{
   const ctx=this.ctx;if(!ctx)return
   if(this.observed!==g){
    this.drawerTargets={syrup:0,powder:0};this.microRunning=false;this.spentGroups.clear();this.observed=g;this.hotStates.clear();this.lastState.clear();this.strike={start:-1,first:false,second:false,drop:false,tamp:false,lock:false}
-   this.heardPours=new WeakSet();this.heardSnaps=new WeakSet();this.steaming={silky:false,airy:false}
+   this.heardPours=new WeakSet();this.heardDips=new WeakSet();this.heardSnaps=new WeakSet();this.steaming={silky:false,airy:false}
   }
   for(const drawer of drawerNames){const target=g.modularDrawers[drawer].target,previous=this.drawerTargets[drawer];const cue=drawerSound(drawer,previous,target);this.drawerTargets[drawer]=target;if(cue)this.cue(cue,.68)}
   for(const name of machineSounds){
@@ -90,7 +92,7 @@ export class CafeAudio{
     this.loops.set(name,{source,gain})
    }
   }
-  if(this.microRunning&&!g.microwave&&g.microReady)this.modularDing()
+  if(this.microRunning&&!g.microwave&&g.microReady)this.cue('microwave-ding',.63)
   this.microRunning=!!g.microwave
   let milkReady=false
   for(const texture of ['silky','airy'] as const){
@@ -128,14 +130,7 @@ export class CafeAudio{
   for(let i=0;i<d.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;d[i]=(seed/2147483648-1)*Math.sin(Math.PI*i/d.length)*.18}
   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(450,ac.currentTime);f.frequency.exponentialRampToValueAtTime(1550,ac.currentTime+.19);v.gain.value=.4;n.connect(f);f.connect(v);v.connect(ac.destination);n.start()
  }
- dipSlide(){
-  const ac=this.ctx;if(!ac||!this.enabled)return
-  const t=ac.currentTime,buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.23),ac.sampleRate),d=buf.getChannelData(0)
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*.15
-  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();n.buffer=buf;f.type='bandpass';f.frequency.value=1250;f.Q.value=.7;v.gain.value=.24;n.connect(f);f.connect(v);v.connect(ac.destination);n.start(t)
-  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(720,t+.17);o.frequency.exponentialRampToValueAtTime(430,t+.25);g.gain.setValueAtTime(.045,t+.17);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(ac.destination);o.start(t+.17);o.stop(t+.28)
- }
- private modularDing(){const ac=this.ctx;if(!ac||!this.enabled)return;const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=1046;v.gain.setValueAtTime(.10,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.55);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+.55)}
+ dipSlide(open:boolean){this.cue(open?'dip-glass-open':'dip-glass-close',.64)}
  private observeWorkflow(g:Bench){
   const cycle=g.basketCycle
   if(cycle&&this.strike.start!==cycle.start){
@@ -151,11 +146,13 @@ export class CafeAudio{
    if(g.basket==='tamping'&&p>=.43&&!this.strike.tamp){this.cue('tamp');this.strike.tamp=true}
    if(g.basket==='locking'&&p>=.88&&!this.strike.lock){this.cue('group-lock');this.strike.lock=true}
   }
+  const dip=g.dipJob
+  if(dip&&g.tick>=dip.start+(dip.end-dip.start)*.31&&!this.heardDips.has(dip)){this.heardDips.add(dip);this.cue('dip-splash',.70)}
   for(const job of g.pours){
    const fraction=(g.tick-job.start)/(job.end-job.start)
-   if(fraction>=(job.action==='ice'?.52:job.action==='water'?0:.33)&&!this.heardPours.has(job)){
+   if(fraction>=pourCueAt(job.action)&&!this.heardPours.has(job)){
     this.heardPours.add(job)
-    this.cue(job.action==='ice'?'ice-clink':job.action==='water'?'hot-water':'pour-liquid')
+    this.cue(pourCue(job.action))
    }
   }
  }

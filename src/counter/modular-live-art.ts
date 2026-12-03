@@ -66,8 +66,19 @@ export function makeModularLive(ctx:()=>CanvasRenderingContext2D,image:Paint,pro
   const state=g.microwave?'heating':g.microReady&&!g.microDoorOpen?'done':'open'
   layer('microwave',...b,()=>{image(m.surround,...b);image(m.assets[state],...b)
    if(!g.microLoaded&&!g.microReady&&!g.microwave)return
-   const [x,y]=m.itemSeat,[w,h]=m.itemSize,angle=g.microwave?(t-g.microwave.start)*g.data.tickMs/550:g.microReady?g.ticks(g.data.stations.microwave)*g.data.tickMs/550:0
-   pen.save();try{path(pen,m.windows[state==='open'?'open':'closed']);pen.clip();pen.translate(x,y);pen.scale(1,.65);pen.rotate(angle);pen.globalAlpha=state==='open'?1:.86;prop(g.microReady?'baked':'raw',0,h/2,h)}finally{pen.restore()}
+   const [x,y]=m.itemSeat,[w,h]=m.itemSize
+   const seconds=g.microwave?Math.max(0,(t-g.microwave.start)*g.data.tickMs/1000):g.microReady?g.data.stations.microwave:0
+   const angle=seconds*Math.PI*2/7.5 // continuous turntable, ~8 rpm; no frame snapping
+   pen.save();try{
+    path(pen,m.windows[state==='open'?'open':'closed']);pen.clip();pen.translate(x,y);pen.transform(1,-.91,0,1,0,0)
+    pen.globalAlpha=state==='open'?1:.82
+    // Turntable lies on the same sheared plane as the cavity. Food itself stays upright.
+    pen.fillStyle='rgba(35,29,23,.42)';pen.beginPath();pen.ellipse(0,1,w*.55,h*.20,0,0,Math.PI*2);pen.fill()
+    pen.strokeStyle='rgba(210,201,180,.48)';pen.lineWidth=.7;pen.beginPath();pen.ellipse(0,1,w*.55,h*.20,0,0,Math.PI*2);pen.stroke()
+    pen.save();pen.translate(Math.cos(angle)*1.2,Math.sin(angle)*.65);pen.scale(1-.21*(1-Math.abs(Math.cos(angle))),1);pen.rotate(Math.sin(angle)*.10)
+    image(g.microReady?'baked':'raw',-w/2,-h*.80,w,h*.80);pen.restore()
+    if(state!=='open'){pen.fillStyle='rgba(58,40,26,.10)';pen.fillRect(-w/2,-h,w,h*1.2)}
+   }finally{pen.restore()}
   })
  }
  return {center,dip,micro,setDipHover:(value:boolean)=>{hover=value}}

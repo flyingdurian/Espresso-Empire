@@ -1239,28 +1239,28 @@
       "base": "empire_reserve_sandwich_polished_brass.webp",
       "lip": "empire_reserve_sandwich_polished_brass_lip.webp",
       "rect": [
-        901,
+        903,
         631,
-        130,
-        92
+        127,
+        91
       ],
       "capacity": 4,
       "seatAnchors": [
         [
-          935,
-          653
+          938.56,
+          670.126
         ],
         [
-          989,
-          653
+          994.44,
+          670.126
         ],
         [
-          935,
-          690
+          938.56,
+          704.706
         ],
         [
-          989,
-          690
+          994.44,
+          704.706
         ]
       ],
       "drawOrder": [
@@ -1268,31 +1268,31 @@
         "seated items",
         "lip"
       ],
-      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
-      "productionGameplay": false
+      "artSource": "Five-times logical raster; registered actual food alpha silhouette with small clearance; independent foreground rims.",
+      "productionGameplay": true
     },
     "pastry": {
       "base": "empire_reserve_pastry_polished_brass.webp",
       "lip": "empire_reserve_pastry_polished_brass_lip.webp",
       "rect": [
-        1031,
+        1034,
         631,
-        111,
-        92
+        103,
+        91
       ],
       "capacity": 3,
       "seatAnchors": [
         [
-          1085,
-          650
+          1085.5,
+          662.057
         ],
         [
-          1085,
-          676
+          1085.5,
+          685.111
         ],
         [
-          1085,
-          702
+          1085.5,
+          708.164
         ]
       ],
       "drawOrder": [
@@ -1300,8 +1300,8 @@
         "seated items",
         "lip"
       ],
-      "artSource": "painted reserve geometry from previous source-rendered context; brass tonal treatment",
-      "productionGameplay": false
+      "artSource": "Five-times logical raster; registered actual food alpha silhouette with small clearance; independent foreground rims.",
+      "productionGameplay": true
     }
   },
   "fridge": {
@@ -1497,10 +1497,10 @@
     "empire_powder_drawer_riser_warm.webp": "4877e319580c6066d2fe5dd07f7b12f0e5f9b330fdbde37541ef528cfa8e70de",
     "empire_powder_drawer_shaker_base.webp": "9791be99402b530602b1041d5073f91498293afb187efe0c856bd8d6d9681e02",
     "empire_powder_drawer_tray_warm.webp": "d716291057bf69627a4976effae4ac7e622dd073b70964197a4080cbbcd1f22f",
-    "empire_reserve_pastry_polished_brass.webp": "2f5204376cf950b260e81d67f66b0c0546e3f40f93b288d4005a146e76e90030",
-    "empire_reserve_pastry_polished_brass_lip.webp": "2380da0512eb7d7a7e32aa8d1a113ddf3e8cfd854dd92a8e3e51e1f5bc93d94e",
-    "empire_reserve_sandwich_polished_brass.webp": "9f6f6f5f1d7b127872ba34e89fc21637bb289ec64b4780785032d6065539a16e",
-    "empire_reserve_sandwich_polished_brass_lip.webp": "f700090e24244276d8423bd13567ed127faa54642cd0c6ba298227e00f847eef",
+    "empire_reserve_pastry_polished_brass.webp": "675ce21f01c2102f98134e56852092a9bd01c3d1b808e1917334deb46693cff7",
+    "empire_reserve_pastry_polished_brass_lip.webp": "f5f27e33df86981e99fdad106873c41d5e21a0d700f1e6586eeb048be3a329c2",
+    "empire_reserve_sandwich_polished_brass.webp": "0ffcc9caad0c26855f41eb8bb74745188af444f8b8b1f4d11f1a5bd68028245c",
+    "empire_reserve_sandwich_polished_brass_lip.webp": "b472bbc50d176e174899e00f06df2c3b748a95b2529a2c4dd7f5660fb52fcfa2",
     "empire_reserve_shot_polished_brass.webp": "ba68f62f4ed369369f871f984368aa6dc133108229924ee0d0ae545ae3ff4ff6",
     "empire_reserve_shot_polished_brass_lip.webp": "a733affd3595f30c39e904cba4b992894a88047e65e805aa13186cf7dba23b2e",
     "empire_right_fridge.webp": "e1b039060a62a0d6fb82b30772be56d7355ed5cc70b83e0eb2da58bd38989e65",
